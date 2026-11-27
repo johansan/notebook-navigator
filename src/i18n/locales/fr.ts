@@ -2750,7 +2750,7 @@ export const STRINGS_FR = {
                     { headline: 'Partagez une présentation par lien.', subtext: 'Publiez-la en ligne avec un compte gratuit.' },
                     {
                         headline: 'Éclairage 3D comme dans Blender.',
-                        subtext: 'Lumières point, directionnelles, spot et surface avec ombres.'
+                        subtext: 'Point, directionnelle, spot et surface avec ombres.'
                     },
                     { headline: 'Versionnez vos présentations avec Git.', subtext: 'Ce sont des fichiers texte Markdown et JSON.' },
                     { headline: 'Parcourez les thèmes sans quitter l’app.', subtext: 'Installez un thème gratuit en un clic.' },

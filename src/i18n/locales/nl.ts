@@ -2748,7 +2748,7 @@ export const STRINGS_NL = {
                     { headline: 'Markeer met ==isgelijktekens==.', subtext: '**Vet** en *cursief* werken zoals in Obsidian.' },
                     { headline: 'Teken grafieken uit een getallentabel.', subtext: 'Kolommen, staven, lijnen, een cirkel of een teller.' },
                     { headline: 'Deel een presentatie als webpagina.', subtext: 'Zet hem online met een gratis account.' },
-                    { headline: '3D-belichting zoals in Blender.', subtext: 'Punt-, richtings-, spot- en vlaklichten met schaduwen.' },
+                    { headline: '3D-belichting zoals in Blender.', subtext: 'Punt-, richtings-, spot- en vlaklicht met schaduw.' },
                     { headline: 'Beheer je presentaties in Git.', subtext: 'Het zijn Markdown- en JSON-tekstbestanden.' },
                     { headline: 'Blader door thema’s in de app.', subtext: 'Installeer een gratis thema met één klik.' },
                     {

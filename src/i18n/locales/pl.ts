@@ -2749,7 +2749,7 @@ export const STRINGS_PL = {
                     { headline: 'Udostępnij prezentację linkiem.', subtext: 'Opublikuj ją online z darmowym kontem.' },
                     {
                         headline: 'Oświetlenie 3D jak w Blender.',
-                        subtext: 'Światła punktowe, kierunkowe, reflektorowe i powierzchniowe z cieniami.'
+                        subtext: 'Cztery rodzaje źródeł światła z cieniami.'
                     },
                     { headline: 'Śledź zmiany prezentacji w Git.', subtext: 'Prezentacje to pliki tekstowe Markdown i JSON.' },
                     { headline: 'Przeglądaj motywy w aplikacji.', subtext: 'Zainstaluj darmowy motyw jednym kliknięciem.' },

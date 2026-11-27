@@ -2727,7 +2727,7 @@ export const STRINGS_KO = {
                     { headline: '개체를 제자리에 스냅하세요.', subtext: '간격, 크기, 각도에 맞춰 정렬됩니다.' },
                     { headline: '프레젠테이션을 4K 동영상으로 내보내세요.', subtext: '애니메이션에 After Effects가 필요 없습니다.' },
                     { headline: '3D 캐릭터를 걷거나 뛰게 하세요.', subtext: '리깅과 애니메이션에는 Meshy를 사용하세요.' },
-                    { headline: '==등호==로 감싸면 하이라이트됩니다.', subtext: '**굵게**와 *기울임*은 Obsidian과 똑같이 작동합니다.' },
+                    { headline: '==등호==로 감싸면 하이라이트됩니다.', subtext: '**굵게**와 *기울임*도 Obsidian과 같습니다.' },
                     { headline: '숫자 표로 차트를 그리세요.', subtext: '세로형 막대, 가로형 막대, 선, 원형 또는 카운터.' },
                     { headline: '프레젠테이션을 웹 페이지로 공유하세요.', subtext: '무료 계정으로 웹에 게시할 수 있습니다.' },
                     { headline: 'Blender 같은 3D 조명.', subtext: '포인트, 디렉셔널, 스폿, 영역 조명과 그림자.' },

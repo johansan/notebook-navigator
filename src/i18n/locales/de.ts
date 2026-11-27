@@ -2745,7 +2745,7 @@ export const STRINGS_DE = {
                     { headline: 'Markieren mit ==Gleichheitszeichen==.', subtext: '**Fett** und *kursiv* gehen genau wie in Obsidian.' },
                     { headline: 'Zeichne Diagramme aus Zahlentabellen.', subtext: 'Säulen, Balken, Linien, Kreis oder Zähler.' },
                     { headline: 'Teile Präsentationen per Link.', subtext: 'Stell sie mit einem Gratis-Konto online.' },
-                    { headline: '3D-Beleuchtung wie in Blender.', subtext: 'Punkt-, Spot-, Flächen- und gerichtetes Licht mit Schatten.' },
+                    { headline: '3D-Beleuchtung wie in Blender.', subtext: 'Punkt, Spot, Fläche, gerichtetes Licht mit Schatten.' },
                     { headline: 'Verwalte deine Präsentationen in Git.', subtext: 'Es sind Markdown- und JSON-Textdateien.' },
                     { headline: 'Stöbere in Themes direkt in der App.', subtext: 'Installiere ein Gratis-Theme mit einem Klick.' },
                     { headline: 'Nutze einen synchronisierten Ordner.', subtext: 'Dropbox, iCloud Drive und OneDrive funktionieren.' },

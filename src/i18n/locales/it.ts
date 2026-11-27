@@ -2743,7 +2743,7 @@ export const STRINGS_IT = {
                     { headline: 'Evidenzia con i ==segni di uguale==.', subtext: '**Grassetto** e *corsivo* vanno come in Obsidian.' },
                     { headline: 'Crea grafici da una tabella di numeri.', subtext: 'Colonne, barre, linee, una torta o un contatore.' },
                     { headline: 'Condividi la presentazione sul web.', subtext: 'Pubblicala online con un account gratuito.' },
-                    { headline: 'Illuminazione 3D come in Blender.', subtext: 'Luci puntiformi, direzionali, spot e ad area con ombre.' },
+                    { headline: 'Illuminazione 3D come in Blender.', subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.' },
                     { headline: 'Versiona le presentazioni con Git.', subtext: 'Sono file di testo Markdown e JSON.' },
                     { headline: 'Sfoglia i temi senza uscire dall’app.', subtext: 'Installa un tema gratis con un clic.' },
                     {
