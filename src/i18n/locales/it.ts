@@ -2731,7 +2731,7 @@ export const STRINGS_IT = {
                     { headline: 'Crea presentazioni gratis.', subtext: 'Anche condividere e modificare insieme è gratis.' },
                     { headline: 'Le tue slide sono cartelle sul computer.', subtext: 'Non ti serve un account per creare slide.' },
                     { headline: 'Anima come in Apple Motion.', subtext: 'Usa keyframe, tracciati e morph.' },
-                    { headline: 'Metti modelli 3D nelle tue slide.', subtext: 'Apri un file GLB o glTF, o generane uno con Meshy.' },
+                    { headline: 'Metti modelli 3D nelle tue slide.', subtext: 'Importa un GLB o glTF, o generane uno con Meshy.' },
                     { headline: 'Collabora come su Google Slides.', subtext: 'Vedi i puntatori e i commenti di tutti.' },
                     {
                         headline: 'Vedi tutto il testo in un unico posto.',
@@ -2743,14 +2743,17 @@ export const STRINGS_IT = {
                     { headline: 'Evidenzia con i ==segni di uguale==.', subtext: '**Grassetto** e *corsivo* vanno come in Obsidian.' },
                     { headline: 'Crea grafici da una tabella di numeri.', subtext: 'Colonne, barre, linee, una torta o un contatore.' },
                     { headline: 'Condividi la presentazione sul web.', subtext: 'Pubblicala online con un account gratuito.' },
-                    { headline: 'Illuminazione 3D come in Blender.', subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.' },
+                    {
+                        headline: 'Illumina le scene 3D come fa Blender.',
+                        subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.'
+                    },
                     { headline: 'Versiona le presentazioni con Git.', subtext: 'Sono file di testo Markdown e JSON.' },
-                    { headline: 'Sfoglia i temi senza uscire dall’app.', subtext: 'Installa un tema gratis con un clic.' },
+                    { headline: 'Sfoglia i temi senza uscire dall’app.', subtext: 'Aggiungi un tema gratis alla prossima presentazione.' },
                     {
                         headline: 'Usa una cartella sincronizzata.',
                         subtext: 'Dropbox, iCloud Drive e OneDrive funzionano.'
                     },
-                    { headline: '3D con fisica dei corpi rigidi.', subtext: 'Fai cadere, ribalta o impila oggetti.' },
+                    { headline: 'Oggetti 3D che cadono come corpi rigidi.', subtext: 'Fai cadere, ribalta o impila oggetti.' },
                     { headline: 'Le note del relatore sono in Markdown.', subtext: 'Stanno nello stesso file delle slide.' },
                     { headline: 'Combina forme per crearne di nuove.', subtext: 'Unisci, sottrai, interseca o escludi.' },
                     { headline: 'Metti del codice nelle tue slide.', subtext: 'Il codice è evidenziato in 21 linguaggi.' },

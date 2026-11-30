@@ -2728,7 +2728,7 @@ export const STRINGS_TR = {
                     { headline: 'Apple Motion gibi canlandırın.', subtext: 'Anahtar kareler, yollar ve dönüşümler kullanın.' },
                     {
                         headline: 'Slaytlarınıza 3D modeller koyun.',
-                        subtext: 'GLB veya glTF dosyası açın ya da Meshy kullanın.'
+                        subtext: 'GLB veya glTF içe aktarın ya da Meshy kullanın.'
                     },
                     { headline: 'Google Slides gibi birlikte çalışın.', subtext: 'Herkesin işaretçisini ve yorumlarını görün.' },
                     {
@@ -2744,11 +2744,11 @@ export const STRINGS_TR = {
                     { headline: '==Eşittir işaretleriyle== vurgulayın.', subtext: "**Kalın** ve *italik* Obsidian'daki gibi çalışır." },
                     { headline: 'Bir sayı tablosundan grafik çizin.', subtext: 'Sütun, çubuk, çizgi, pasta grafik veya sayaç.' },
                     { headline: 'Sunumunuzu bir bağlantıyla paylaşın.', subtext: "Ücretsiz bir hesapla web'de yayınlayın." },
-                    { headline: 'Blender gibi 3D ışıklandırma.', subtext: 'Gölgeli nokta, yönlü, spot ve alan ışıkları.' },
+                    { headline: '3D sahneleri Blender gibi ışıklandırın.', subtext: 'Gölgeli nokta, yönlü, spot ve alan ışıkları.' },
                     { headline: "Sunumlarınızı Git'te takip edin.", subtext: 'Sunumlar Markdown ve JSON metin dosyalarıdır.' },
-                    { headline: 'Temalara uygulamada göz atın.', subtext: 'Ücretsiz bir temayı tek tıkla kurun.' },
+                    { headline: 'Temalara uygulamada göz atın.', subtext: 'Sonraki sunumunuz için ücretsiz bir tema ekleyin.' },
                     { headline: 'Sunumlarınızı eşitlenen klasörde tutun.', subtext: 'Dropbox, iCloud Drive ve OneDrive ile çalışır.' },
-                    { headline: 'Katı cisim fiziğiyle 3D.', subtext: 'Nesneleri düşürün, devirin veya yığın.' },
+                    { headline: '3D nesneler katı cisim fiziğiyle düşsün.', subtext: 'Nesneleri düşürün, devirin veya yığın.' },
                     { headline: 'Konuşmacı notları da Markdown.', subtext: 'Slaytlarla aynı dosyada kaydedilir.' },
                     { headline: 'Şekilleri birleştirip yeni şekiller oluşturun.', subtext: 'Birleşim, çıkarma, kesişim veya hariç tutma.' },
                     { headline: 'Slaytlarınıza kod ekleyin.', subtext: 'Kod blokları 21 dil için renklendirilir.' },

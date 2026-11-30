@@ -2739,7 +2739,7 @@ export const STRINGS_FR = {
                     { headline: 'Créez des présentations gratuitement.', subtext: 'Partage et collaboration sont aussi gratuits.' },
                     { headline: 'Chaque présentation est un dossier local.', subtext: 'Créez des diapos sans aucun compte.' },
                     { headline: 'Animez comme avec Apple Motion.', subtext: 'Utilisez keyframes, tracés et morphs.' },
-                    { headline: 'Mettez des modèles 3D sur vos diapos.', subtext: 'Ouvrez un GLB ou glTF, ou utilisez Meshy.' },
+                    { headline: 'Mettez des modèles 3D sur vos diapos.', subtext: 'Importez un GLB ou glTF, ou générez avec Meshy.' },
                     { headline: 'Collaborez comme sur Google Slides.', subtext: 'Voyez les curseurs et commentaires de chacun.' },
                     { headline: 'Voyez tout le texte en un seul endroit.', subtext: 'Ouvrez la structure et modifiez-la en Markdown.' },
                     { headline: 'Aimantez les objets à leur place.', subtext: 'Alignez par espacement, taille et angle.' },
@@ -2749,13 +2749,16 @@ export const STRINGS_FR = {
                     { headline: 'Tracez un graphique d’après un tableau.', subtext: 'Colonnes, barres, courbes, secteurs ou compteur.' },
                     { headline: 'Partagez une présentation par lien.', subtext: 'Publiez-la en ligne avec un compte gratuit.' },
                     {
-                        headline: 'Éclairage 3D comme dans Blender.',
+                        headline: 'Éclairez vos scènes 3D comme Blender.',
                         subtext: 'Point, directionnelle, spot et surface avec ombres.'
                     },
                     { headline: 'Versionnez vos présentations avec Git.', subtext: 'Ce sont des fichiers texte Markdown et JSON.' },
-                    { headline: 'Parcourez les thèmes sans quitter l’app.', subtext: 'Installez un thème gratuit en un clic.' },
+                    {
+                        headline: 'Parcourez les thèmes sans quitter l’app.',
+                        subtext: 'Ajoutez un thème gratuit aux présentations à venir.'
+                    },
                     { headline: 'Utilisez un dossier synchronisé.', subtext: 'Dropbox, iCloud Drive et OneDrive fonctionnent.' },
-                    { headline: 'La 3D avec la physique des solides.', subtext: 'Lâchez, basculez ou empilez des objets.' },
+                    { headline: 'Faites tomber des corps rigides en 3D.', subtext: 'Lâchez, basculez ou empilez des objets.' },
                     { headline: 'Vos notes d’orateur sont en Markdown.', subtext: 'Elles sont dans le même fichier que les diapos.' },
                     { headline: 'Combinez des formes en une seule.', subtext: 'Union, soustraction, intersection ou exclusion.' },
                     { headline: 'Mettez du code sur vos diapos.', subtext: 'Les blocs de code sont colorés en 21 langages.' },
