@@ -154,7 +154,15 @@ export const STRINGS_TH = {
         remove: 'นำออกจากทางลัด',
         removeAll: 'ลบทางลัดทั้งหมด',
         removeAllConfirm: 'ลบทางลัดทั้งหมด?',
-        folderNotesPinned: 'ปักหมุด {count} โน้ตโฟลเดอร์แล้ว'
+        folderNotesPinned: 'ปักหมุด {count} โน้ตโฟลเดอร์แล้ว',
+        addPeriodicNote: 'เพิ่มโน้ตตามรอบ',
+        periodicNotes: {
+            day: 'โน้ตรายวัน',
+            week: 'โน้ตรายสัปดาห์',
+            month: 'โน้ตรายเดือน',
+            quarter: 'โน้ตรายไตรมาส',
+            year: 'โน้ตรายปี'
+        }
     },
 
     // Pane header

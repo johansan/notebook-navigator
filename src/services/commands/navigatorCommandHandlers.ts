@@ -41,7 +41,10 @@ import { runAsyncAction } from '../../utils/async';
 import { getMomentApi, resolveDailyNoteLocale, type MomentInstance } from '../../utils/moment';
 import {
     createPeriodicNotePathParser,
+    getOrCreateCurrentPeriodicNote,
     getPeriodicNoteLocaleContext,
+    isPeriodicNoteKindEnabled,
+    PERIODIC_NOTE_KINDS,
     type PeriodicNoteLocaleContext
 } from '../../components/calendar/calendarNoteResolution';
 import type { NotebookNavigatorView } from '../../view/NotebookNavigatorView';
@@ -59,7 +62,7 @@ import {
     type VisibilityPreferences
 } from '../../types';
 import { normalizeTagPath } from '../../utils/tagUtils';
-import { isNoteShortcut, type ShortcutEntry } from '../../types/shortcuts';
+import { getShortcutKey, isNoteShortcut, isPeriodicShortcut, type ShortcutEntry } from '../../types/shortcuts';
 import { getLeafSplitLocation } from '../../utils/workspaceSplit';
 import { openFileInContext } from '../../utils/openFileInContext';
 import { applyPendingTemplateCursor } from '../../utils/templateCursor';
@@ -761,9 +764,6 @@ async function openCalendarNote(plugin: NotebookNavigatorPlugin, kind: CalendarN
 
     await openFileInActiveLeaf(plugin, file);
 }
-
-/** Periodic note kinds from the shortest period to the longest, the order `Open parent periodic note` climbs. */
-const PERIODIC_NOTE_KINDS: readonly CalendarNoteKind[] = ['day', 'week', 'month', 'quarter', 'year'];
 
 /** The active file as a periodic note. */
 interface ActivePeriodicNote {
@@ -1759,10 +1759,24 @@ export default function registerNavigatorCommands(plugin: NotebookNavigatorPlugi
     });
 
     /**
-     * Opens a note shortcut in the editor without opening or showing the navigator. Returns false for other shortcut
-     * types and for a missing note, so the caller runs the shortcut through the navigator instead.
+     * Opens a note or periodic shortcut in the editor without opening or showing the navigator, creating today's
+     * periodic note when it does not exist. Returns false for other shortcut types, for a missing note and for a
+     * periodic kind the calendar has no notes of, so the caller runs the shortcut through the navigator instead.
      */
     async function openNoteShortcut(plugin: NotebookNavigatorPlugin, shortcut: ShortcutEntry): Promise<boolean> {
+        if (isPeriodicShortcut(shortcut)) {
+            if (!isPeriodicNoteKindEnabled(plugin.settings, shortcut.kind)) {
+                return false;
+            }
+
+            const note = await getOrCreateCurrentPeriodicNote(plugin.app, plugin.settings, shortcut.kind);
+            if (note) {
+                getNavigatorViewIfMounted(plugin)?.selectNoteShortcut(note, getShortcutKey(shortcut));
+                await openFileInActiveLeaf(plugin, note);
+            }
+            return true;
+        }
+
         if (!isNoteShortcut(shortcut)) {
             return false;
         }
@@ -1776,7 +1790,7 @@ export default function registerNavigatorCommands(plugin: NotebookNavigatorPlugi
         // auto-reveal finds the note already selected and leaves the navigation pane as it is. The open goes through
         // the command queue, which skips an open that a newer one replaces, so commands run in quick succession end
         // with the editor on the selected note.
-        getNavigatorViewIfMounted(plugin)?.selectNoteShortcut(target);
+        getNavigatorViewIfMounted(plugin)?.selectNoteShortcut(target, getShortcutKey(shortcut));
         await openFileInActiveLeaf(plugin, target);
         return true;
     }

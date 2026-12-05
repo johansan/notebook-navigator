@@ -155,7 +155,15 @@ export const STRINGS_ES = {
         remove: 'Quitar de accesos directos',
         removeAll: 'Eliminar todos los accesos directos',
         removeAllConfirm: '¿Eliminar todos los accesos directos?',
-        folderNotesPinned: 'Fijadas {count} notas de carpeta'
+        folderNotesPinned: 'Fijadas {count} notas de carpeta',
+        addPeriodicNote: 'Agregar nota periódica',
+        periodicNotes: {
+            day: 'Nota diaria',
+            week: 'Nota semanal',
+            month: 'Nota mensual',
+            quarter: 'Nota trimestral',
+            year: 'Nota anual'
+        }
     },
 
     // Pane header

@@ -157,7 +157,15 @@ export const STRINGS_NL = {
         remove: 'Verwijderen uit snelkoppelingen',
         removeAll: 'Alle snelkoppelingen verwijderen',
         removeAllConfirm: 'Alle snelkoppelingen verwijderen?',
-        folderNotesPinned: '{count} mapnotities vastgepind'
+        folderNotesPinned: '{count} mapnotities vastgepind',
+        addPeriodicNote: 'Periodieke notitie toevoegen',
+        periodicNotes: {
+            day: 'Dagnotitie',
+            week: 'Weeknotitie',
+            month: 'Maandnotitie',
+            quarter: 'Kwartaalnotitie',
+            year: 'Jaarnotitie'
+        }
     },
 
     // Pane header

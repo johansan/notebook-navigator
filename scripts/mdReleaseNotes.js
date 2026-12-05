@@ -78,10 +78,13 @@ if (release.banner) {
         process.exit(1);
     }
 
-    // Keep the requested tag, including a leading v, so banners use the released revision instead of changing with main.
-    const tag = versionArg || release.version;
-    const bannerUrl = `https://raw.githubusercontent.com/johansan/notebook-navigator/${encodeURIComponent(tag)}/images/version-banners/${encodeURIComponent(release.banner)}`;
-    console.log(`![Notebook Navigator ${release.version}](${bannerUrl})\n`);
+    // Markdown image syntax renders an <img>, which cannot show an .mp4, so a video banner is checked above but not printed.
+    if (!release.banner.endsWith('.mp4')) {
+        // Keep the requested tag, including a leading v, so banners use the released revision instead of changing with main.
+        const tag = versionArg || release.version;
+        const bannerUrl = `https://raw.githubusercontent.com/johansan/notebook-navigator/${encodeURIComponent(tag)}/images/version-banners/${encodeURIComponent(release.banner)}`;
+        console.log(`![Notebook Navigator ${release.version}](${bannerUrl})\n`);
+    }
 }
 
 if (release.info) {

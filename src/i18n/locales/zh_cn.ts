@@ -153,7 +153,15 @@ export const STRINGS_ZH_CN = {
         remove: '从快捷方式移除',
         removeAll: '移除所有快捷方式',
         removeAllConfirm: '移除所有快捷方式？',
-        folderNotesPinned: '已固定 {count} 个文件夹笔记'
+        folderNotesPinned: '已固定 {count} 个文件夹笔记',
+        addPeriodicNote: '添加周期笔记',
+        periodicNotes: {
+            day: '日记',
+            week: '周记',
+            month: '月记',
+            quarter: '季度笔记',
+            year: '年记'
+        }
     },
 
     // Pane header

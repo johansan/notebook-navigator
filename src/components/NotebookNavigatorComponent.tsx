@@ -154,8 +154,8 @@ export interface NotebookNavigatorHandle {
     navigateToFile: (file: TFile, options?: RevealFileOptions) => boolean;
     // Reveals a file while preserving the current navigation context when possible
     revealFileInNearestFolder: (file: TFile, options?: RevealFileOptions) => void;
-    // Selects a note shortcut's note without revealing it and shows the shortcut as selected
-    selectNoteShortcut: (note: TFile) => void;
+    // Selects a note or periodic shortcut's note without revealing it and shows the shortcut with `shortcutKey` as selected
+    selectNoteShortcut: (note: TFile, shortcutKey: string) => void;
     focusVisiblePane: () => void;
     focusNavigationPane: () => void;
     deleteSelectedFiles: () => void;
@@ -947,8 +947,8 @@ export const NotebookNavigatorComponent = React.memo(
                 revealFileInNearestFolder: (file: TFile, options?: RevealFileOptions) => {
                     revealFileInNearestFolder(file, options);
                 },
-                selectNoteShortcut: (note: TFile) => {
-                    navigationPaneRef.current?.selectNoteShortcut(note);
+                selectNoteShortcut: (note: TFile, shortcutKey: string) => {
+                    navigationPaneRef.current?.selectNoteShortcut(note, shortcutKey);
                 },
                 focusVisiblePane: () => {
                     if (uiState.singlePane) {

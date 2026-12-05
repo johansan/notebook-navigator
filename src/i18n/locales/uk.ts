@@ -155,7 +155,15 @@ export const STRINGS_UK = {
         remove: 'Вилучити з ярликів',
         removeAll: 'Видалити всі ярлики',
         removeAllConfirm: 'Видалити всі ярлики?',
-        folderNotesPinned: 'Закріплено нотаток тек: {count}'
+        folderNotesPinned: 'Закріплено нотаток тек: {count}',
+        addPeriodicNote: 'Додати періодичну нотатку',
+        periodicNotes: {
+            day: 'Щоденна нотатка',
+            week: 'Щотижнева нотатка',
+            month: 'Щомісячна нотатка',
+            quarter: 'Щоквартальна нотатка',
+            year: 'Щорічна нотатка'
+        }
     },
 
     // Pane header

@@ -156,7 +156,15 @@ export const STRINGS_FR = {
         remove: 'Retirer des raccourcis',
         removeAll: 'Supprimer tous les raccourcis',
         removeAllConfirm: 'Supprimer tous les raccourcis ?',
-        folderNotesPinned: '{count} notes de dossier épinglées'
+        folderNotesPinned: '{count} notes de dossier épinglées',
+        addPeriodicNote: 'Ajouter une note périodique',
+        periodicNotes: {
+            day: 'Note quotidienne',
+            week: 'Note hebdomadaire',
+            month: 'Note mensuelle',
+            quarter: 'Note trimestrielle',
+            year: 'Note annuelle'
+        }
     },
 
     // Pane header

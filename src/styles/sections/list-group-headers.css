@@ -243,23 +243,40 @@
     align-items: center;
 }
 
-.nn-list-group-header-folder-segment {
+/* Parent folders get the width the closest folder leaves and shrink to nothing when it needs all of it.
+   The base direction is reversed from the interface (rtl-support.css flips it in RTL), which moves the
+   overflow and its ellipsis to the start of the path, so the folders nearest the closest folder stay visible. */
+.nn-list-group-header-path-parents {
     flex: 0 1 auto;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    direction: rtl;
 }
 
-.nn-list-group-header-folder-segment:not(:last-child) {
-    flex-shrink: 0;
+/* Restores the interface direction inside the reversed span; without the isolate, the bidi algorithm
+   would lay the folders and separators out right to left. */
+.nn-list-group-header-path-parents-content {
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
-.nn-list-group-header-folder-segment:last-child {
-    flex: 1 1 auto;
+/* Isolates each folder name, as the flex items did before, so a name in a right-to-left script
+   cannot merge with its neighbors across a separator and swap places with them. */
+.nn-list-group-header-path-parents-content .nn-list-group-header-folder-segment {
+    unicode-bidi: isolate;
+}
+
+/* The closest folder never shrinks before the parent folders; it ends in an ellipsis only when it alone
+   is wider than the header. */
+.nn-list-group-header-path > .nn-list-group-header-folder-segment {
+    flex: 0 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .nn-list-group-header-path-separator {
-    flex: 0 0 auto;
     padding-inline: 4px;
 }
 

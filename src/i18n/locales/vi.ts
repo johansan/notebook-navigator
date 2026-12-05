@@ -154,7 +154,15 @@ export const STRINGS_VI = {
         remove: 'Gỡ khỏi lối tắt',
         removeAll: 'Xóa tất cả lối tắt',
         removeAllConfirm: 'Xóa tất cả lối tắt?',
-        folderNotesPinned: 'Đã ghim {count} ghi chú thư mục'
+        folderNotesPinned: 'Đã ghim {count} ghi chú thư mục',
+        addPeriodicNote: 'Thêm ghi chú định kỳ',
+        periodicNotes: {
+            day: 'Ghi chú hàng ngày',
+            week: 'Ghi chú hàng tuần',
+            month: 'Ghi chú hàng tháng',
+            quarter: 'Ghi chú hàng quý',
+            year: 'Ghi chú hàng năm'
+        }
     },
 
     // Pane header

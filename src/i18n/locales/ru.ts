@@ -154,7 +154,15 @@ export const STRINGS_RU = {
         remove: 'Убрать из ярлыков',
         removeAll: 'Удалить все ярлыки',
         removeAllConfirm: 'Удалить все ярлыки?',
-        folderNotesPinned: 'Закреплено заметок папок: {count}'
+        folderNotesPinned: 'Закреплено заметок папок: {count}',
+        addPeriodicNote: 'Добавить периодическую заметку',
+        periodicNotes: {
+            day: 'Ежедневная заметка',
+            week: 'Еженедельная заметка',
+            month: 'Ежемесячная заметка',
+            quarter: 'Ежеквартальная заметка',
+            year: 'Ежегодная заметка'
+        }
     },
 
     // Pane header

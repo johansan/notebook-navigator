@@ -301,40 +301,51 @@ export const ListPaneGroupHeader = React.memo(function ListPaneGroupHeader({
         isClickableFolderGroupHeader ? 'nn-list-group-header-text--folder-note' : ''
     } ${header.applyFolderColorToLabel ? 'nn-list-group-header-text--custom-color' : ''}`;
     const folderPathClassName = `${textClassName} nn-list-group-header-path`;
+    const renderFolderPathSegment = (segment: FolderGroupHeaderSegment) => {
+        const segmentTarget = segment.target;
+        const segmentClassName = `nn-list-group-header-folder-segment ${segmentTarget ? 'nn-list-group-header-text--folder-note' : ''}`;
+        return (
+            <span
+                className={segmentClassName}
+                onClick={
+                    segmentTarget
+                        ? event => {
+                              // Folder-note navigation must not bubble to the row-level collapse toggle
+                              event.stopPropagation();
+                              onFolderGroupHeaderClick(event, segmentTarget);
+                          }
+                        : undefined
+                }
+                onMouseDown={segmentTarget ? event => onFolderGroupHeaderMouseDown(event, segmentTarget) : undefined}
+            >
+                {segment.label}
+            </span>
+        );
+    };
     const renderFolderGroupHeaderText = () => {
         if (hasFolderPathSegments) {
+            const segments = header.folderGroupHeaderSegments;
+            const parentSegments = segments.slice(0, -1);
+            const closestSegment = segments[segments.length - 1];
             return (
                 <span className={folderPathClassName} style={folderLabelStyle}>
-                    {header.folderGroupHeaderSegments.map((segment, index) => {
-                        const segmentTarget = segment.target;
-                        const segmentClassName = `nn-list-group-header-folder-segment ${
-                            segmentTarget ? 'nn-list-group-header-text--folder-note' : ''
-                        }`;
-                        return (
-                            <React.Fragment key={segment.path}>
-                                {index > 0 ? (
-                                    <span className="nn-list-group-header-path-separator" aria-hidden="true">
-                                        /
-                                    </span>
-                                ) : null}
-                                <span
-                                    className={segmentClassName}
-                                    onClick={
-                                        segmentTarget
-                                            ? event => {
-                                                  // Folder-note navigation must not bubble to the row-level collapse toggle
-                                                  event.stopPropagation();
-                                                  onFolderGroupHeaderClick(event, segmentTarget);
-                                              }
-                                            : undefined
-                                    }
-                                    onMouseDown={segmentTarget ? event => onFolderGroupHeaderMouseDown(event, segmentTarget) : undefined}
-                                >
-                                    {segment.label}
-                                </span>
-                            </React.Fragment>
-                        );
-                    })}
+                    {/* The parent folders share one shrinking span, separators included, so a narrow header cuts
+                        them from the start and the closest folder keeps its width (list-group-headers.css). */}
+                    {parentSegments.length > 0 ? (
+                        <span className="nn-list-group-header-path-parents">
+                            <span className="nn-list-group-header-path-parents-content">
+                                {parentSegments.map(segment => (
+                                    <React.Fragment key={segment.path}>
+                                        {renderFolderPathSegment(segment)}
+                                        <span className="nn-list-group-header-path-separator" aria-hidden="true">
+                                            /
+                                        </span>
+                                    </React.Fragment>
+                                ))}
+                            </span>
+                        </span>
+                    ) : null}
+                    {renderFolderPathSegment(closestSegment)}
                 </span>
             );
         }
