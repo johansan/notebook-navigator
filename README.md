@@ -618,7 +618,7 @@ Notebook Navigator runs locally, but some features make HTTP requests from Obsid
 - **Feature images (Optional):** Controlled by the "Download external images" setting. Downloads remote images and YouTube thumbnails for feature images and stores them locally in IndexedDB.
 - **Welcome modal (First launch):** Loads a YouTube thumbnail from `https://img.youtube.com/vi/<id>/...`.
 - **What's new modal (On update / when opened):** Loads release banner images and videos from `https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/<filename>` using the filename and extension declared by the release note.
-- **What's new modal (When clicking a linked release banner):** Opens the banner image from the same URL, the banner video from `https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/<filename>` so browsers can play it directly, or the web page the release note links, such as `https://markdownpoint.com/`, in the browser.
+- **What's new modal (When clicking a linked release banner):** Opens the web page the release note links to, such as `https://markdownpoint.com/`, in your browser. Other linked banners open their image from the same URL, or their video from `https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/<filename>`. Browsers can play a video from there directly.
 - **What's new modal (On update / when opened):** Loads YouTube thumbnails from `https://img.youtube.com/vi/<id>/...` for release notes that include a YouTube link.
 
 ### 11.4 Startup debug files (Optional)
@@ -640,8 +640,8 @@ Notebook Navigator runs locally, but some features make HTTP requests from Obsid
 ### 11.6 Settings banner
 
 - **Where:** The top of the Notebook Navigator settings page shows a static banner for [MarkdownPoint](https://markdownpoint.com), a free presentation app made by the author of Notebook Navigator.
-- **Setting:** "Show MarkdownPoint banner at the top" under Advanced moves the banner further down the settings page when turned off.
-- **Content:** The banner's images and text are bundled with the plugin. It loads nothing from the network and sends no data. Each time settings open it shows the next of its designs and messages; which one was shown last is stored in Obsidian local storage on the device.
+- **Setting:** "Show MarkdownPoint banner at the top of settings" under Advanced. Turning it off moves the banner further down the settings page.
+- **Content:** The banner's images and text are bundled with the plugin. It loads nothing from the network and sends no data. Each time settings open, it shows its next design and message. Which one it showed last is stored in Obsidian local storage on the device.
 - **Link:** Clicking the banner opens `https://markdownpoint.com` in your browser.
 
 ### 11.7 Property links (Optional)
