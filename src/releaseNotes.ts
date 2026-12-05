@@ -118,7 +118,8 @@ const RELEASE_NOTES: ReleaseNote[] = [
             'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane.'
         ],
         fixed: [
-            'In single pane mode with ==Expand on selection== enabled, the first click now opens the file list for a folder whose subfolders are all hidden by ==Hide folders (vault profile)== [#1607](https://github.com/johansan/notebook-navigator/issues/1607).'
+            'In single pane mode with ==Expand on selection== enabled, the first click now opens the file list for a folder whose subfolders are all hidden by ==Hide folders (vault profile)== [#1607](https://github.com/johansan/notebook-navigator/issues/1607).',
+            'When rules on folder notes hide all subfolders, the parent folder now shows no chevron and no longer expands on selection or when you drag over it.'
         ]
     },
     {
