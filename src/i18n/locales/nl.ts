@@ -2110,7 +2110,7 @@ export const STRINGS_NL = {
             },
             showFileTags: {
                 name: 'Bestandstags tonen',
-                desc: 'Klikbare tags weergeven in bestandsitems.'
+                desc: 'Tags weergeven in bestandsitems.'
             },
             showFullTagPaths: {
                 name: 'Volledige tagpaden tonen',
@@ -2127,6 +2127,10 @@ export const STRINGS_NL = {
             showFileTagsInCompactMode: {
                 name: 'Bestandstags tonen in compacte modus',
                 desc: 'Tags weergeven wanneer datum, voorbeeld en afbeelding verborgen zijn.'
+            },
+            selectTagsOnClick: {
+                name: 'Tags selecteren bij klikken',
+                desc: 'Klikken op een tagpil selecteert de tag in het navigatiepaneel.'
             },
             showFileProperties: {
                 name: 'Bestandseigenschappen tonen',
@@ -2204,13 +2208,17 @@ export const STRINGS_NL = {
                 name: 'Eigenschappen op afzonderlijke regels tonen',
                 desc: 'Toon elke eigenschap op een eigen regel.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Eigenschapspillen koppelen aan notities',
-                desc: 'Klik op een eigenschapspil om de gekoppelde notitie te openen.'
+            selectPropertiesOnClick: {
+                name: 'Eigenschappen selecteren bij klikken',
+                desc: 'Klikken op een eigenschapspil selecteert de eigenschap in het navigatiepaneel.'
             },
-            linkPropertyPillsToUrls: {
-                name: "Eigenschapspillen koppelen aan URL's",
-                desc: 'Klik op een eigenschapspil om de gekoppelde URL te openen.'
+            openLinkedNotesOnClick: {
+                name: 'Gekoppelde notities openen bij klikken',
+                desc: 'Klikken op een eigenschapspil met een notitielink opent de gekoppelde notitie.'
+            },
+            openUrlsOnClick: {
+                name: "URL's openen bij klikken",
+                desc: 'Klikken op een eigenschapspil met een URL opent de URL.'
             },
             dateFormat: {
                 name: 'Datumformaat',

@@ -2086,7 +2086,7 @@ export const STRINGS_ZH_TW = {
             },
             showFileTags: {
                 name: '顯示檔案標籤',
-                desc: '在檔案項目中顯示可點按的標籤。'
+                desc: '在檔案項目中顯示標籤。'
             },
             showFullTagPaths: {
                 name: '顯示完整標籤路徑',
@@ -2103,6 +2103,10 @@ export const STRINGS_ZH_TW = {
             showFileTagsInCompactMode: {
                 name: '在精簡模式中顯示檔案標籤',
                 desc: '當日期、預覽和圖片被隱藏時顯示標籤。'
+            },
+            selectTagsOnClick: {
+                name: '點擊時選取標籤',
+                desc: '點擊標籤標記會在導覽窗格中選取該標籤。'
             },
             showFileProperties: {
                 name: '顯示檔案屬性',
@@ -2180,13 +2184,17 @@ export const STRINGS_ZH_TW = {
                 name: '在個別行中顯示屬性',
                 desc: '將每個屬性顯示在個別行中。'
             },
-            linkPropertyPillsToNotes: {
-                name: '將屬性標記連結到筆記',
-                desc: '點擊屬性標記以開啟連結的筆記。'
+            selectPropertiesOnClick: {
+                name: '點擊時選取屬性',
+                desc: '點擊屬性標記會在導覽窗格中選取該屬性。'
             },
-            linkPropertyPillsToUrls: {
-                name: '將屬性標記連結到 URL',
-                desc: '點擊屬性標記以開啟連結的 URL。'
+            openLinkedNotesOnClick: {
+                name: '點擊時開啟連結的筆記',
+                desc: '點擊包含筆記連結的屬性標記會開啟連結的筆記。'
+            },
+            openUrlsOnClick: {
+                name: '點擊時開啟 URL',
+                desc: '點擊包含 URL 的屬性標記會開啟該 URL。'
             },
             dateFormat: {
                 name: '日期格式',

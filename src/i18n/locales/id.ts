@@ -2102,7 +2102,7 @@ export const STRINGS_ID = {
             },
             showFileTags: {
                 name: 'Tampilkan tag file',
-                desc: 'Tampilkan tag yang dapat diklik di item file.'
+                desc: 'Tampilkan tag di item file.'
             },
             showFullTagPaths: {
                 name: 'Tampilkan path tag lengkap',
@@ -2119,6 +2119,10 @@ export const STRINGS_ID = {
             showFileTagsInCompactMode: {
                 name: 'Tampilkan tag file dalam mode kompak',
                 desc: 'Tampilkan tag saat tanggal, pratinjau, dan gambar disembunyikan.'
+            },
+            selectTagsOnClick: {
+                name: 'Pilih tag saat diklik',
+                desc: 'Mengklik pil tag memilih tag di panel navigasi.'
             },
             showFileProperties: {
                 name: 'Tampilkan properti file',
@@ -2196,13 +2200,17 @@ export const STRINGS_ID = {
                 name: 'Tampilkan properti pada baris terpisah',
                 desc: 'Tampilkan setiap properti pada barisnya sendiri.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Tautkan pil properti ke catatan',
-                desc: 'Klik pil properti untuk membuka catatan yang ditautkan.'
+            selectPropertiesOnClick: {
+                name: 'Pilih properti saat diklik',
+                desc: 'Mengklik pil properti memilih properti di panel navigasi.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Tautkan pil properti ke URL',
-                desc: 'Klik pil properti untuk membuka URL yang ditautkan.'
+            openLinkedNotesOnClick: {
+                name: 'Buka catatan tertaut saat diklik',
+                desc: 'Mengklik pil properti dengan tautan catatan membuka catatan yang ditautkan.'
+            },
+            openUrlsOnClick: {
+                name: 'Buka URL saat diklik',
+                desc: 'Mengklik pil properti dengan URL membuka URL tersebut.'
             },
             dateFormat: {
                 name: 'Format tanggal',

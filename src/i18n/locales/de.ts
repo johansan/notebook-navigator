@@ -2110,7 +2110,7 @@ export const STRINGS_DE = {
             },
             showFileTags: {
                 name: 'Datei-Tags anzeigen',
-                desc: 'Zeigt klickbare Tags in Datei-Elementen an.'
+                desc: 'Zeigt Tags in Datei-Elementen an.'
             },
             showFullTagPaths: {
                 name: 'Vollständige Tag-Pfade anzeigen',
@@ -2127,6 +2127,10 @@ export const STRINGS_DE = {
             showFileTagsInCompactMode: {
                 name: 'Datei-Tags im Kompaktmodus anzeigen',
                 desc: 'Tags anzeigen, wenn Datum, Vorschau und Bild ausgeblendet sind.'
+            },
+            selectTagsOnClick: {
+                name: 'Tags per Klick auswählen',
+                desc: 'Ein Klick auf ein Tag-Pill wählt den Tag im Navigationsbereich aus.'
             },
             showFileProperties: {
                 name: 'Datei-Eigenschaften anzeigen',
@@ -2205,13 +2209,17 @@ export const STRINGS_DE = {
                 name: 'Eigenschaften in separaten Zeilen anzeigen',
                 desc: 'Jede Eigenschaft in einer eigenen Zeile anzeigen.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Eigenschafts-Pills mit Notizen verknüpfen',
-                desc: 'Auf ein Eigenschafts-Pill klicken, um die verknüpfte Notiz zu öffnen.'
+            selectPropertiesOnClick: {
+                name: 'Eigenschaften per Klick auswählen',
+                desc: 'Ein Klick auf ein Eigenschafts-Pill wählt die Eigenschaft im Navigationsbereich aus.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Eigenschafts-Pills mit URLs verknüpfen',
-                desc: 'Auf ein Eigenschafts-Pill klicken, um die verknüpfte URL zu öffnen.'
+            openLinkedNotesOnClick: {
+                name: 'Verknüpfte Notizen per Klick öffnen',
+                desc: 'Ein Klick auf ein Eigenschafts-Pill mit einem Notizlink öffnet die verknüpfte Notiz.'
+            },
+            openUrlsOnClick: {
+                name: 'URLs per Klick öffnen',
+                desc: 'Ein Klick auf ein Eigenschafts-Pill mit einer URL öffnet die URL.'
             },
             dateFormat: {
                 name: 'Datumsformat',

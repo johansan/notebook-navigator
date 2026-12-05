@@ -2111,7 +2111,7 @@ export const STRINGS_ES = {
             },
             showFileTags: {
                 name: 'Mostrar etiquetas de archivo',
-                desc: 'Muestra etiquetas clicables en los elementos de archivo.'
+                desc: 'Muestra etiquetas en los elementos de archivo.'
             },
             showFullTagPaths: {
                 name: 'Mostrar rutas completas de etiquetas',
@@ -2128,6 +2128,10 @@ export const STRINGS_ES = {
             showFileTagsInCompactMode: {
                 name: 'Mostrar etiquetas de archivo en modo compacto',
                 desc: 'Mostrar etiquetas cuando la fecha, vista previa e imagen están ocultas.'
+            },
+            selectTagsOnClick: {
+                name: 'Seleccionar etiquetas al hacer clic',
+                desc: 'Al hacer clic en una etiqueta de un archivo se selecciona la etiqueta en el panel de navegación.'
             },
             showFileProperties: {
                 name: 'Mostrar propiedades de archivo',
@@ -2206,13 +2210,17 @@ export const STRINGS_ES = {
                 name: 'Mostrar propiedades en filas separadas',
                 desc: 'Mostrar cada propiedad en su propia fila.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Vincular etiquetas de propiedad a notas',
-                desc: 'Haz clic en una etiqueta de propiedad para abrir la nota vinculada.'
+            selectPropertiesOnClick: {
+                name: 'Seleccionar propiedades al hacer clic',
+                desc: 'Al hacer clic en una etiqueta de propiedad se selecciona la propiedad en el panel de navegación.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Vincular etiquetas de propiedad a URLs',
-                desc: 'Haz clic en una etiqueta de propiedad para abrir la URL vinculada.'
+            openLinkedNotesOnClick: {
+                name: 'Abrir notas vinculadas al hacer clic',
+                desc: 'Al hacer clic en una etiqueta de propiedad con un enlace a una nota se abre la nota vinculada.'
+            },
+            openUrlsOnClick: {
+                name: 'Abrir URL al hacer clic',
+                desc: 'Al hacer clic en una etiqueta de propiedad con una URL se abre la URL.'
             },
             dateFormat: {
                 name: 'Formato de fecha',

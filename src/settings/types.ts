@@ -970,11 +970,13 @@ export interface NotebookNavigatorSettings {
     prioritizeColoredFileTags: boolean;
     showFileTagAncestors: boolean;
     showFileTagsInCompactMode: boolean;
+    fileTagClickSelectsTag: boolean;
     showFileProperties: boolean;
     colorFileProperties: boolean;
     prioritizeColoredFileProperties: boolean;
     showFilePropertiesInCompactMode: boolean;
     showPropertiesOnSeparateRows: boolean;
+    filePropertyClickSelectsProperty: boolean;
     enablePropertyInternalLinks: boolean;
     enablePropertyExternalLinks: boolean;
     textCountDisplay: TextCountDisplay;

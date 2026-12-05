@@ -2109,7 +2109,7 @@ export const STRINGS_PT_BR = {
             },
             showFileTags: {
                 name: 'Mostrar etiquetas de arquivo',
-                desc: 'Exibir etiquetas clicáveis em itens de arquivo.'
+                desc: 'Exibir etiquetas em itens de arquivo.'
             },
             showFullTagPaths: {
                 name: 'Mostrar caminhos completos de etiquetas',
@@ -2126,6 +2126,10 @@ export const STRINGS_PT_BR = {
             showFileTagsInCompactMode: {
                 name: 'Mostrar etiquetas de arquivo no modo compacto',
                 desc: 'Exibir etiquetas quando data, visualização e imagem estão ocultas.'
+            },
+            selectTagsOnClick: {
+                name: 'Selecionar etiquetas ao clicar',
+                desc: 'Clicar em um emblema de etiqueta seleciona a etiqueta no painel de navegação.'
             },
             showFileProperties: {
                 name: 'Mostrar propriedades de arquivo',
@@ -2204,13 +2208,17 @@ export const STRINGS_PT_BR = {
                 name: 'Mostrar propriedades em linhas separadas',
                 desc: 'Mostrar cada propriedade na sua própria linha.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Vincular emblemas de propriedade a notas',
-                desc: 'Clique em um emblema de propriedade para abrir a nota vinculada.'
+            selectPropertiesOnClick: {
+                name: 'Selecionar propriedades ao clicar',
+                desc: 'Clicar em um emblema de propriedade seleciona a propriedade no painel de navegação.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Vincular emblemas de propriedade a URLs',
-                desc: 'Clique em um emblema de propriedade para abrir a URL vinculada.'
+            openLinkedNotesOnClick: {
+                name: 'Abrir notas vinculadas ao clicar',
+                desc: 'Clicar em um emblema de propriedade com um link para uma nota abre a nota vinculada.'
+            },
+            openUrlsOnClick: {
+                name: 'Abrir URLs ao clicar',
+                desc: 'Clicar em um emblema de propriedade com uma URL abre a URL.'
             },
             dateFormat: {
                 name: 'Formato de data',

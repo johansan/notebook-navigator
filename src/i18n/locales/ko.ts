@@ -2096,7 +2096,7 @@ export const STRINGS_KO = {
             },
             showFileTags: {
                 name: '파일 태그 표시',
-                desc: '파일 항목에 클릭 가능한 태그를 표시합니다.'
+                desc: '파일 항목에 태그를 표시합니다.'
             },
             showFullTagPaths: {
                 name: '전체 태그 경로 표시',
@@ -2113,6 +2113,10 @@ export const STRINGS_KO = {
             showFileTagsInCompactMode: {
                 name: '컴팩트 모드에서 파일 태그 표시',
                 desc: '날짜, 미리보기, 이미지가 숨겨져 있을 때 태그를 표시합니다.'
+            },
+            selectTagsOnClick: {
+                name: '클릭 시 태그 선택',
+                desc: '태그 배지를 클릭하면 탐색 창에서 해당 태그를 선택합니다.'
             },
             showFileProperties: {
                 name: '파일 속성 표시',
@@ -2190,13 +2194,17 @@ export const STRINGS_KO = {
                 name: '속성을 별도 행에 표시',
                 desc: '각 속성을 개별 행에 표시합니다.'
             },
-            linkPropertyPillsToNotes: {
-                name: '속성 배지를 노트에 연결',
-                desc: '속성 배지를 클릭하여 연결된 노트를 엽니다.'
+            selectPropertiesOnClick: {
+                name: '클릭 시 속성 선택',
+                desc: '속성 배지를 클릭하면 탐색 창에서 해당 속성을 선택합니다.'
             },
-            linkPropertyPillsToUrls: {
-                name: '속성 배지를 URL에 연결',
-                desc: '속성 배지를 클릭하여 연결된 URL을 엽니다.'
+            openLinkedNotesOnClick: {
+                name: '클릭 시 연결된 노트 열기',
+                desc: '노트 링크가 있는 속성 배지를 클릭하면 연결된 노트를 엽니다.'
+            },
+            openUrlsOnClick: {
+                name: '클릭 시 URL 열기',
+                desc: 'URL이 있는 속성 배지를 클릭하면 해당 URL을 엽니다.'
             },
             dateFormat: {
                 name: '날짜 형식',

@@ -2096,7 +2096,7 @@ export const STRINGS_AR = {
             },
             showFileTags: {
                 name: 'إظهار وسوم الملفات',
-                desc: 'عرض وسوم قابلة للنقر في عناصر الملفات.'
+                desc: 'عرض الوسوم في عناصر الملفات.'
             },
             showFullTagPaths: {
                 name: 'إظهار مسارات الوسوم الكاملة',
@@ -2113,6 +2113,10 @@ export const STRINGS_AR = {
             showFileTagsInCompactMode: {
                 name: 'إظهار وسوم الملفات في الوضع المضغوط',
                 desc: 'عرض الوسوم عند إخفاء التاريخ والمعاينة والصورة.'
+            },
+            selectTagsOnClick: {
+                name: 'تحديد الوسوم عند النقر',
+                desc: 'النقر على شارة وسم يحدد الوسم في لوحة التنقل.'
             },
             showFileProperties: {
                 name: 'إظهار خصائص الملفات',
@@ -2190,13 +2194,17 @@ export const STRINGS_AR = {
                 name: 'إظهار الخصائص في صفوف منفصلة',
                 desc: 'عرض كل خاصية في صف منفصل.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'ربط شارات الخصائص بالملاحظات',
-                desc: 'انقر على شارة خاصية لفتح الملاحظة المرتبطة.'
+            selectPropertiesOnClick: {
+                name: 'تحديد الخصائص عند النقر',
+                desc: 'النقر على شارة خاصية يحدد الخاصية في لوحة التنقل.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'ربط شارات الخصائص بالروابط',
-                desc: 'انقر على شارة خاصية لفتح الرابط المرتبط.'
+            openLinkedNotesOnClick: {
+                name: 'فتح الملاحظات المرتبطة عند النقر',
+                desc: 'النقر على شارة خاصية تحتوي على رابط ملاحظة يفتح الملاحظة المرتبطة.'
+            },
+            openUrlsOnClick: {
+                name: 'فتح عناوين URL عند النقر',
+                desc: 'النقر على شارة خاصية تحتوي على عنوان URL يفتح العنوان.'
             },
             dateFormat: {
                 name: 'تنسيق التاريخ',

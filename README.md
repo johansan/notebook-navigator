@@ -638,7 +638,13 @@ Notebook Navigator runs locally, but some features make HTTP requests from Obsid
 - **Offline use:** English is bundled. Settings remain available during downloads. The navigator shows a loading screen with **Continue in English**; failed downloads also use English. A download completed after continuing in English is used on the next launch.
 - **Data:** Sends standard HTTP metadata; does not include vault content. Downloaded files contain text data, while language formatting functions remain bundled with the plugin.
 
-### 11.6 Privacy and data handling
+### 11.6 Property links (Optional)
+
+- **Setting:** "Open URLs on click"
+- **Behavior:** Clicking a property pill with a URL opens the URL from the note's frontmatter in your browser, or in the app that handles it, such as a mail app for `mailto:` links.
+- **Data:** Notebook Navigator makes no request itself. The browser or app that opens the URL makes the request.
+
+### 11.7 Privacy and data handling
 
 - Notebook Navigator does not send note content, file names, tags, or debug files to a Notebook Navigator server.
 - Requests to GitHub, YouTube, and any external image host are made directly from your device and include standard HTTP metadata (IP address, user-agent, and similar).

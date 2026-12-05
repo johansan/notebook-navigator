@@ -2106,7 +2106,7 @@ export const STRINGS_PT = {
             },
             showFileTags: {
                 name: 'Mostrar etiquetas de ficheiros',
-                desc: 'Exibir etiquetas clicáveis nos itens de ficheiros.'
+                desc: 'Exibir etiquetas nos itens de ficheiros.'
             },
             showFullTagPaths: {
                 name: 'Mostrar caminhos completos de etiquetas',
@@ -2123,6 +2123,10 @@ export const STRINGS_PT = {
             showFileTagsInCompactMode: {
                 name: 'Mostrar etiquetas de ficheiros no modo compacto',
                 desc: 'Exibir etiquetas quando data, pré-visualização e imagem estão ocultas.'
+            },
+            selectTagsOnClick: {
+                name: 'Selecionar etiquetas ao clicar',
+                desc: 'Clicar numa etiqueta seleciona-a no painel de navegação.'
             },
             showFileProperties: {
                 name: 'Mostrar propriedades de ficheiros',
@@ -2201,13 +2205,17 @@ export const STRINGS_PT = {
                 name: 'Mostrar propriedades em linhas separadas',
                 desc: 'Mostrar cada propriedade na sua própria linha.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Ligar etiquetas de propriedade a notas',
-                desc: 'Clique numa etiqueta de propriedade para abrir a nota ligada.'
+            selectPropertiesOnClick: {
+                name: 'Selecionar propriedades ao clicar',
+                desc: 'Clicar numa etiqueta de propriedade seleciona a propriedade no painel de navegação.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Ligar etiquetas de propriedade a URLs',
-                desc: 'Clique numa etiqueta de propriedade para abrir o URL ligado.'
+            openLinkedNotesOnClick: {
+                name: 'Abrir notas ligadas ao clicar',
+                desc: 'Clicar numa etiqueta de propriedade com uma ligação a uma nota abre a nota ligada.'
+            },
+            openUrlsOnClick: {
+                name: 'Abrir URLs ao clicar',
+                desc: 'Clicar numa etiqueta de propriedade com um URL abre o URL.'
             },
             dateFormat: {
                 name: 'Formato de data',

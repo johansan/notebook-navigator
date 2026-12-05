@@ -2104,7 +2104,7 @@ export const STRINGS_IT = {
             },
             showFileTags: {
                 name: 'Mostra etichette file',
-                desc: 'Visualizza etichette cliccabili negli elementi file.'
+                desc: 'Visualizza etichette negli elementi file.'
             },
             showFullTagPaths: {
                 name: 'Mostra percorsi completi delle etichette',
@@ -2121,6 +2121,10 @@ export const STRINGS_IT = {
             showFileTagsInCompactMode: {
                 name: 'Mostra etichette file in modalità compatta',
                 desc: 'Visualizza le etichette quando data, anteprima e immagine sono nascoste.'
+            },
+            selectTagsOnClick: {
+                name: 'Seleziona le etichette al clic',
+                desc: "Fare clic su un badge etichetta seleziona l'etichetta nel pannello navigazione."
             },
             showFileProperties: {
                 name: 'Mostra proprietà file',
@@ -2199,13 +2203,17 @@ export const STRINGS_IT = {
                 name: 'Mostra proprietà su righe separate',
                 desc: 'Mostra ogni proprietà sulla propria riga.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Collega i badge proprietà alle note',
-                desc: 'Fai clic su un badge proprietà per aprire la nota collegata.'
+            selectPropertiesOnClick: {
+                name: 'Seleziona le proprietà al clic',
+                desc: 'Fare clic su un badge proprietà seleziona la proprietà nel pannello navigazione.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Collega i badge proprietà agli URL',
-                desc: "Fai clic su un badge proprietà per aprire l'URL collegato."
+            openLinkedNotesOnClick: {
+                name: 'Apri le note collegate al clic',
+                desc: 'Fare clic su un badge proprietà con un link a una nota apre la nota collegata.'
+            },
+            openUrlsOnClick: {
+                name: 'Apri gli URL al clic',
+                desc: "Fare clic su un badge proprietà con un URL apre l'URL."
             },
             dateFormat: {
                 name: 'Formato data',

@@ -2100,7 +2100,7 @@ export const STRINGS_TR = {
             },
             showFileTags: {
                 name: 'Dosya etiketlerini göster',
-                desc: 'Dosya öğelerinde tıklanabilir etiketleri görüntüle.'
+                desc: 'Dosya öğelerinde etiketleri görüntüle.'
             },
             showFullTagPaths: {
                 name: 'Tam etiket yollarını göster',
@@ -2117,6 +2117,10 @@ export const STRINGS_TR = {
             showFileTagsInCompactMode: {
                 name: 'Kompakt modda dosya etiketlerini göster',
                 desc: 'Tarih, önizleme ve görsel gizlendiğinde etiketleri görüntüle.'
+            },
+            selectTagsOnClick: {
+                name: 'Tıklayınca etiketleri seç',
+                desc: 'Bir etiket rozetine tıklamak etiketi gezinme bölmesinde seçer.'
             },
             showFileProperties: {
                 name: 'Dosya özelliklerini göster',
@@ -2194,13 +2198,17 @@ export const STRINGS_TR = {
                 name: 'Özellikleri ayrı satırlarda göster',
                 desc: 'Her özelliği kendi satırında göster.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Özellik rozetlerini notlara bağla',
-                desc: 'Bağlantılı notu açmak için bir özellik rozetine tıklayın.'
+            selectPropertiesOnClick: {
+                name: 'Tıklayınca özellikleri seç',
+                desc: 'Bir özellik rozetine tıklamak özelliği gezinme bölmesinde seçer.'
             },
-            linkPropertyPillsToUrls: {
-                name: "Özellik rozetlerini URL'lere bağla",
-                desc: "Bağlantılı URL'yi açmak için bir özellik rozetine tıklayın."
+            openLinkedNotesOnClick: {
+                name: 'Tıklayınca bağlantılı notları aç',
+                desc: 'Not bağlantısı içeren bir özellik rozetine tıklamak bağlantılı notu açar.'
+            },
+            openUrlsOnClick: {
+                name: "Tıklayınca URL'leri aç",
+                desc: "URL içeren bir özellik rozetine tıklamak URL'yi açar."
             },
             dateFormat: {
                 name: 'Tarih formatı',

@@ -108,6 +108,14 @@ export interface ReleaseNote {
  */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
+        version: '3.5.4',
+        date: '2026-12-07',
+        showOnUpdate: true,
+        new: [
+            'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane.'
+        ]
+    },
+    {
         version: '3.5.3',
         date: '2026-11-26',
         showOnUpdate: false,

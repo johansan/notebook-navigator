@@ -2084,7 +2084,7 @@ export const STRINGS_TH = {
             },
             showFileTags: {
                 name: 'แสดงแท็กไฟล์',
-                desc: 'แสดงแท็กที่คลิกได้ในรายการไฟล์'
+                desc: 'แสดงแท็กในรายการไฟล์'
             },
             showFullTagPaths: {
                 name: 'แสดงเส้นทางแท็กเต็ม',
@@ -2101,6 +2101,10 @@ export const STRINGS_TH = {
             showFileTagsInCompactMode: {
                 name: 'แสดงแท็กไฟล์ในโหมดกะทัดรัด',
                 desc: 'แสดงแท็กเมื่อวันที่ ตัวอย่าง และรูปภาพถูกซ่อน'
+            },
+            selectTagsOnClick: {
+                name: 'เลือกแท็กเมื่อคลิก',
+                desc: 'การคลิกป้ายแท็กจะเลือกแท็กในแผงนำทาง'
             },
             showFileProperties: {
                 name: 'แสดงคุณสมบัติไฟล์',
@@ -2178,13 +2182,17 @@ export const STRINGS_TH = {
                 name: 'แสดงคุณสมบัติแยกเป็นบรรทัด',
                 desc: 'แสดงแต่ละคุณสมบัติในบรรทัดของตัวเอง'
             },
-            linkPropertyPillsToNotes: {
-                name: 'เชื่อมโยงป้ายคุณสมบัติไปยังโน้ต',
-                desc: 'คลิกป้ายคุณสมบัติเพื่อเปิดโน้ตที่เชื่อมโยง'
+            selectPropertiesOnClick: {
+                name: 'เลือกคุณสมบัติเมื่อคลิก',
+                desc: 'การคลิกป้ายคุณสมบัติจะเลือกคุณสมบัติในแผงนำทาง'
             },
-            linkPropertyPillsToUrls: {
-                name: 'เชื่อมโยงป้ายคุณสมบัติไปยัง URL',
-                desc: 'คลิกป้ายคุณสมบัติเพื่อเปิด URL ที่เชื่อมโยง'
+            openLinkedNotesOnClick: {
+                name: 'เปิดโน้ตที่เชื่อมโยงเมื่อคลิก',
+                desc: 'การคลิกป้ายคุณสมบัติที่มีลิงก์โน้ตจะเปิดโน้ตที่เชื่อมโยง'
+            },
+            openUrlsOnClick: {
+                name: 'เปิด URL เมื่อคลิก',
+                desc: 'การคลิกป้ายคุณสมบัติที่มี URL จะเปิด URL นั้น'
             },
             dateFormat: {
                 name: 'รูปแบบวันที่',

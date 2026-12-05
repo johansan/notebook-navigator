@@ -2103,7 +2103,7 @@ export const STRINGS_JA = {
             },
             showFileTags: {
                 name: 'ファイルタグを表示',
-                desc: 'ファイル項目にクリック可能なタグを表示します。'
+                desc: 'ファイル項目にタグを表示します。'
             },
             showFullTagPaths: {
                 name: '完全なタグパスを表示',
@@ -2120,6 +2120,10 @@ export const STRINGS_JA = {
             showFileTagsInCompactMode: {
                 name: 'コンパクトモードでファイルタグを表示',
                 desc: '日付、プレビュー、画像が非表示のときにタグを表示します。'
+            },
+            selectTagsOnClick: {
+                name: 'クリックでタグを選択',
+                desc: 'タグピルをクリックすると、ナビゲーションペインでタグを選択します。'
             },
             showFileProperties: {
                 name: 'ファイルプロパティを表示',
@@ -2197,13 +2201,17 @@ export const STRINGS_JA = {
                 name: 'プロパティを別の行に表示',
                 desc: '各プロパティを個別の行に表示します。'
             },
-            linkPropertyPillsToNotes: {
-                name: 'プロパティピルをノートにリンク',
-                desc: 'プロパティピルをクリックしてリンク先のノートを開きます。'
+            selectPropertiesOnClick: {
+                name: 'クリックでプロパティを選択',
+                desc: 'プロパティピルをクリックすると、ナビゲーションペインでプロパティを選択します。'
             },
-            linkPropertyPillsToUrls: {
-                name: 'プロパティピルをURLにリンク',
-                desc: 'プロパティピルをクリックしてリンク先のURLを開きます。'
+            openLinkedNotesOnClick: {
+                name: 'クリックでリンク先のノートを開く',
+                desc: 'ノートへのリンクを含むプロパティピルをクリックすると、リンク先のノートを開きます。'
+            },
+            openUrlsOnClick: {
+                name: 'クリックでURLを開く',
+                desc: 'URLを含むプロパティピルをクリックすると、そのURLを開きます。'
             },
             dateFormat: {
                 name: '日付形式',

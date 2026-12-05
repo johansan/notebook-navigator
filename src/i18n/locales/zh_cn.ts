@@ -2085,7 +2085,7 @@ export const STRINGS_ZH_CN = {
             },
             showFileTags: {
                 name: '显示文件标签',
-                desc: '在文件项中显示可点击的标签。'
+                desc: '在文件项中显示标签。'
             },
             showFullTagPaths: {
                 name: '显示完整标签路径',
@@ -2102,6 +2102,10 @@ export const STRINGS_ZH_CN = {
             showFileTagsInCompactMode: {
                 name: '在精简模式中显示文件标签',
                 desc: '当日期、预览和图像被隐藏时显示标签。'
+            },
+            selectTagsOnClick: {
+                name: '点击时选中标签',
+                desc: '点击标签标记会在导航窗格中选中该标签。'
             },
             showFileProperties: {
                 name: '显示文件属性',
@@ -2179,13 +2183,17 @@ export const STRINGS_ZH_CN = {
                 name: '在单独的行中显示属性',
                 desc: '将每个属性显示在单独的行中。'
             },
-            linkPropertyPillsToNotes: {
-                name: '将属性标记链接到笔记',
-                desc: '点击属性标记以打开链接的笔记。'
+            selectPropertiesOnClick: {
+                name: '点击时选中属性',
+                desc: '点击属性标记会在导航窗格中选中该属性。'
             },
-            linkPropertyPillsToUrls: {
-                name: '将属性标记链接到 URL',
-                desc: '点击属性标记以打开链接的 URL。'
+            openLinkedNotesOnClick: {
+                name: '点击时打开链接的笔记',
+                desc: '点击包含笔记链接的属性标记会打开链接的笔记。'
+            },
+            openUrlsOnClick: {
+                name: '点击时打开 URL',
+                desc: '点击包含 URL 的属性标记会打开该 URL。'
             },
             dateFormat: {
                 name: '日期格式',

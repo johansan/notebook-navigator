@@ -2099,7 +2099,7 @@ export const STRINGS_VI = {
             },
             showFileTags: {
                 name: 'Hiện thẻ tệp',
-                desc: 'Hiển thị thẻ có thể nhấn trong mục tệp.'
+                desc: 'Hiển thị thẻ trong mục tệp.'
             },
             showFullTagPaths: {
                 name: 'Hiện đường dẫn thẻ đầy đủ',
@@ -2116,6 +2116,10 @@ export const STRINGS_VI = {
             showFileTagsInCompactMode: {
                 name: 'Hiện thẻ tệp ở chế độ gọn',
                 desc: 'Hiển thị thẻ khi ngày, xem trước và ảnh bị ẩn.'
+            },
+            selectTagsOnClick: {
+                name: 'Chọn thẻ khi nhấp',
+                desc: 'Nhấp vào nhãn thẻ sẽ chọn thẻ trong ngăn điều hướng.'
             },
             showFileProperties: {
                 name: 'Hiện thuộc tính tệp',
@@ -2193,13 +2197,17 @@ export const STRINGS_VI = {
                 name: 'Hiển thị thuộc tính trên các dòng riêng',
                 desc: 'Hiển thị mỗi thuộc tính trên một dòng riêng.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Liên kết nhãn thuộc tính với ghi chú',
-                desc: 'Nhấp vào nhãn thuộc tính để mở ghi chú được liên kết.'
+            selectPropertiesOnClick: {
+                name: 'Chọn thuộc tính khi nhấp',
+                desc: 'Nhấp vào nhãn thuộc tính sẽ chọn thuộc tính trong ngăn điều hướng.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Liên kết nhãn thuộc tính với URL',
-                desc: 'Nhấp vào nhãn thuộc tính để mở URL được liên kết.'
+            openLinkedNotesOnClick: {
+                name: 'Mở ghi chú được liên kết khi nhấp',
+                desc: 'Nhấp vào nhãn thuộc tính có liên kết ghi chú sẽ mở ghi chú được liên kết.'
+            },
+            openUrlsOnClick: {
+                name: 'Mở URL khi nhấp',
+                desc: 'Nhấp vào nhãn thuộc tính có URL sẽ mở URL đó.'
             },
             dateFormat: {
                 name: 'Định dạng ngày',

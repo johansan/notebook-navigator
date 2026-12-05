@@ -631,7 +631,10 @@ export function useFileItemPills({
             const propertySearchKey = parsedPropertyNode?.key || trimmedFieldKey;
             const propertySearchValuePath = isKeyOnlyValue ? null : (parsedPropertyNode?.valuePath ?? normalizedValuePath);
             const normalizedPropertySearchKey = casefold(propertySearchKey);
+            // Gates plain-click selection and modifier-click search edits only; pills with an enabled link still open
+            // it, and with the setting off any other pill gets no click handler, so a click reaches the file row
             const canNavigateToProperty =
+                settings.filePropertyClickSelectsProperty &&
                 propertyNodeId !== undefined &&
                 normalizedPropertySearchKey.length > 0 &&
                 visibleNavigationPropertyKeys.has(normalizedPropertySearchKey);
@@ -698,6 +701,7 @@ export function useFileItemPills({
         propertyColorSignature,
         propertySearchTermsByValue,
         settings.colorFileProperties,
+        settings.filePropertyClickSelectsProperty,
         settings.prioritizeColoredFileProperties,
         settings.propertyChildOrder,
         showProperties,
@@ -906,6 +910,9 @@ export function useFileItemPills({
             return null;
         }
 
+        // Passive tag pills get no click handler, so a click bubbles to the file row and selects the note
+        const isTagClickable = settings.fileTagClickSelectsTag;
+
         return (
             <div className="nn-file-tags">
                 {categorizedTags.map((tag, index) => {
@@ -927,12 +934,12 @@ export function useFileItemPills({
                     return (
                         <span
                             key={index}
-                            className="nn-file-tag nn-clickable-tag"
+                            className={isTagClickable ? 'nn-file-tag nn-clickable-tag' : 'nn-file-tag'}
                             data-has-color={tagColor ? 'true' : undefined}
                             data-has-background={tagBackground ? 'true' : undefined}
-                            onClick={event => handleTagClick(event, tag)}
-                            role="button"
-                            tabIndex={0}
+                            onClick={isTagClickable ? event => handleTagClick(event, tag) : undefined}
+                            role={isTagClickable ? 'button' : undefined}
+                            tabIndex={isTagClickable ? 0 : undefined}
                             style={tagColor || tagBackground ? tagStyle : undefined}
                         >
                             {tagIconId ? <ServiceIcon iconId={tagIconId} className="nn-file-pill-inline-icon" aria-hidden={true} /> : null}
@@ -942,7 +949,15 @@ export function useFileItemPills({
                 })}
             </div>
         );
-    }, [categorizedTags, getTagDisplayName, handleTagClick, shouldShowFileTags, tagColorData, tagPillIcons]);
+    }, [
+        categorizedTags,
+        getTagDisplayName,
+        handleTagClick,
+        settings.fileTagClickSelectsTag,
+        shouldShowFileTags,
+        tagColorData,
+        tagPillIcons
+    ]);
 
     const propertyRowsNode = useMemo(() => {
         if (!shouldShowProperty) {

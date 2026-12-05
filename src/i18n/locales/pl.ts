@@ -2108,7 +2108,7 @@ export const STRINGS_PL = {
             },
             showFileTags: {
                 name: 'Pokaż tagi plików',
-                desc: 'Wyświetla klikalne tagi w elementach plików.'
+                desc: 'Wyświetla tagi w elementach plików.'
             },
             showFullTagPaths: {
                 name: 'Pokaż kompletne ścieżki tagów',
@@ -2125,6 +2125,10 @@ export const STRINGS_PL = {
             showFileTagsInCompactMode: {
                 name: 'Pokaż tagi plików w trybie kompaktowym',
                 desc: 'Wyświetla tagi, gdy data, podgląd i obraz są ukryte.'
+            },
+            selectTagsOnClick: {
+                name: 'Zaznaczaj tagi po kliknięciu',
+                desc: 'Kliknięcie etykiety tagu zaznacza tag w panelu nawigacji.'
             },
             showFileProperties: {
                 name: 'Pokaż atrybuty plików',
@@ -2203,13 +2207,17 @@ export const STRINGS_PL = {
                 name: 'Pokaż atrybuty w osobnych wierszach',
                 desc: 'Wyświetl każdy atrybut w osobnym wierszu.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Połącz etykiety atrybutów z notatkami',
-                desc: 'Kliknij etykietę atrybutu, aby otworzyć powiązaną notatkę.'
+            selectPropertiesOnClick: {
+                name: 'Zaznaczaj atrybuty po kliknięciu',
+                desc: 'Kliknięcie etykiety atrybutu zaznacza atrybut w panelu nawigacji.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Połącz etykiety atrybutów z adresami URL',
-                desc: 'Kliknij etykietę atrybutu, aby otworzyć powiązany adres URL.'
+            openLinkedNotesOnClick: {
+                name: 'Otwieraj powiązane notatki po kliknięciu',
+                desc: 'Kliknięcie etykiety atrybutu z linkiem do notatki otwiera powiązaną notatkę.'
+            },
+            openUrlsOnClick: {
+                name: 'Otwieraj adresy URL po kliknięciu',
+                desc: 'Kliknięcie etykiety atrybutu z adresem URL otwiera ten adres.'
             },
             dateFormat: {
                 name: 'Format daty',

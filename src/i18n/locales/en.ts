@@ -2093,7 +2093,7 @@ export const STRINGS_EN = {
             },
             showFileTags: {
                 name: 'Show file tags',
-                desc: 'Display clickable tags in file items.'
+                desc: 'Display tags in file items.'
             },
             showFullTagPaths: {
                 name: 'Show full tag paths',
@@ -2110,6 +2110,10 @@ export const STRINGS_EN = {
             showFileTagsInCompactMode: {
                 name: 'Show file tags in compact mode',
                 desc: 'Display tags when date, preview, and image are hidden.'
+            },
+            selectTagsOnClick: {
+                name: 'Select tags on click',
+                desc: 'Clicking a tag pill selects the tag in the navigation pane.'
             },
             showFileProperties: {
                 name: 'Show file properties',
@@ -2139,13 +2143,17 @@ export const STRINGS_EN = {
                 name: 'Show properties on separate rows',
                 desc: 'Display each property on its own row.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Link property pills to notes',
-                desc: 'Click a property pill to open the linked note.'
+            selectPropertiesOnClick: {
+                name: 'Select properties on click',
+                desc: 'Clicking a property pill selects the property in the navigation pane.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Link property pills to URLs',
-                desc: 'Click a property pill to open the linked URL.'
+            openLinkedNotesOnClick: {
+                name: 'Open linked notes on click',
+                desc: 'Clicking a property pill with a note link opens the linked note.'
+            },
+            openUrlsOnClick: {
+                name: 'Open URLs on click',
+                desc: 'Clicking a property pill with a URL opens the URL.'
             },
             textCountType: {
                 name: 'Count type',

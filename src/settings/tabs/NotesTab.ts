@@ -369,6 +369,11 @@ export function createNotesSettingDefinitions(context: SettingsTabContext): Sett
                     name: strings.settings.items.showFileTagsInCompactMode.name,
                     desc: strings.settings.items.showFileTagsInCompactMode.desc,
                     visible: () => plugin.settings.showFileTags
+                }),
+                createToggleDefinition('fileTagClickSelectsTag', {
+                    name: strings.settings.items.selectTagsOnClick.name,
+                    desc: strings.settings.items.selectTagsOnClick.desc,
+                    visible: () => plugin.settings.showFileTags
                 })
             ],
             { visible: () => plugin.settings.showTags }
@@ -398,14 +403,19 @@ export function createNotesSettingDefinitions(context: SettingsTabContext): Sett
                 desc: strings.settings.items.showPropertiesOnSeparateRows.desc,
                 visible: () => plugin.settings.showFileProperties
             }),
+            createToggleDefinition('filePropertyClickSelectsProperty', {
+                name: strings.settings.items.selectPropertiesOnClick.name,
+                desc: strings.settings.items.selectPropertiesOnClick.desc,
+                visible: () => plugin.settings.showFileProperties
+            }),
             createToggleDefinition('enablePropertyInternalLinks', {
-                name: strings.settings.items.linkPropertyPillsToNotes.name,
-                desc: strings.settings.items.linkPropertyPillsToNotes.desc,
+                name: strings.settings.items.openLinkedNotesOnClick.name,
+                desc: strings.settings.items.openLinkedNotesOnClick.desc,
                 visible: () => plugin.settings.showFileProperties
             }),
             createToggleDefinition('enablePropertyExternalLinks', {
-                name: strings.settings.items.linkPropertyPillsToUrls.name,
-                desc: strings.settings.items.linkPropertyPillsToUrls.desc,
+                name: strings.settings.items.openUrlsOnClick.name,
+                desc: strings.settings.items.openUrlsOnClick.desc,
                 visible: () => plugin.settings.showFileProperties
             })
         ]),

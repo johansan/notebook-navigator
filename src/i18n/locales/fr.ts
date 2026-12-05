@@ -2112,7 +2112,7 @@ export const STRINGS_FR = {
             },
             showFileTags: {
                 name: 'Afficher les mots-clés de fichier',
-                desc: 'Affiche les mots-clés cliquables dans les éléments de fichier.'
+                desc: 'Affiche les mots-clés dans les éléments de fichier.'
             },
             showFullTagPaths: {
                 name: 'Afficher les chemins complets des mots-clés',
@@ -2129,6 +2129,10 @@ export const STRINGS_FR = {
             showFileTagsInCompactMode: {
                 name: 'Afficher les mots-clés de fichier en mode compact',
                 desc: "Afficher les mots-clés lorsque la date, l'aperçu et l'image sont masqués."
+            },
+            selectTagsOnClick: {
+                name: 'Sélectionner les mots-clés au clic',
+                desc: 'Cliquer sur une pastille de mot-clé sélectionne le mot-clé dans le panneau de navigation.'
             },
             showFileProperties: {
                 name: 'Afficher les propriétés de fichier',
@@ -2207,13 +2211,17 @@ export const STRINGS_FR = {
                 name: 'Afficher les propriétés sur des lignes séparées',
                 desc: 'Afficher chaque propriété sur sa propre ligne.'
             },
-            linkPropertyPillsToNotes: {
-                name: 'Lier les pastilles de propriété aux notes',
-                desc: 'Cliquer sur une pastille de propriété pour ouvrir la note liée.'
+            selectPropertiesOnClick: {
+                name: 'Sélectionner les propriétés au clic',
+                desc: 'Cliquer sur une pastille de propriété sélectionne la propriété dans le panneau de navigation.'
             },
-            linkPropertyPillsToUrls: {
-                name: 'Lier les pastilles de propriété aux URLs',
-                desc: "Cliquer sur une pastille de propriété pour ouvrir l'URL liée."
+            openLinkedNotesOnClick: {
+                name: 'Ouvrir les notes liées au clic',
+                desc: 'Cliquer sur une pastille de propriété contenant un lien vers une note ouvre la note liée.'
+            },
+            openUrlsOnClick: {
+                name: 'Ouvrir les URL au clic',
+                desc: "Cliquer sur une pastille de propriété contenant une URL ouvre l'URL."
             },
             dateFormat: {
                 name: 'Format de date',
