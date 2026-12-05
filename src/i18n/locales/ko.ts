@@ -2748,7 +2748,7 @@ export const STRINGS_KO = {
                     { headline: '프레젠테이션을 웹 페이지로 공유하세요.', subtext: '무료 계정으로 게시하세요.' },
                     { headline: 'Blender 같은 고급 3D 조명.', subtext: '포인트, 디렉셔널, 스폿, 영역 조명.' },
                     { headline: '프레젠테이션을 Git으로 관리하세요.', subtext: '프레젠테이션은 MD 파일과 JSON 파일입니다.' },
-                    { headline: 'Obsidian에서 글 내용에 집중하세요.', subtext: '편집은 Obsidian에서, 배치는 MarkdownPoint에서.' },
+                    { headline: '방해 없이 내용에 집중하세요.', subtext: '편집은 Obsidian에서, 배치는 MarkdownPoint에서.' },
                     { headline: '고급 테마 지원.', subtext: '직접 만들거나 온라인 갤러리를 둘러보세요.' },
                     { headline: '강체 물리 내장.', subtext: '3D 장면이 살아 움직이게 하세요.' },
                     { headline: '고급 도형 연산.', subtext: '도형 합치기, 빼기, 교차 또는 제외.' },

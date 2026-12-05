@@ -2755,7 +2755,7 @@ export const STRINGS_ID = {
                     { headline: 'Bagikan presentasi sebagai halaman web.', subtext: 'Terbitkan dengan akun gratis.' },
                     { headline: 'Pencahayaan 3D lanjutan seperti Blender.', subtext: 'Cahaya titik, terarah, sorot, dan area.' },
                     { headline: 'Lacak presentasi Anda di Git.', subtext: 'Presentasi berupa satu file MD dan satu file JSON.' },
-                    { headline: 'Fokus pada konten teks di Obsidian.', subtext: 'Edit di Obsidian, tata di MarkdownPoint.' },
+                    { headline: 'Fokus pada konten tanpa gangguan.', subtext: 'Edit di Obsidian, tata di MarkdownPoint.' },
                     { headline: 'Dukungan tema lanjutan.', subtext: 'Buat tema sendiri atau telusuri galeri online.' },
                     { headline: 'Fisika benda tegar bawaan.', subtext: 'Hidupkan adegan 3D Anda.' },
                     { headline: 'Operasi bentuk lanjutan.', subtext: 'Satukan, kurangi, iris, atau kecualikan bentuk.' },

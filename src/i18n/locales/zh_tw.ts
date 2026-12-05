@@ -2738,7 +2738,7 @@ export const STRINGS_ZH_TW = {
                     { headline: '把簡報分享成網頁。', subtext: '用免費帳號發布。' },
                     { headline: '像 Blender 一樣的進階 3D 打光。', subtext: '點光、平行光、聚光和面光。' },
                     { headline: '用 Git 管理你的簡報。', subtext: '簡報就是一個 MD 檔和一個 JSON 檔。' },
-                    { headline: '在 Obsidian 裡專注於文字內容。', subtext: '在 Obsidian 編輯，到 MarkdownPoint 編排。' },
+                    { headline: '專注於內容，不受干擾。', subtext: '在 Obsidian 編輯，到 MarkdownPoint 編排。' },
                     { headline: '進階主題支援。', subtext: '自己製作，或瀏覽線上藝廊。' },
                     { headline: '內建剛體物理。', subtext: '讓你的 3D 場景活起來。' },
                     { headline: '進階形狀運算。', subtext: '聯集、減去、交集或排除形狀。' },

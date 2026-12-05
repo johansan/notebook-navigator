@@ -2752,7 +2752,7 @@ export const STRINGS_VI = {
                     { headline: 'Chia sẻ bài thuyết trình thành trang web.', subtext: 'Đăng bằng tài khoản miễn phí.' },
                     { headline: 'Ánh sáng 3D nâng cao như trong Blender.', subtext: 'Đèn điểm, định hướng, spot và vùng.' },
                     { headline: 'Theo dõi bài thuyết trình trong Git.', subtext: 'Bài thuyết trình là một tệp MD và một tệp JSON.' },
-                    { headline: 'Tập trung vào nội dung chữ ở Obsidian.', subtext: 'Sửa trong Obsidian, sắp xếp trong MarkdownPoint.' },
+                    { headline: 'Tập trung vào nội dung, không phân tâm.', subtext: 'Sửa trong Obsidian, sắp xếp trong MarkdownPoint.' },
                     { headline: 'Hỗ trợ chủ đề nâng cao.', subtext: 'Tự tạo chủ đề hoặc duyệt thư viện trực tuyến.' },
                     { headline: 'Vật lý vật rắn tích hợp sẵn.', subtext: 'Làm cảnh 3D của bạn sống động.' },
                     { headline: 'Phép toán hình nâng cao.', subtext: 'Hợp, trừ, giao hoặc loại trừ hình.' },

@@ -2756,7 +2756,7 @@ export const STRINGS_JA = {
                     { headline: 'プレゼンをウェブページで共有できます。', subtext: '無料アカウントで公開できます。' },
                     { headline: 'Blender のような高度な 3D 照明。', subtext: 'ポイント、指向性、スポット、エリアライト。' },
                     { headline: 'プレゼンを Git で管理できます。', subtext: 'プレゼンは MD ファイルと JSON ファイルです。' },
-                    { headline: 'Obsidian では文章に集中できます。', subtext: 'Obsidian で編集、MarkdownPoint で配置。' },
+                    { headline: '気が散らずに内容に集中できます。', subtext: 'Obsidian で編集、MarkdownPoint で配置。' },
                     { headline: '高度なテーマ機能。', subtext: '自作するか、オンラインギャラリーをブラウズ。' },
                     { headline: '剛体物理演算を内蔵。', subtext: '3D シーンを生き生きと動かせます。' },
                     { headline: '高度な図形操作。', subtext: '図形を結合、減算、交差、除外できます。' },

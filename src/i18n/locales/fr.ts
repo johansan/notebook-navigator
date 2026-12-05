@@ -2772,7 +2772,7 @@ export const STRINGS_FR = {
                     { headline: 'Partagez vos présentations en pages web.', subtext: 'Publiez-les avec un compte gratuit.' },
                     { headline: 'Éclairage 3D avancé comme dans Blender.', subtext: 'Lumières point, directionnelle, spot et surface.' },
                     { headline: 'Versionnez vos présentations avec Git.', subtext: 'Une présentation est un fichier MD et un JSON.' },
-                    { headline: 'Concentrez-vous sur le texte.', subtext: 'Obsidian pour écrire, MarkdownPoint pour agencer.' },
+                    { headline: 'Restez concentré sur le contenu.', subtext: 'Obsidian pour écrire, MarkdownPoint pour agencer.' },
                     { headline: 'Prise en charge avancée des thèmes.', subtext: 'Créez le vôtre ou parcourez la galerie en ligne.' },
                     { headline: 'Physique des corps rigides intégrée.', subtext: 'Donnez vie à vos scènes 3D.' },
                     { headline: 'Opérations avancées sur les figures.', subtext: 'Unir, soustraire, croiser ou exclure des figures.' },

@@ -2745,7 +2745,7 @@ export const STRINGS_EN = {
                     { headline: 'Share presentations as web pages.', subtext: 'Publish them with a free account.' },
                     { headline: 'Advanced 3D lighting like Blender.', subtext: 'Point, directional, spot, and area lights.' },
                     { headline: 'Track your presentations in Git.', subtext: 'A presentation is an MD file and a JSON file.' },
-                    { headline: 'Focus on text content in Obsidian.', subtext: 'Edit in Obsidian, arrange in MarkdownPoint.' },
+                    { headline: 'Focus on content without distractions.', subtext: 'Edit in Obsidian, arrange in MarkdownPoint.' },
                     { headline: 'Advanced theming support.', subtext: 'Build your own or browse the online gallery.' },
                     { headline: 'Rigid-body physics built-in.', subtext: 'Make your 3D scenes come alive.' },
                     { headline: 'Advanced shape operations.', subtext: 'Unite, subtract, intersect, or exclude shapes.' },

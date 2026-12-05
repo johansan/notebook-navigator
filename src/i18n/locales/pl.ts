@@ -2762,7 +2762,7 @@ export const STRINGS_PL = {
                     { headline: 'Udostępnij prezentacje jako strony WWW.', subtext: 'Opublikuj je z darmowym kontem.' },
                     { headline: 'Zaawansowane światło 3D jak z Blendera.', subtext: 'Punktowe, kierunkowe, stożkowe i obszarowe.' },
                     { headline: 'Śledź zmiany prezentacji w Git.', subtext: 'Prezentacja to plik MD i plik JSON.' },
-                    { headline: 'Skup się na treści w Obsidian.', subtext: 'Edytuj w Obsidian, układaj w MarkdownPoint.' },
+                    { headline: 'Skup się na treści bez rozpraszaczy.', subtext: 'Edytuj w Obsidian, układaj w MarkdownPoint.' },
                     { headline: 'Zaawansowana obsługa motywów.', subtext: 'Stwórz własny albo przeglądaj galerię online.' },
                     { headline: 'Wbudowana fizyka brył sztywnych.', subtext: 'Ożyw swoje sceny 3D.' },
                     { headline: 'Zaawansowane operacje na kształtach.', subtext: 'Suma, różnica, część wspólna lub wykluczenie.' },

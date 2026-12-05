@@ -2766,7 +2766,7 @@ export const STRINGS_ES = {
                     { headline: 'Comparte presentaciones en la web.', subtext: 'Publícalas con una cuenta gratis.' },
                     { headline: 'Iluminación 3D avanzada como Blender.', subtext: 'Luces de tipo punto, direccional, foco y área.' },
                     { headline: 'Versiona tus presentaciones con Git.', subtext: 'Una presentación es un archivo MD y otro JSON.' },
-                    { headline: 'En Obsidian, céntrate en el texto.', subtext: 'Edita en Obsidian, organiza en MarkdownPoint.' },
+                    { headline: 'Céntrate en el contenido sin distracciones.', subtext: 'Edita en Obsidian, organiza en MarkdownPoint.' },
                     { headline: 'Funciones avanzadas de temas.', subtext: 'Crea el tuyo o explora la galería en línea.' },
                     { headline: 'Física de cuerpos rígidos integrada.', subtext: 'Da vida a tus escenas 3D.' },
                     { headline: 'Operaciones avanzadas con figuras.', subtext: 'Unir, restar, intersecar o excluir figuras.' },
