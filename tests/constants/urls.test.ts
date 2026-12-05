@@ -16,49 +16,21 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import { describe, expect, it } from 'vitest';
-import { getReleaseBannerUrl, getReleaseVideoOpenUrl, getReleaseVideoUrl } from '../../src/constants/urls';
+import { getReleaseBannerUrl, getReleaseVideoOpenUrl } from '../../src/constants/urls';
 
 describe('release banner URLs', () => {
     it('keeps the file extension declared by the release note', () => {
         expect(getReleaseBannerUrl('3.3.4.gif')).toBe(
             'https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/3.3.4.gif'
         );
-        expect(getReleaseBannerUrl('3.3.3.jpg')).toBe(
-            'https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/3.3.3.jpg'
-        );
-    });
-});
-
-describe('release video URLs', () => {
-    it('uses raw GitHub URLs for embedded release videos', () => {
-        expect(getReleaseVideoUrl(true, '3.1.3')).toBe(
-            'https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/3.1.3.mp4'
-        );
-        expect(getReleaseVideoUrl('sidebar-resize', '3.1.3')).toBe(
-            'https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/sidebar-resize.mp4'
+        expect(getReleaseBannerUrl('3.6.0.mp4')).toBe(
+            'https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/3.6.0.mp4'
         );
     });
 
-    it('uses browser-playable CDN URLs when opening repository-hosted release videos', () => {
-        expect(getReleaseVideoOpenUrl(true, '3.1.3')).toBe(
-            'https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/3.1.3.mp4'
+    it('uses browser-playable CDN URLs when opening release videos', () => {
+        expect(getReleaseVideoOpenUrl('3.6.0.mp4')).toBe(
+            'https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/3.6.0.mp4'
         );
-        expect(getReleaseVideoOpenUrl('sidebar-resize', '3.1.3')).toBe(
-            'https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/sidebar-resize.mp4'
-        );
-    });
-
-    it('keeps explicit release video URLs unchanged', () => {
-        const url = 'https://example.com/video.mp4';
-
-        expect(getReleaseVideoUrl(url, '3.1.3')).toBe(url);
-        expect(getReleaseVideoOpenUrl(url, '3.1.3')).toBe(url);
-    });
-
-    it('returns null for missing release video sources', () => {
-        expect(getReleaseVideoUrl(false, '3.1.3')).toBeNull();
-        expect(getReleaseVideoOpenUrl(false, '3.1.3')).toBeNull();
-        expect(getReleaseVideoUrl('', '3.1.3')).toBeNull();
-        expect(getReleaseVideoOpenUrl('', '3.1.3')).toBeNull();
     });
 });
