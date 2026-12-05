@@ -38,6 +38,7 @@ import {
 } from '../../types';
 import type { PropertyTreeNode, TagTreeNode } from '../../types/storage';
 import type { InclusionOperator } from '../../utils/filterSearch';
+import { hasSubfolders } from '../../utils/fileFilters';
 import { getFolderNote, openFolderNoteFile, revealFolderNoteInNavigator, type FolderNoteOpenContext } from '../../utils/folderNotes';
 import { runAsyncAction } from '../../utils/async';
 import { resolveFolderNoteClickOpenContext, resolveFolderNoteDefaultOpenContext } from '../../utils/keyboardOpenContext';
@@ -70,6 +71,9 @@ interface UseNavigationPaneTreeInteractionsProps {
     app: App;
     commandQueue: CommandQueueService | null;
     settings: NotebookNavigatorSettings;
+    /** Hide folders patterns of the active profile, which folder clicks apply to subfolders as the chevron does. */
+    hiddenFolders: string[];
+    showHiddenItems: boolean;
     uiState: UIStateLike;
     expansionState: ExpansionStateLike;
     expansionDispatch: Dispatch<ExpansionAction>;
@@ -110,6 +114,8 @@ export function useNavigationPaneTreeInteractions({
     app,
     commandQueue,
     settings,
+    hiddenFolders,
+    showHiddenItems,
     uiState,
     expansionState,
     expansionDispatch,
@@ -174,7 +180,10 @@ export function useNavigationPaneTreeInteractions({
                 clearActiveShortcut();
             }
 
-            const hasChildFolders = folder.children.some(child => child instanceof TFolder);
+            // Uses the chevron's rule: Hide folders patterns skip subfolders unless Show hidden items is on. Counting
+            // subfolders the patterns hide would spend the click on an expansion with nothing visible under it, and
+            // single pane would stay on the navigation pane.
+            const hasChildFolders = hasSubfolders(folder, hiddenFolders, showHiddenItems);
             const isExpanded = isFolderEffectivelyExpanded(folder.path, expansionState.expandedFolders, settings.showRootFolder);
             const isSelectedFolder =
                 selectionState.selectionType === ItemType.FOLDER && selectionState.selectedFolder?.path === folder.path;
@@ -209,10 +218,12 @@ export function useNavigationPaneTreeInteractions({
             clearActiveShortcut,
             expansionState.expandedFolders,
             handleFolderToggle,
+            hiddenFolders,
             selectionDispatch,
             selectionState.selectedFolder,
             selectionState.selectionType,
             settings,
+            showHiddenItems,
             uiDispatch,
             uiState.singlePane
         ]
@@ -235,8 +246,9 @@ export function useNavigationPaneTreeInteractions({
                 selectionState.selectionType === ItemType.FOLDER && selectionState.selectedFolder?.path === folder.path;
             selectionDispatch({ type: 'SET_SELECTED_FOLDER', folder, autoSelectedFile: null });
 
-            // Folder-note name clicks stop before the row click handler, so automatic expansion must run in this branch.
-            const hasChildFolders = folder.children.some(child => child instanceof TFolder);
+            // Folder-note name clicks stop before the row click handler, so automatic expansion must run in this branch,
+            // with the same subfolder rule as the row click.
+            const hasChildFolders = hasSubfolders(folder, hiddenFolders, showHiddenItems);
             const isExpanded = isFolderEffectivelyExpanded(folder.path, expansionState.expandedFolders, settings.showRootFolder);
             if (settings.autoExpandNavItems && hasChildFolders && !isExpanded) {
                 handleFolderToggle(folder.path);
@@ -270,11 +282,13 @@ export function useNavigationPaneTreeInteractions({
             focusListPaneAfterRightSidebarFolderNoteSelection,
             handleFolderClick,
             handleFolderToggle,
+            hiddenFolders,
             openFolderNoteInRightSidebar,
             selectionDispatch,
             selectionState.selectedFolder,
             selectionState.selectionType,
-            settings
+            settings,
+            showHiddenItems
         ]
     );
 

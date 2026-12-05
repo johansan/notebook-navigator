@@ -501,6 +501,8 @@ export const NavigationPane = React.memo(
             app,
             commandQueue,
             settings,
+            hiddenFolders: activeProfile.hiddenFolders,
+            showHiddenItems,
             uiState,
             expansionState,
             expansionDispatch,

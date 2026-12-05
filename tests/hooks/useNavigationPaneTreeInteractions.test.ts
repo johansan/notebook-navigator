@@ -149,6 +149,8 @@ describe('useNavigationPaneTreeInteractions', () => {
                 app: new App(),
                 commandQueue: null,
                 settings: DEFAULT_SETTINGS,
+                hiddenFolders: [],
+                showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {
                     expandedFolders: new Set(),
@@ -218,6 +220,8 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'right-sidebar',
                     showNearestFolderNoteInSidebar: false
                 },
+                hiddenFolders: [],
+                showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {
                     expandedFolders: new Set(),
@@ -265,6 +269,149 @@ describe('useNavigationPaneTreeInteractions', () => {
         });
     });
 
+    it.each([
+        { showHiddenItems: false, expectsExpansion: false, activatedPane: 'files' },
+        { showHiddenItems: true, expectsExpansion: true, activatedPane: 'navigation' }
+    ])(
+        'expands on selection in single-pane mode only when hidden subfolders are shown (show hidden items: $showHiddenItems)',
+        ({ showHiddenItems, expectsExpansion, activatedPane }) => {
+            const app = new App();
+            const folder = createTestFolder(app, 'Documents');
+            addChildFolder(app, folder, 'Documents/_attachments');
+            const expansionDispatch = vi.fn();
+            const uiDispatch = vi.fn();
+            let captured: NavigationPaneTreeInteractionsResult | null = null;
+
+            function Harness() {
+                captured = useNavigationPaneTreeInteractions({
+                    app,
+                    commandQueue: null,
+                    settings: {
+                        ...DEFAULT_SETTINGS,
+                        autoExpandNavItems: true
+                    },
+                    hiddenFolders: ['_*'],
+                    showHiddenItems,
+                    uiState: { singlePane: true },
+                    expansionState: {
+                        expandedFolders: new Set(),
+                        expandedTags: new Set(),
+                        expandedProperties: new Set(),
+                        expandedVirtualFolders: new Set()
+                    },
+                    expansionDispatch,
+                    selectionState: createSelectionState(),
+                    selectionDispatch: vi.fn(),
+                    uiDispatch,
+                    propertyTreeService: null,
+                    tagTree: new Map(),
+                    propertyTree: new Map(),
+                    tagsVirtualFolderHasChildren: false,
+                    setShortcutsExpanded: vi.fn(),
+                    setRecentNotesExpanded: vi.fn(),
+                    clearActiveShortcut: vi.fn(),
+                    openFolderNoteInRightSidebar: vi.fn(),
+                    onModifySearchWithTag: vi.fn(),
+                    onModifySearchWithProperty: vi.fn()
+                });
+                return null;
+            }
+
+            renderToStaticMarkup(React.createElement(Harness));
+
+            expect(captured).not.toBeNull();
+            if (!captured) {
+                throw new Error('Expected hook result');
+            }
+            const result = captured as NavigationPaneTreeInteractionsResult;
+
+            result.handleFolderClick(folder);
+
+            if (expectsExpansion) {
+                expect(expansionDispatch).toHaveBeenCalledWith({
+                    type: 'TOGGLE_FOLDER_EXPANDED',
+                    folderPath: folder.path
+                });
+            } else {
+                expect(expansionDispatch).not.toHaveBeenCalled();
+            }
+            expect(uiDispatch).toHaveBeenCalledTimes(1);
+            expect(uiDispatch).toHaveBeenCalledWith({ type: 'ACTIVATE_PANE', target: activatedPane });
+        }
+    );
+
+    it('opens a folder note link without expanding when every subfolder is hidden', () => {
+        const app = new App();
+        const folder = createTestFolder(app, 'Documents');
+        addFolderNote(app, folder, 'Documents/index.md');
+        const folderNote = app.vault.getFileByPath('Documents/index.md');
+        if (!folderNote) {
+            throw new Error('Expected folder note');
+        }
+        addChildFolder(app, folder, 'Documents/_attachments');
+        const expansionDispatch = vi.fn();
+        const selectionDispatch = vi.fn();
+        const openFolderNoteInRightSidebar = vi.fn();
+        let captured: NavigationPaneTreeInteractionsResult | null = null;
+
+        function Harness() {
+            captured = useNavigationPaneTreeInteractions({
+                app,
+                commandQueue: null,
+                settings: {
+                    ...DEFAULT_SETTINGS,
+                    autoExpandNavItems: true,
+                    enableFolderNotes: true,
+                    folderNoteNamePattern: 'index',
+                    folderNoteOpenLocation: 'right-sidebar',
+                    showNearestFolderNoteInSidebar: false
+                },
+                hiddenFolders: ['_*'],
+                showHiddenItems: false,
+                uiState: { singlePane: false },
+                expansionState: {
+                    expandedFolders: new Set(),
+                    expandedTags: new Set(),
+                    expandedProperties: new Set(),
+                    expandedVirtualFolders: new Set()
+                },
+                expansionDispatch,
+                selectionState: createSelectionState(),
+                selectionDispatch,
+                uiDispatch: vi.fn(),
+                propertyTreeService: null,
+                tagTree: new Map(),
+                propertyTree: new Map(),
+                tagsVirtualFolderHasChildren: false,
+                setShortcutsExpanded: vi.fn(),
+                setRecentNotesExpanded: vi.fn(),
+                clearActiveShortcut: vi.fn(),
+                openFolderNoteInRightSidebar,
+                onModifySearchWithTag: vi.fn(),
+                onModifySearchWithProperty: vi.fn()
+            });
+            return null;
+        }
+
+        renderToStaticMarkup(React.createElement(Harness));
+
+        expect(captured).not.toBeNull();
+        if (!captured) {
+            throw new Error('Expected hook result');
+        }
+        const result = captured as NavigationPaneTreeInteractionsResult;
+
+        result.handleFolderNameClick(folder);
+
+        expect(expansionDispatch).not.toHaveBeenCalled();
+        expect(openFolderNoteInRightSidebar).toHaveBeenCalledTimes(1);
+        expect(selectionDispatch).toHaveBeenCalledWith({
+            type: 'REVEAL_FILE',
+            file: folderNote,
+            isManualReveal: true
+        });
+    });
+
     it('switches to the list pane when a right-sidebar folder note is clicked in single-pane mode', () => {
         const app = new App();
         const folder = createTestFolder(app, 'Projects');
@@ -288,6 +435,8 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'right-sidebar',
                     showNearestFolderNoteInSidebar: true
                 },
+                hiddenFolders: [],
+                showHiddenItems: false,
                 uiState: { singlePane: true },
                 expansionState: {
                     expandedFolders: new Set(),
@@ -357,6 +506,8 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'current-tab',
                     showNearestFolderNoteInSidebar: true
                 },
+                hiddenFolders: [],
+                showHiddenItems: false,
                 uiState: { singlePane: true },
                 expansionState: {
                     expandedFolders: new Set(),
@@ -415,6 +566,8 @@ describe('useNavigationPaneTreeInteractions', () => {
                     ...DEFAULT_SETTINGS,
                     showRootFolder: false
                 },
+                hiddenFolders: [],
+                showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {
                     expandedFolders: new Set(['/']),
