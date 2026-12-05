@@ -2735,41 +2735,38 @@ export const STRINGS_DE = {
             markdownPointBanner: {
                 heading: 'Erstellst du Präsentationen?',
                 atTop: {
-                    name: 'MarkdownPoint-Banner oben anzeigen',
-                    desc: 'Wenn deaktiviert, erscheint das Banner weiter unten auf der Einstellungsseite.'
+                    name: 'MarkdownPoint-Banner oben in den Einstellungen anzeigen',
+                    desc: 'Deaktivieren, um das Banner unter den Einstellungen anzuzeigen.'
                 },
                 credit: 'von Johan Sanneblad',
                 messages: [
-                    { headline: 'Schreib deine Folien in Markdown.', subtext: 'Zieh Text und Bilder an die richtige Stelle.' },
-                    { headline: 'Erstelle gratis Präsentationen.', subtext: 'Es gibt kein Abo.' },
-                    { headline: 'Deine Folien liegen auf deinem Rechner.', subtext: 'Du brauchst kein Konto, um Folien zu erstellen.' },
-                    { headline: 'Animiere wie mit Apple Motion.', subtext: 'Nutze Keyframes, Pfade und Morphs.' },
-                    { headline: 'Bring 3D-Modelle auf deine Folien.', subtext: 'Importiere GLB und glTF oder generiere mit Meshy.' },
-                    { headline: 'Bearbeite live in Dropbox oder OneDrive.', subtext: 'Du siehst alle Zeiger und Kommentare.' },
-                    { headline: 'Sieh alle Folientexte an einem Ort.', subtext: 'Öffne die Gliederung und bearbeite in Markdown.' },
-                    { headline: 'Lass Objekte einrasten.', subtext: 'Ausrichten nach Abstand, Größe und Winkel.' },
-                    { headline: 'Exportiere deine Folien als 4K-Video.', subtext: 'Animationen und Ton laufen im Video mit.' },
-                    { headline: 'Lass 3D-Figuren gehen oder rennen.', subtext: 'Nutze Meshy für Rigging und Animation.' },
-                    { headline: 'Markieren mit ==Gleichheitszeichen==.', subtext: '**Fett** und *kursiv* gehen genau wie in Obsidian.' },
-                    { headline: 'Zeichne Diagramme aus Zahlentabellen.', subtext: 'Säulen, Balken, Linien, Kreis oder Zähler.' },
-                    { headline: 'Teile Präsentationen per Link.', subtext: 'Stell sie mit einem Gratis-Konto online.' },
-                    { headline: 'Beleuchte 3D-Szenen wie in Blender.', subtext: 'Punkt, Spot, Fläche, gerichtetes Licht mit Schatten.' },
-                    { headline: 'Verwalte deine Präsentationen in Git.', subtext: 'Es sind Markdown- und JSON-Textdateien.' },
-                    { headline: 'Schreib deinen Vortrag in Obsidian.', subtext: 'Beide Apps können gleichzeitig offen sein.' },
-                    { headline: 'Durchsuche Themen in der App.', subtext: 'Füge Gratis-Themen für neue Präsentationen hinzu.' },
+                    { headline: 'Schreib deine Folien in Obsidian.', subtext: 'Dann gestalte und animiere sie in MarkdownPoint.' },
+                    { headline: 'Schöne Präsentationen gratis.', subtext: 'Kein Abo, keine Werbung. Einfach gratis.' },
+                    { headline: 'Jede Präsentation ist ein lokaler Ordner.', subtext: 'Alles, was du erstellst, gehört dir.' },
+                    { headline: 'Animiere wie in Apple Motion.', subtext: 'Mit Keyframes, Pfaden und Morphs.' },
+                    { headline: 'Nutze 3D-Modelle auf deinen Folien.', subtext: 'Importiere GLB oder glTF, oder generiere mit Meshy.' },
+                    { headline: 'Bearbeite live in Dropbox oder OneDrive.', subtext: 'Mit Zeigern und Kommentaren der anderen.' },
+                    { headline: 'Sieh alle Folientexte an einem Ort.', subtext: 'Öffne die Gliederung, bearbeite Markdown direkt.' },
+                    { headline: 'Einrasten, das einfach funktioniert.', subtext: 'Ausrichten nach Abstand, Größe und Winkel.' },
+                    { headline: 'Exportiere Präsentationen als 4K-Videos.', subtext: 'Mit Animationen, Tönen und Musik.' },
+                    { headline: '3D-Figuren, die gehen und laufen können.', subtext: 'Animiere jedes Objekt mit dem eingebauten Agent.' },
+                    { headline: 'Markieren mit ==Gleichheitszeichen==.', subtext: '**Fett** und *kursiv* gehen auch.' },
+                    { headline: 'Diagramme und Tabellen voll unterstützt.', subtext: 'Säulen, Balken, Linien, Kreisdiagramme und mehr.' },
+                    { headline: 'Teile Präsentationen als Webseiten.', subtext: 'Veröffentliche sie mit einem Gratis-Account.' },
                     {
-                        headline: 'Bitte Agent, deine Folien zu ändern.',
-                        subtext: 'Nutze deinen API-Schlüssel oder ein lokales Modell.'
+                        headline: 'Erweiterte 3D-Beleuchtung wie in Blender.',
+                        subtext: 'Punktlicht, gerichtetes Licht, Spot- und Flächenlicht.'
                     },
+                    { headline: 'Verwalte deine Präsentationen in Git.', subtext: 'Eine Präsentation ist eine MD- und eine JSON-Datei.' },
                     {
-                        headline: 'Gib 3D-Objekten Starrkörperphysik.',
-                        subtext: 'Bitte Agent, sie hüpfen oder sich stapeln zu lassen.'
+                        headline: 'Konzentrier dich in Obsidian auf den Text.',
+                        subtext: 'In Obsidian bearbeiten, in MarkdownPoint anordnen.'
                     },
-                    { headline: 'Sprechernotizen sind auch Markdown.', subtext: 'Sie stehen in derselben Datei wie die Folien.' },
-                    { headline: 'Kombiniere Formen zu neuen.', subtext: 'Vereinen, abziehen, schneiden oder ausschließen.' },
-                    { headline: 'Zeig Code auf deinen Folien.', subtext: 'Code wird in 21 Sprachen hervorgehoben.' },
-                    { headline: 'Füge Formeln und Diagramme hinzu.', subtext: 'Schreib sie in LaTeX oder Mermaid.' },
-                    { headline: 'Privat und beruflich gratis.', subtext: 'Lade es für Mac oder Windows herunter.' }
+                    { headline: 'Erweiterte Unterstützung für Themen.', subtext: 'Erstelle eigene oder durchsuche die Online-Galerie.' },
+                    { headline: 'Eingebaute Starrkörperphysik.', subtext: 'Bring Leben in deine 3D-Szenen.' },
+                    { headline: 'Erweiterte Formoperationen.', subtext: 'Verbinde, subtrahiere, überschneide, schließ aus.' },
+                    { headline: 'Code, LaTeX und Mermaid unterstützt.', subtext: 'Alles, was du von einem Markdown-Editor erwartest.' },
+                    { headline: 'Privat und beruflich gratis.', subtext: 'Verfügbar für Mac oder Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

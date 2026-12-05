@@ -2734,41 +2734,32 @@ export const STRINGS_PL = {
             markdownPointBanner: {
                 heading: 'Tworzysz prezentacje?',
                 atTop: {
-                    name: 'Pokazuj baner MarkdownPoint na górze',
-                    desc: 'Po wyłączeniu baner pojawia się niżej na stronie ustawień.'
+                    name: 'Pokazuj baner MarkdownPoint na górze ustawień',
+                    desc: 'Wyłącz, aby pokazywać baner pod ustawieniami.'
                 },
                 credit: 'od Johana Sanneblada',
                 messages: [
-                    { headline: 'Pisz slajdy w Markdown.', subtext: 'Przeciągaj tekst i obrazy tam, gdzie chcesz.' },
-                    { headline: 'Twórz prezentacje za darmo.', subtext: 'Nie ma żadnego abonamentu.' },
-                    { headline: 'Prezentacja to folder na komputerze.', subtext: 'Do tworzenia slajdów nie potrzebujesz konta.' },
-                    { headline: 'Animuj jak w Apple Motion.', subtext: 'Używaj klatek kluczowych, ścieżek i morfingu.' },
-                    { headline: 'Umieść modele 3D na slajdach.', subtext: 'Zaimportuj plik GLB lub glTF albo użyj Meshy.' },
-                    { headline: 'Edytuj wspólnie w Dropbox lub OneDrive.', subtext: 'Widzisz kursory i komentarze wszystkich.' },
-                    { headline: 'Cały tekst slajdów w jednym miejscu.', subtext: 'Wybierz „View › Outline” i edytuj tekst w Markdown.' },
-                    { headline: 'Przyciągaj obiekty na miejsce.', subtext: 'Wyrównuj je według odstępów, rozmiaru i kąta.' },
-                    { headline: 'Eksportuj prezentację jako wideo 4K.', subtext: 'Animacje i dźwięk trafiają do wideo.' },
-                    { headline: 'Postacie 3D chodzą i biegają.', subtext: 'Użyj Meshy do riggingu i animacji.' },
-                    { headline: 'Wyróżniaj słowa ==znakami równości==.', subtext: '**Pogrubienie** i *kursywa* są jak w Obsidian.' },
-                    { headline: 'Rysuj wykresy z tabeli liczb.', subtext: 'Kolumny, słupki, linie, wykres kołowy lub licznik.' },
-                    { headline: 'Udostępnij prezentację linkiem.', subtext: 'Opublikuj ją online z darmowym kontem.' },
-                    { headline: 'Oświetlaj sceny 3D jak w Blenderze.', subtext: 'Cztery rodzaje źródeł światła z cieniami.' },
-                    { headline: 'Śledź zmiany prezentacji w Git.', subtext: 'Prezentacje to pliki tekstowe Markdown i JSON.' },
-                    { headline: 'Pisz tekst wystąpienia w Obsidian.', subtext: 'Obie aplikacje mogą być otwarte jednocześnie.' },
-                    { headline: 'Przeglądaj motywy w aplikacji.', subtext: 'Dodaj darmowy motyw do następnej prezentacji.' },
-                    {
-                        headline: 'Poproś Agenta o zmiany w slajdach.',
-                        subtext: 'Użyj własnego klucza API lub lokalnego modelu.'
-                    },
-                    {
-                        headline: 'Obiekty 3D spadają jak bryły sztywne.',
-                        subtext: 'Poproś Agenta, żeby się odbijały lub piętrzyły.'
-                    },
-                    { headline: 'Notatki prelegenta to też Markdown.', subtext: 'Są zapisane w tym samym pliku co slajdy.' },
-                    { headline: 'Łącz kształty w nowe formy.', subtext: 'Suma, różnica, część wspólna lub wykluczenie.' },
-                    { headline: 'Umieść kod na slajdach.', subtext: 'Bloki kodu są podświetlane w 21 językach.' },
-                    { headline: 'Dodaj wzory i diagramy.', subtext: 'Pisz je w LaTeX lub Mermaid.' },
-                    { headline: 'Darmowy w domu i w pracy.', subtext: 'Pobierz na Mac lub Windows.' }
+                    { headline: 'Pisz slajdy w Obsidian.', subtext: 'Potem układaj i animuj w MarkdownPoint.' },
+                    { headline: 'Piękne prezentacje za darmo.', subtext: 'Bez abonamentu, bez reklam. Po prostu za darmo.' },
+                    { headline: 'Każda prezentacja to lokalny folder.', subtext: 'Wszystko, co tworzysz, jest twoje.' },
+                    { headline: 'Animuj jak w Apple Motion.', subtext: 'Z klatkami kluczowymi, ścieżkami i morfingiem.' },
+                    { headline: 'Używaj modeli 3D na slajdach.', subtext: 'Importuj GLB lub glTF albo generuj w Meshy.' },
+                    { headline: 'Edytuj wspólnie w Dropbox lub OneDrive.', subtext: 'Na żywo z kursorami i komentarzami.' },
+                    { headline: 'Cały tekst slajdów w jednym miejscu.', subtext: 'W „View › Outline” edytuj Markdown bezpośrednio.' },
+                    { headline: 'Przyciąganie, które po prostu działa.', subtext: 'Wyrównuj według odstępów, rozmiaru i kąta.' },
+                    { headline: 'Eksportuj prezentacje jako wideo 4K.', subtext: 'Z animacjami, dźwiękami i muzyką.' },
+                    { headline: 'Postacie 3D, które chodzą i biegają.', subtext: 'Animuj dowolny obiekt z wbudowanym Agentem.' },
+                    { headline: 'Wyróżniaj słowa ==znakami równości==.', subtext: '**Pogrubienie** i *kursywa* też działają dobrze.' },
+                    { headline: 'Pełna obsługa wykresów i tabel.', subtext: 'Kolumny, słupki, linie, wykresy kołowe i inne.' },
+                    { headline: 'Udostępnij prezentacje jako strony WWW.', subtext: 'Opublikuj je z darmowym kontem.' },
+                    { headline: 'Zaawansowane światło 3D jak z Blendera.', subtext: 'Punktowe, kierunkowe, stożkowe i obszarowe.' },
+                    { headline: 'Śledź zmiany prezentacji w Git.', subtext: 'Prezentacja to plik MD i plik JSON.' },
+                    { headline: 'Skup się na treści w Obsidian.', subtext: 'Edytuj w Obsidian, układaj w MarkdownPoint.' },
+                    { headline: 'Zaawansowana obsługa motywów.', subtext: 'Stwórz własny albo przeglądaj galerię online.' },
+                    { headline: 'Wbudowana fizyka brył sztywnych.', subtext: 'Ożyw swoje sceny 3D.' },
+                    { headline: 'Zaawansowane operacje na kształtach.', subtext: 'Suma, różnica, część wspólna lub wykluczenie.' },
+                    { headline: 'Obsługa kodu, LaTeX i Mermaid.', subtext: 'Wszystko, czego oczekujesz od edytora Markdown.' },
+                    { headline: 'Darmowy w domu i w pracy.', subtext: 'Dostępny na Mac lub Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

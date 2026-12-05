@@ -2727,41 +2727,32 @@ export const STRINGS_ID = {
             markdownPointBanner: {
                 heading: 'Apakah Anda membuat presentasi?',
                 atTop: {
-                    name: 'Tampilkan banner MarkdownPoint di atas',
-                    desc: 'Jika dimatikan, banner muncul lebih ke bawah di halaman pengaturan.'
+                    name: 'Tampilkan banner MarkdownPoint di atas pengaturan',
+                    desc: 'Matikan untuk menampilkan banner di bawah pengaturan.'
                 },
                 credit: 'oleh Johan Sanneblad',
                 messages: [
-                    { headline: 'Tulis slide Anda dalam Markdown.', subtext: 'Seret teks dan gambar ke posisi yang Anda mau.' },
-                    { headline: 'Buat presentasi secara gratis.', subtext: 'Tidak ada langganan.' },
-                    { headline: 'Presentasi tersimpan di komputer Anda.', subtext: 'Anda tidak perlu akun untuk membuat slide.' },
-                    { headline: 'Buat animasi ala Apple Motion.', subtext: 'Gunakan keyframe, jalur, dan morph.' },
-                    { headline: 'Taruh model 3D di slide Anda.', subtext: 'Impor GLB atau glTF, atau hasilkan dengan Meshy.' },
-                    { headline: 'Edit bersama di Dropbox atau OneDrive.', subtext: 'Lihat pointer dan komentar semua orang.' },
-                    { headline: 'Lihat teks semua slide di satu tempat.', subtext: 'Buka View > Outline dan edit sebagai Markdown.' },
-                    { headline: 'Tempelkan objek tepat di tempatnya.', subtext: 'Rapikan berdasarkan jarak, ukuran, dan sudut.' },
-                    { headline: 'Ekspor presentasi sebagai video 4K.', subtext: 'Animasi dan suara ikut diputar dalam video.' },
-                    { headline: 'Buat karakter 3D berjalan atau berlari.', subtext: 'Gunakan Meshy untuk rigging dan animasi.' },
-                    { headline: 'Sorot dengan ==tanda sama dengan==.', subtext: '**Tebal** dan *miring* sama seperti di Obsidian.' },
-                    { headline: 'Gambar grafik dari tabel angka.', subtext: 'Kolom, batang, garis, pai, atau penghitung.' },
-                    { headline: 'Bagikan presentasi sebagai halaman web.', subtext: 'Terbitkan online dengan akun gratis.' },
-                    { headline: 'Terangi adegan 3D seperti di Blender.', subtext: 'Cahaya titik, terarah, sorot, dan area berbayang.' },
-                    { headline: 'Lacak presentasi Anda di Git.', subtext: 'Presentasi berupa file teks Markdown dan JSON.' },
-                    { headline: 'Tulis naskah presentasi Anda di Obsidian.', subtext: 'Kedua aplikasi bisa dibuka bersamaan.' },
-                    { headline: 'Telusuri tema di dalam aplikasi.', subtext: 'Tambahkan tema gratis untuk presentasi berikutnya.' },
-                    {
-                        headline: 'Minta Agent mengubah slide Anda.',
-                        subtext: 'Gunakan kunci API Anda sendiri atau model lokal.'
-                    },
-                    {
-                        headline: 'Objek 3D jatuh dengan fisika benda tegar.',
-                        subtext: 'Minta Agent memantulkan atau menumpuknya.'
-                    },
-                    { headline: 'Catatan pembicara juga Markdown.', subtext: 'Tersimpan di file yang sama dengan slide.' },
-                    { headline: 'Gabungkan bentuk menjadi bentuk baru.', subtext: 'Satukan, kurangi, iris, atau kecualikan.' },
-                    { headline: 'Tampilkan kode di slide Anda.', subtext: 'Blok kode disorot untuk 21 bahasa.' },
-                    { headline: 'Tambahkan rumus dan diagram.', subtext: 'Tuliskan dalam LaTeX atau Mermaid.' },
-                    { headline: 'Gratis untuk pribadi dan komersial.', subtext: 'Unduh untuk Mac atau Windows.' }
+                    { headline: 'Tulis slide Anda di Obsidian.', subtext: 'Lalu tata dan animasikan di MarkdownPoint.' },
+                    { headline: 'Presentasi indah secara gratis.', subtext: 'Tanpa langganan, tanpa iklan. Gratis saja.' },
+                    { headline: 'Setiap presentasi adalah folder lokal.', subtext: 'Semua yang Anda buat adalah milik Anda.' },
+                    { headline: 'Buat animasi seperti di Apple Motion.', subtext: 'Dengan keyframe, jalur, dan morph.' },
+                    { headline: 'Gunakan model 3D di slide Anda.', subtext: 'Impor GLB atau glTF, atau hasilkan dengan Meshy.' },
+                    { headline: 'Edit bersama di Dropbox atau OneDrive.', subtext: 'Secara real-time dengan pointer dan komentar.' },
+                    { headline: 'Lihat teks semua slide di satu tempat.', subtext: 'Buka View > Outline dan edit Markdown langsung.' },
+                    { headline: 'Snap yang berfungsi tanpa repot.', subtext: 'Rapikan berdasarkan jarak, ukuran, dan sudut.' },
+                    { headline: 'Ekspor presentasi sebagai video 4K.', subtext: 'Dengan animasi, suara, dan musik.' },
+                    { headline: 'Karakter 3D yang bisa berjalan dan berlari.', subtext: 'Animasikan objek apa pun dengan Agent bawaan.' },
+                    { headline: 'Sorot dengan ==tanda sama dengan==.', subtext: '**Tebal** dan *miring* juga berfungsi.' },
+                    { headline: 'Dukungan penuh untuk grafik dan tabel.', subtext: 'Kolom, batang, garis, grafik pai, dan lainnya.' },
+                    { headline: 'Bagikan presentasi sebagai halaman web.', subtext: 'Terbitkan dengan akun gratis.' },
+                    { headline: 'Pencahayaan 3D lanjutan seperti Blender.', subtext: 'Cahaya titik, terarah, sorot, dan area.' },
+                    { headline: 'Lacak presentasi Anda di Git.', subtext: 'Presentasi berupa satu file MD dan satu file JSON.' },
+                    { headline: 'Fokus pada konten teks di Obsidian.', subtext: 'Edit di Obsidian, tata di MarkdownPoint.' },
+                    { headline: 'Dukungan tema lanjutan.', subtext: 'Buat tema sendiri atau telusuri galeri online.' },
+                    { headline: 'Fisika benda tegar bawaan.', subtext: 'Hidupkan adegan 3D Anda.' },
+                    { headline: 'Operasi bentuk lanjutan.', subtext: 'Satukan, kurangi, iris, atau kecualikan bentuk.' },
+                    { headline: 'Dukungan kode, LaTeX, dan Mermaid.', subtext: 'Semua yang Anda harapkan dari editor Markdown.' },
+                    { headline: 'Gratis untuk pribadi dan komersial.', subtext: 'Tersedia untuk Mac atau Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

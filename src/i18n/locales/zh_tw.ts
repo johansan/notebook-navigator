@@ -2710,38 +2710,32 @@ export const STRINGS_ZH_TW = {
             markdownPointBanner: {
                 heading: '您在做簡報嗎？',
                 atTop: {
-                    name: '在頂端顯示 MarkdownPoint 橫幅',
-                    desc: '關閉後，橫幅會顯示在設定頁面中較下方的位置。'
+                    name: '在設定頂端顯示 MarkdownPoint 橫幅',
+                    desc: '關閉後，橫幅會顯示在設定下方。'
                 },
                 credit: '作者：Johan Sanneblad',
                 messages: [
-                    { headline: '用 Markdown 寫投影片。', subtext: '把文字和圖片拖曳到你要的位置。' },
-                    { headline: '免費製作簡報。', subtext: '不需要訂閱。' },
-                    { headline: '每份簡報都是電腦裡的一個資料夾。', subtext: '製作投影片不需要帳號。' },
-                    { headline: '像 Apple Motion 一樣做動畫。', subtext: '可以用關鍵影格、路徑和變形。' },
-                    { headline: '在投影片上放 3D 模型。', subtext: '匯入 GLB 或 glTF 檔案，或用 Meshy 產生。' },
-                    { headline: '在 Dropbox 或 OneDrive 裡一起編輯。', subtext: '看見每個人的指標和留言。' },
-                    { headline: '在同一處檢視每張投影片的文字。', subtext: '選擇「View › Outline」，用 Markdown 編輯文字。' },
-                    { headline: '讓物件精準貼齊到位。', subtext: '依間距、尺寸和角度對齊。' },
-                    { headline: '把簡報匯出成 4K 影片。', subtext: '動畫和聲音都會在影片裡播放。' },
-                    { headline: '讓 3D 角色走路或跑步。', subtext: '用 Meshy 綁定骨架和製作動畫。' },
-                    { headline: '用 ==等號== 包住文字就能醒目提示。', subtext: '**粗體** 和 *斜體* 的用法和 Obsidian 一樣。' },
-                    { headline: '用數字表格繪製圖表。', subtext: '直條圖、橫條圖、折線圖、圓形圖或計數器。' },
-                    { headline: '把簡報分享成網頁。', subtext: '用免費帳號發布到網路上。' },
-                    { headline: '像 Blender 一樣為 3D 場景打光。', subtext: '點光、平行光、聚光和面光，都有陰影。' },
-                    { headline: '用 Git 管理你的簡報。', subtext: '簡報就是 Markdown 和 JSON 純文字檔。' },
-                    { headline: '在 Obsidian 裡寫講稿。', subtext: '兩個應用程式可以同時開啟。' },
-                    { headline: '在應用程式裡瀏覽主題。', subtext: '為下一份簡報新增免費主題。' },
-                    {
-                        headline: '請 Agent 幫你修改投影片。',
-                        subtext: '用你自己的 API 金鑰或本機模型。'
-                    },
-                    { headline: '為 3D 物件加上剛體物理。', subtext: '請 Agent 讓它們彈起來或堆成一堆。' },
-                    { headline: '演講者備忘稿也是 Markdown。', subtext: '它們和投影片存在同一個檔案裡。' },
-                    { headline: '把形狀組合成新形狀。', subtext: '聯集、減去、交集或排除。' },
-                    { headline: '把程式碼放上投影片。', subtext: '程式碼區塊支援 21 種語言的語法突顯。' },
-                    { headline: '加入公式和示意圖。', subtext: '用 LaTeX 或 Mermaid 來寫。' },
-                    { headline: '個人和商業用途都免費。', subtext: '下載 Mac 版或 Windows 版。' }
+                    { headline: '在 Obsidian 裡寫投影片。', subtext: '再到 MarkdownPoint 排版和做動畫。' },
+                    { headline: '免費做出漂亮的簡報。', subtext: '沒有訂閱，沒有廣告。就是免費。' },
+                    { headline: '每份簡報都是一個本機資料夾。', subtext: '你建立的一切都屬於你。' },
+                    { headline: '像在 Apple Motion 裡一樣做動畫。', subtext: '用關鍵影格、路徑和變形。' },
+                    { headline: '在投影片裡使用 3D 模型。', subtext: '匯入 GLB 或 glTF，或用 Meshy 產生。' },
+                    { headline: '在 Dropbox 或 OneDrive 裡一起編輯。', subtext: '即時看到指標和留言。' },
+                    { headline: '在同一處檢視每張投影片的文字。', subtext: '選擇「View › Outline」，直接編輯 Markdown。' },
+                    { headline: '就是好用的貼齊功能。', subtext: '依間距、尺寸和角度對齊。' },
+                    { headline: '把簡報匯出成 4K 影片。', subtext: '包含動畫、音效和音樂。' },
+                    { headline: '會走路、會跑步的 3D 角色。', subtext: '用內建的 Agent 為任何物件加上動畫。' },
+                    { headline: '用 ==等號== 包住文字就能醒目提示。', subtext: '**粗體** 和 *斜體* 也沒問題。' },
+                    { headline: '完整支援圖表和表格。', subtext: '直條圖、橫條圖、折線圖、圓形圖等等。' },
+                    { headline: '把簡報分享成網頁。', subtext: '用免費帳號發布。' },
+                    { headline: '像 Blender 一樣的進階 3D 打光。', subtext: '點光、平行光、聚光和面光。' },
+                    { headline: '用 Git 管理你的簡報。', subtext: '簡報就是一個 MD 檔和一個 JSON 檔。' },
+                    { headline: '在 Obsidian 裡專注於文字內容。', subtext: '在 Obsidian 編輯，到 MarkdownPoint 編排。' },
+                    { headline: '進階主題支援。', subtext: '自己製作，或瀏覽線上藝廊。' },
+                    { headline: '內建剛體物理。', subtext: '讓你的 3D 場景活起來。' },
+                    { headline: '進階形狀運算。', subtext: '聯集、減去、交集或排除形狀。' },
+                    { headline: '支援程式碼、LaTeX 和 Mermaid。', subtext: 'Markdown 編輯器該有的都有。' },
+                    { headline: '個人和商業用途都免費。', subtext: '提供 Mac 和 Windows 版。' }
                 ]
             },
             checkForNewVersionOnStart: {

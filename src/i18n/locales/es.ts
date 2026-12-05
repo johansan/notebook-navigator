@@ -2738,41 +2738,32 @@ export const STRINGS_ES = {
             markdownPointBanner: {
                 heading: '¿Creas presentaciones?',
                 atTop: {
-                    name: 'Mostrar el banner de MarkdownPoint arriba',
-                    desc: 'Si está desactivado, el banner aparece más abajo en la página de ajustes.'
+                    name: 'Mostrar el banner de MarkdownPoint en la parte superior de los ajustes',
+                    desc: 'Desactívalo para mostrar el banner debajo de los ajustes.'
                 },
                 credit: 'por Johan Sanneblad',
                 messages: [
-                    { headline: 'Escribe tus diapositivas en Markdown.', subtext: 'Arrastra textos e imágenes adonde quieras.' },
-                    { headline: 'Crea presentaciones gratis.', subtext: 'No hay suscripción.' },
-                    { headline: 'Tus diapos están en tu ordenador.', subtext: 'No necesitas una cuenta para crear diapos.' },
-                    { headline: 'Anima como en Apple Motion.', subtext: 'Usa fotogramas clave, trayectorias y morphs.' },
-                    { headline: 'Pon modelos 3D en tus diapositivas.', subtext: 'Importa un GLB o glTF, o genera uno con Meshy.' },
-                    { headline: 'Edita con otros en Dropbox o OneDrive.', subtext: 'Ve los punteros y comentarios de todos.' },
-                    { headline: 'Ve todo el texto en un solo lugar.', subtext: 'Abre el esquema y edita el texto en Markdown.' },
-                    { headline: 'Ajusta los objetos a su sitio.', subtext: 'Alinéalos por espaciado, tamaño y ángulo.' },
-                    { headline: 'Exporta tu presentación en vídeo 4K.', subtext: 'El vídeo incluye las animaciones y el sonido.' },
-                    { headline: 'Personajes 3D que caminan y corren.', subtext: 'Usa Meshy para el rigging y la animación.' },
-                    { headline: 'Resalta con ==signos de igual==.', subtext: '**Negrita** y *cursiva* van como en Obsidian.' },
-                    { headline: 'Dibuja gráficas de tablas de números.', subtext: 'Columnas, barras, líneas, sectores o un contador.' },
-                    { headline: 'Comparte tus diapos con un enlace.', subtext: 'Publícalas en línea con una cuenta gratis.' },
-                    { headline: 'Ilumina escenas 3D como en Blender.', subtext: 'Luz direccional, de punto, foco y área con sombras.' },
-                    { headline: 'Versiona tus presentaciones con Git.', subtext: 'Son archivos de texto Markdown y JSON.' },
-                    { headline: 'Escribe tu charla en Obsidian.', subtext: 'Puedes tener las dos apps abiertas a la vez.' },
-                    { headline: 'Explora temas en la app.', subtext: 'Añade un tema gratis para tu próxima presentación.' },
-                    {
-                        headline: 'Pide al agente que cambie tus diapos.',
-                        subtext: 'Usa tu propia clave de API o un modelo local.'
-                    },
-                    {
-                        headline: 'Simula física de cuerpos rígidos en 3D.',
-                        subtext: 'Pide al agente que los haga rebotar o amontonarse.'
-                    },
-                    { headline: 'Las notas del orador son Markdown.', subtext: 'Se guardan en el mismo archivo que las diapos.' },
-                    { headline: 'Combina formas para crear otras nuevas.', subtext: 'Une, resta, interseca o excluye.' },
-                    { headline: 'Pon código en tus diapositivas.', subtext: 'El código se resalta en 21 lenguajes.' },
-                    { headline: 'Añade fórmulas y diagramas.', subtext: 'Escríbelos en LaTeX o Mermaid.' },
-                    { headline: 'Gratis para uso personal y comercial.', subtext: 'Descárgalo para Mac o Windows.' }
+                    { headline: 'Escribe tus diapositivas en Obsidian.', subtext: 'Luego maqueta y anima en MarkdownPoint.' },
+                    { headline: 'Presentaciones bonitas, gratis.', subtext: 'Sin suscripción ni anuncios. Gratis, sin más.' },
+                    { headline: 'Cada presentación es una carpeta local.', subtext: 'Todo lo que creas es tuyo.' },
+                    { headline: 'Anima como en Apple Motion.', subtext: 'Con fotogramas clave, trayectorias y morphs.' },
+                    { headline: 'Usa modelos 3D en tus diapositivas.', subtext: 'Importa GLB o glTF, o genera uno con Meshy.' },
+                    { headline: 'Edita con otros en Dropbox o OneDrive.', subtext: 'En tiempo real con punteros y comentarios.' },
+                    { headline: 'Ve todo el texto en un solo lugar.', subtext: 'Abre el esquema y edita el Markdown directamente.' },
+                    { headline: 'Ajuste magnético sin complicaciones.', subtext: 'Alinea por espaciado, tamaño y ángulo.' },
+                    { headline: 'Exporta presentaciones en vídeo 4K.', subtext: 'Con animaciones, sonidos y música.' },
+                    { headline: 'Personajes 3D que caminan y corren.', subtext: 'Anima cualquier objeto con el agente integrado.' },
+                    { headline: 'Resalta con ==signos de igual==.', subtext: '**Negrita** y *cursiva* también funcionan bien.' },
+                    { headline: 'Compatibilidad total con gráficas y tablas.', subtext: 'Columnas, barras, líneas, sectores y más.' },
+                    { headline: 'Comparte presentaciones en la web.', subtext: 'Publícalas con una cuenta gratis.' },
+                    { headline: 'Iluminación 3D avanzada como Blender.', subtext: 'Luces de tipo punto, direccional, foco y área.' },
+                    { headline: 'Versiona tus presentaciones con Git.', subtext: 'Una presentación es un archivo MD y otro JSON.' },
+                    { headline: 'En Obsidian, céntrate en el texto.', subtext: 'Edita en Obsidian, organiza en MarkdownPoint.' },
+                    { headline: 'Funciones avanzadas de temas.', subtext: 'Crea el tuyo o explora la galería en línea.' },
+                    { headline: 'Física de cuerpos rígidos integrada.', subtext: 'Da vida a tus escenas 3D.' },
+                    { headline: 'Operaciones avanzadas con figuras.', subtext: 'Unir, restar, intersecar o excluir figuras.' },
+                    { headline: 'Compatible con código, LaTeX y Mermaid.', subtext: 'Todo lo que esperas de un editor de Markdown.' },
+                    { headline: 'Gratis para uso personal y comercial.', subtext: 'Disponible para Mac o Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

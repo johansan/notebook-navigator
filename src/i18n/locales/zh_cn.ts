@@ -2710,38 +2710,32 @@ export const STRINGS_ZH_CN = {
             markdownPointBanner: {
                 heading: '你做演示文稿吗？',
                 atTop: {
-                    name: '在顶部显示 MarkdownPoint 横幅',
-                    desc: '关闭后，横幅会显示在设置页面中较靠下的位置。'
+                    name: '在设置顶部显示 MarkdownPoint 横幅',
+                    desc: '关闭后，横幅显示在设置下方。'
                 },
                 credit: '作者：Johan Sanneblad',
                 messages: [
-                    { headline: '用 Markdown 写幻灯片。', subtext: '把文字和图片拖到你想要的位置。' },
-                    { headline: '免费制作演示文稿。', subtext: '不需要订阅。' },
-                    { headline: '每份演示文稿都是电脑上的一个文件夹。', subtext: '做幻灯片不需要账号。' },
-                    { headline: '像 Apple Motion 一样做动画。', subtext: '可以用关键帧、路径和变形。' },
-                    { headline: '在幻灯片上放 3D 模型。', subtext: '导入 GLB 或 glTF 文件，或用 Meshy 生成。' },
-                    { headline: '在 Dropbox 或 OneDrive 中一起编辑。', subtext: '看到每个人的指针和评论。' },
-                    { headline: '在一处查看每页幻灯片的文字。', subtext: '打开“大纲”，用 Markdown 编辑。' },
-                    { headline: '把对象吸附到位。', subtext: '按间距、尺寸和角度对齐。' },
-                    { headline: '把演示文稿导出为 4K 视频。', subtext: '视频会播放动画和声音。' },
-                    { headline: '让 3D 角色走路或跑步。', subtext: '用 Meshy 绑定骨骼和制作动画。' },
-                    { headline: '用 ==等号== 包住文字就能高亮。', subtext: '**粗体** 和 *斜体* 的用法和 Obsidian 一样。' },
-                    { headline: '用数字表格绘制图表。', subtext: '柱形、条形、折线、饼图或计数器。' },
-                    { headline: '用链接分享演示文稿。', subtext: '用免费账号发布到网上。' },
-                    { headline: '像 Blender 一样给 3D 场景打光。', subtext: '点光、平行光、聚光和面光，都带阴影。' },
-                    { headline: '用 Git 管理你的演示文稿。', subtext: '演示文稿就是 Markdown 和 JSON 文本文件。' },
-                    { headline: '在 Obsidian 中写演讲稿。', subtext: '两个应用可以同时打开。' },
-                    { headline: '在应用内浏览主题。', subtext: '为下一份演示文稿添加免费主题。' },
-                    {
-                        headline: '让 Agent 更改你的幻灯片。',
-                        subtext: '用你自己的 API 密钥或本地模型。'
-                    },
-                    { headline: '给 3D 对象加上刚体物理。', subtext: '让 Agent 使它们弹跳或堆成一堆。' },
-                    { headline: '演讲者备注也是 Markdown。', subtext: '它们和幻灯片保存在同一个文件里。' },
-                    { headline: '把形状组合成新形状。', subtext: '并集、减去、交集或排除。' },
-                    { headline: '把代码放到幻灯片上。', subtext: '代码块支持 21 种语言的语法高亮。' },
-                    { headline: '添加公式和图示。', subtext: '公式用 LaTeX 写，图示用 Mermaid 写。' },
-                    { headline: '个人和商业用途都免费。', subtext: '下载 Mac 版或 Windows 版。' }
+                    { headline: '在 Obsidian 中写幻灯片。', subtext: '然后在 MarkdownPoint 中排版和做动画。' },
+                    { headline: '免费的漂亮演示文稿。', subtext: '不用订阅，没有广告。就是免费。' },
+                    { headline: '每份演示文稿都是电脑上的一个文件夹。', subtext: '你创作的一切都归你所有。' },
+                    { headline: '像在 Apple Motion 中一样做动画。', subtext: '用关键帧、路径和变形。' },
+                    { headline: '在幻灯片中使用 3D 模型。', subtext: '导入 GLB 或 glTF 文件，或用 Meshy 生成。' },
+                    { headline: '在 Dropbox 或 OneDrive 中一起编辑。', subtext: '实时进行，带指针和批注。' },
+                    { headline: '在一处查看每页幻灯片的文字。', subtext: '打开“大纲”，直接编辑 Markdown。' },
+                    { headline: '省心的吸附。', subtext: '按间距、尺寸和角度对齐。' },
+                    { headline: '把演示文稿导出为 4K 视频。', subtext: '带动画、声音和音乐。' },
+                    { headline: '会走会跑的 3D 角色。', subtext: '用内置的 Agent 给任何对象做动画。' },
+                    { headline: '用 ==等号== 包住文字就能高亮。', subtext: '**粗体** 和 *斜体* 也没问题。' },
+                    { headline: '全面支持图表和表格。', subtext: '柱形、条形、折线、饼图等。' },
+                    { headline: '以网页形式分享演示文稿。', subtext: '用免费账户发布。' },
+                    { headline: '像 Blender 一样的高级 3D 光照。', subtext: '点光、平行光、聚光和面光。' },
+                    { headline: '用 Git 管理你的演示文稿。', subtext: '演示文稿就是一个 MD 文件和一个 JSON 文件。' },
+                    { headline: '在 Obsidian 中专注于文字内容。', subtext: '在 Obsidian 中编辑，在 MarkdownPoint 中编排。' },
+                    { headline: '高级主题支持。', subtext: '自己制作，或浏览在线主题库。' },
+                    { headline: '内置刚体物理。', subtext: '让你的 3D 场景活起来。' },
+                    { headline: '高级形状操作。', subtext: '联合、减去、相交或排除形状。' },
+                    { headline: '支持代码、LaTeX 和 Mermaid。', subtext: 'Markdown 编辑器该有的都有。' },
+                    { headline: '个人和商业用途都免费。', subtext: '有 Mac 版和 Windows 版。' }
                 ]
             },
             checkForNewVersionOnStart: {

@@ -2738,47 +2738,38 @@ export const STRINGS_FR = {
             markdownPointBanner: {
                 heading: 'Vous créez des présentations ?',
                 atTop: {
-                    name: 'Afficher la bannière MarkdownPoint en haut',
-                    desc: 'Désactivé, la bannière apparaît plus bas dans la page des paramètres.'
+                    name: 'Afficher la bannière MarkdownPoint en haut des paramètres',
+                    desc: 'Désactivez pour afficher la bannière sous les paramètres.'
                 },
                 credit: 'par Johan Sanneblad',
                 messages: [
-                    { headline: 'Écrivez vos diapos en Markdown.', subtext: 'Glissez textes et images là où vous voulez.' },
-                    { headline: 'Créez des présentations gratuitement.', subtext: 'Il n’y a pas d’abonnement.' },
-                    { headline: 'Chaque présentation est un dossier local.', subtext: 'Créez des diapos sans aucun compte.' },
-                    { headline: 'Animez comme avec Apple Motion.', subtext: 'Utilisez keyframes, tracés et morphs.' },
-                    { headline: 'Mettez des modèles 3D sur vos diapos.', subtext: 'Importez un GLB ou glTF, ou générez avec Meshy.' },
+                    { headline: 'Écrivez vos diapos dans Obsidian.', subtext: 'Puis mettez en page et animez dans MarkdownPoint.' },
+                    { headline: 'De belles présentations, gratuitement.', subtext: 'Ni abonnement ni pub. Tout simplement gratuit.' },
+                    { headline: 'Chaque présentation est un dossier local.', subtext: 'Tout ce que vous créez vous appartient.' },
+                    { headline: 'Animez comme dans Apple Motion.', subtext: 'Avec images clés, tracés et morphs.' },
+                    { headline: 'Utilisez des modèles 3D dans vos diapos.', subtext: 'Importez un GLB ou glTF, ou générez avec Meshy.' },
+                    { headline: 'Collaborez dans Dropbox ou OneDrive.', subtext: 'En temps réel, avec pointeurs et commentaires.' },
                     {
-                        headline: 'Collaborez dans Dropbox ou OneDrive.',
-                        subtext: 'Voyez les curseurs et commentaires de chacun.'
+                        headline: 'Voyez tout le texte en un seul endroit.',
+                        subtext: 'Dans la structure, modifiez directement le Markdown.'
                     },
-                    { headline: 'Voyez tout le texte en un seul endroit.', subtext: 'Ouvrez la structure et modifiez-la en Markdown.' },
-                    { headline: 'Aimantez les objets à leur place.', subtext: 'Alignez par espacement, taille et angle.' },
+                    { headline: 'Un magnétisme qui marche tout seul.', subtext: 'Alignez par espacement, taille et angle.' },
+                    { headline: 'Exportez vos présentations en vidéo 4K.', subtext: 'Avec animations, sons et musique.' },
+                    { headline: 'Personnages 3D qui marchent et courent.', subtext: 'Animez tout objet avec Agent, intégré à l’app.' },
+                    { headline: 'Surlignez avec des ==signes égal==.', subtext: '**Gras** et *italique* fonctionnent aussi.' },
                     {
-                        headline: 'Exportez vos présentations en vidéo 4K.',
-                        subtext: 'La vidéo inclut les animations et le son.'
+                        headline: 'Graphiques et tableaux entièrement gérés.',
+                        subtext: 'Colonnes, barres, courbes, secteurs et plus encore.'
                     },
-                    { headline: 'Faites marcher des personnages 3D.', subtext: 'Utilisez Meshy pour le rigging et l’animation.' },
-                    { headline: 'Surlignez avec des ==signes égal==.', subtext: '**Gras** et *italique* sont comme dans Obsidian.' },
-                    { headline: 'Tracez un graphique d’après un tableau.', subtext: 'Colonnes, barres, courbes, secteurs ou compteur.' },
-                    { headline: 'Partagez une présentation par lien.', subtext: 'Publiez-la en ligne avec un compte gratuit.' },
-                    { headline: 'Éclairez vos scènes 3D comme Blender.', subtext: 'Point, directionnelle, spot et surface avec ombres.' },
-                    { headline: 'Versionnez vos présentations avec Git.', subtext: 'Ce sont des fichiers texte Markdown et JSON.' },
-                    { headline: 'Écrivez votre exposé dans Obsidian.', subtext: 'Les deux apps peuvent être ouvertes à la fois.' },
-                    { headline: 'Parcourez les thèmes dans l’app.', subtext: 'Ajoutez un thème gratuit aux présentations à venir.' },
-                    {
-                        headline: 'Demandez à Agent de modifier vos diapos.',
-                        subtext: 'Utilisez votre propre clé API ou un modèle local.'
-                    },
-                    {
-                        headline: 'Faites tomber des corps rigides en 3D.',
-                        subtext: 'Demandez à Agent de les faire rebondir ou s’empiler.'
-                    },
-                    { headline: 'Vos notes d’orateur sont en Markdown.', subtext: 'Elles sont dans le même fichier que les diapos.' },
-                    { headline: 'Combinez des formes en une seule.', subtext: 'Union, soustraction, intersection ou exclusion.' },
-                    { headline: 'Mettez du code sur vos diapos.', subtext: 'Les blocs de code sont colorés en 21 langages.' },
-                    { headline: 'Ajoutez des formules et des diagrammes.', subtext: 'Écrivez-les en LaTeX ou en Mermaid.' },
-                    { headline: 'Gratuit pour un usage perso et pro.', subtext: 'Téléchargez-le pour Mac ou Windows.' }
+                    { headline: 'Partagez vos présentations en pages web.', subtext: 'Publiez-les avec un compte gratuit.' },
+                    { headline: 'Éclairage 3D avancé comme dans Blender.', subtext: 'Lumières point, directionnelle, spot et surface.' },
+                    { headline: 'Versionnez vos présentations avec Git.', subtext: 'Une présentation est un fichier MD et un JSON.' },
+                    { headline: 'Concentrez-vous sur le texte.', subtext: 'Obsidian pour écrire, MarkdownPoint pour agencer.' },
+                    { headline: 'Prise en charge avancée des thèmes.', subtext: 'Créez le vôtre ou parcourez la galerie en ligne.' },
+                    { headline: 'Physique des corps rigides intégrée.', subtext: 'Donnez vie à vos scènes 3D.' },
+                    { headline: 'Opérations avancées sur les figures.', subtext: 'Unir, soustraire, croiser ou exclure des figures.' },
+                    { headline: 'Code, LaTeX et Mermaid pris en charge.', subtext: 'Tout ce que vous attendez d’un éditeur Markdown.' },
+                    { headline: 'Gratuit pour un usage perso et pro.', subtext: 'Disponible pour Mac ou Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

@@ -2728,38 +2728,32 @@ export const STRINGS_JA = {
             markdownPointBanner: {
                 heading: 'プレゼンを作っていますか？',
                 atTop: {
-                    name: 'MarkdownPoint のバナーを上部に表示',
-                    desc: 'オフにすると、バナーは設定ページの下のほうに表示されます。'
+                    name: 'MarkdownPoint のバナーを設定の上部に表示',
+                    desc: 'オフにすると、バナーは設定の下に表示されます。'
                 },
                 credit: '作者：Johan Sanneblad',
                 messages: [
-                    { headline: 'スライドは Markdown で書けます。', subtext: 'テキストや画像はドラッグで動かせます。' },
-                    { headline: 'プレゼンを無料で作れます。', subtext: 'サブスクリプションはありません。' },
-                    { headline: 'プレゼンはパソコン上のフォルダです。', subtext: 'スライド作成にアカウントは要りません。' },
-                    { headline: 'Apple Motion のように動かせます。', subtext: 'キーフレーム、パス、モーフを使えます。' },
-                    { headline: 'スライドに 3D モデルを置けます。', subtext: 'GLB や glTF を読み込むか、Meshy で生成します。' },
-                    { headline: 'Dropbox か OneDrive で共同編集できます。', subtext: 'みんなのポインターとコメントが見えます。' },
-                    { headline: '全スライドのテキストを一覧できます。', subtext: '“表示 › アウトライン”では Markdown で書けます。' },
-                    { headline: 'オブジェクトをスナップで配置できます。', subtext: '間隔、サイズ、角度で揃います。' },
-                    { headline: 'プレゼンを 4K 動画で書き出せます。', subtext: 'アニメーションもオーディオも再生されます。' },
-                    { headline: '3D キャラクターが歩いて走ります。', subtext: 'リギングとアニメーションには Meshy を使います。' },
-                    { headline: '==等号== でハイライトできます。', subtext: '**太字** と *斜体* も Obsidian と同じです。' },
-                    { headline: '数値の表からグラフを描けます。', subtext: '縦棒、横棒、折れ線、円、カウンターが使えます。' },
-                    { headline: 'プレゼンをリンクで共有できます。', subtext: '無料アカウントでウェブに公開できます。' },
-                    { headline: 'Blender のように 3D シーンを照らせます。', subtext: 'ポイント、指向性、スポット、エリアライトと影。' },
-                    { headline: 'プレゼンを Git で管理できます。', subtext: 'Markdown と JSON のテキストファイルです。' },
-                    { headline: 'プレゼンの原稿を Obsidian で書けます。', subtext: '両方のアプリで同時に開けます。' },
-                    { headline: 'アプリ内でテーマをブラウズできます。', subtext: '次のプレゼン用に無料テーマを追加できます。' },
-                    {
-                        headline: 'スライドの変更をエージェントに頼めます。',
-                        subtext: '自分の API キーかローカルモデルで動きます。'
-                    },
-                    { headline: '3D に剛体物理演算を使えます。', subtext: '弾ませたり積んだりはエージェントに頼めます。' },
-                    { headline: '発表者ノートも Markdown です。', subtext: 'スライドと同じファイルに保存されます。' },
-                    { headline: '図形を組み合わせて新しい形を作れます。', subtext: '結合、型抜き、交差、中マドが使えます。' },
-                    { headline: 'スライドにコードを載せられます。', subtext: 'コードは21言語でハイライトされます。' },
-                    { headline: '数式とダイアグラムを追加できます。', subtext: 'それぞれ LaTeX と Mermaid で書きます。' },
-                    { headline: '個人でも商用でも無料です。', subtext: 'Mac 版か Windows 版をダウンロードできます。' }
+                    { headline: 'スライドは Obsidian で書けます。', subtext: 'あとは MarkdownPoint で配置して動かします。' },
+                    { headline: '美しいプレゼンを無料で。', subtext: 'サブスクも広告もなし。シンプルに無料です。' },
+                    { headline: 'プレゼンはパソコン上のフォルダです。', subtext: '作ったものはすべてあなたのものです。' },
+                    { headline: 'Apple Motion のように動かせます。', subtext: 'キーフレーム、パス、モーフで。' },
+                    { headline: 'スライドで 3D モデルを使えます。', subtext: 'GLB や glTF を読み込むか、Meshy で生成します。' },
+                    { headline: 'Dropbox か OneDrive で共同編集できます。', subtext: 'リアルタイムで、ポインタとコメント付き。' },
+                    { headline: '全スライドのテキストを一覧できます。', subtext: '“表示 › アウトライン”で Markdown を直接編集。' },
+                    { headline: 'ちゃんと効くスナップ。', subtext: '間隔、サイズ、角度で揃います。' },
+                    { headline: 'プレゼンを 4K ムービーで書き出せます。', subtext: 'アニメーション、オーディオ、音楽付きで。' },
+                    { headline: '歩けて走れる 3D キャラクター。', subtext: '内蔵エージェントで何でも動かせます。' },
+                    { headline: '==等号== でハイライトできます。', subtext: '**ボールド** と *イタリック* も使えます。' },
+                    { headline: 'グラフと表に完全対応。', subtext: '縦棒、横棒、折れ線、円グラフなど。' },
+                    { headline: 'プレゼンをウェブページで共有できます。', subtext: '無料アカウントで公開できます。' },
+                    { headline: 'Blender のような高度な 3D 照明。', subtext: 'ポイント、指向性、スポット、エリアライト。' },
+                    { headline: 'プレゼンを Git で管理できます。', subtext: 'プレゼンは MD ファイルと JSON ファイルです。' },
+                    { headline: 'Obsidian では文章に集中できます。', subtext: 'Obsidian で編集、MarkdownPoint で配置。' },
+                    { headline: '高度なテーマ機能。', subtext: '自作するか、オンラインギャラリーをブラウズ。' },
+                    { headline: '剛体物理演算を内蔵。', subtext: '3D シーンを生き生きと動かせます。' },
+                    { headline: '高度な図形操作。', subtext: '図形を結合、減算、交差、除外できます。' },
+                    { headline: 'コード、LaTeX、Mermaid に対応。', subtext: 'Markdown エディタに期待するものはすべて。' },
+                    { headline: '個人でも商用でも無料です。', subtext: 'Mac と Windows に対応。' }
                 ]
             },
             checkForNewVersionOnStart: {

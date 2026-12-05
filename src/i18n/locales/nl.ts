@@ -2735,41 +2735,35 @@ export const STRINGS_NL = {
             markdownPointBanner: {
                 heading: 'Maak je presentaties?',
                 atTop: {
-                    name: 'MarkdownPoint-banner bovenaan tonen',
-                    desc: 'Als dit uit staat, staat de banner verderop op de instellingenpagina.'
+                    name: 'MarkdownPoint-banner bovenaan de instellingen tonen',
+                    desc: 'Schakel uit om de banner onder de instellingen te tonen.'
                 },
                 credit: 'door Johan Sanneblad',
                 messages: [
-                    { headline: 'Schrijf je slides in Markdown.', subtext: 'Sleep tekst en afbeeldingen waar je ze wilt.' },
-                    { headline: 'Maak gratis presentaties.', subtext: 'Er zit geen abonnement aan vast.' },
-                    { headline: 'Je slides zijn mappen op je computer.', subtext: 'Je hebt geen account nodig voor slides.' },
-                    { headline: 'Animeer zoals in Apple Motion.', subtext: 'Gebruik keyframes, paden en morphs.' },
-                    { headline: 'Zet 3D-modellen op je slides.', subtext: 'Importeer een GLB of glTF, of gebruik Meshy.' },
-                    { headline: 'Bewerk samen in Dropbox of OneDrive.', subtext: 'Zie ieders cursor en reacties.' },
-                    { headline: 'Zie alle slidetekst op één plek.', subtext: 'Open View > Outline en bewerk in Markdown.' },
-                    { headline: 'Snap objecten op hun plek.', subtext: 'Lijn ze uit op afstand, grootte en hoek.' },
-                    { headline: 'Exporteer je presentatie als 4K-video.', subtext: 'Animaties en geluid zitten in de video.' },
-                    { headline: 'Laat 3D-personages lopen of rennen.', subtext: 'Gebruik Meshy voor rigging en animatie.' },
-                    { headline: 'Markeer met ==isgelijktekens==.', subtext: '**Vet** en *cursief* werken zoals in Obsidian.' },
-                    { headline: 'Teken grafieken uit een getallentabel.', subtext: 'Kolommen, staven, lijnen, een cirkel of een teller.' },
-                    { headline: 'Deel een presentatie als webpagina.', subtext: 'Zet hem online met een gratis account.' },
-                    { headline: 'Belicht 3D-scènes zoals in Blender.', subtext: 'Punt-, richtings-, spot- en vlaklicht met schaduw.' },
-                    { headline: 'Beheer je presentaties in Git.', subtext: 'Het zijn Markdown- en JSON-tekstbestanden.' },
-                    { headline: 'Schrijf je verhaal in Obsidian.', subtext: 'Beide apps kunnen tegelijk openstaan.' },
-                    { headline: 'Blader door thema’s in de app.', subtext: 'Voeg een gratis thema toe voor je presentatie.' },
+                    { headline: 'Schrijf je slides in Obsidian.', subtext: 'Daarna opmaken en animeren in MarkdownPoint.' },
+                    { headline: 'Mooie presentaties, gratis.', subtext: 'Geen abonnement, geen reclame. Gewoon gratis.' },
+                    { headline: 'Elke presentatie is een lokale map.', subtext: 'Alles wat je maakt is van jou.' },
+                    { headline: 'Animeer zoals in Apple Motion.', subtext: 'Met keyframes, paden en morphs.' },
+                    { headline: 'Gebruik 3D-modellen in je slides.', subtext: 'Importeer GLB of glTF, of genereer met Meshy.' },
+                    { headline: 'Bewerk samen in Dropbox of OneDrive.', subtext: 'Realtime met cursors en reacties.' },
+                    { headline: 'Zie alle slidetekst op één plek.', subtext: 'Open View > Outline en bewerk de Markdown direct.' },
+                    { headline: 'Snapfunctie die gewoon werkt.', subtext: 'Uitlijnen op afstand, grootte en hoek.' },
+                    { headline: 'Exporteer presentaties als 4K-video’s.', subtext: 'Met animaties, geluiden en muziek.' },
+                    { headline: '3D-personages die lopen en rennen.', subtext: 'Animeer elk object met de ingebouwde Agent.' },
+                    { headline: 'Markeer met ==isgelijktekens==.', subtext: '**Vet** en *cursief* werken ook prima.' },
                     {
-                        headline: 'Vraag de Agent je slides aan te passen.',
-                        subtext: 'Gebruik je eigen API-sleutel of een lokaal model.'
+                        headline: 'Grafieken en tabellen geheel ondersteund.',
+                        subtext: 'Kolommen, staven, lijnen, cirkeldiagrammen en meer.'
                     },
-                    {
-                        headline: '3D-objecten vallen als starre lichamen.',
-                        subtext: 'Vraag de Agent ze te laten stuiteren of opstapelen.'
-                    },
-                    { headline: 'Sprekersnotities zijn ook Markdown.', subtext: 'Ze staan in hetzelfde bestand als de slides.' },
-                    { headline: 'Combineer vormen tot nieuwe vormen.', subtext: 'Verenigen, aftrekken, snijden of uitsluiten.' },
-                    { headline: 'Zet code op je slides.', subtext: 'Code krijgt syntaxiskleuring in 21 talen.' },
-                    { headline: 'Voeg formules en diagrammen toe.', subtext: 'Schrijf ze in LaTeX of Mermaid.' },
-                    { headline: 'Gratis voor privé en zakelijk gebruik.', subtext: 'Download het voor Mac of Windows.' }
+                    { headline: 'Deel presentaties als webpagina’s.', subtext: 'Publiceer ze met een gratis account.' },
+                    { headline: 'Geavanceerd 3D-licht zoals in Blender.', subtext: 'Punt-, richtings-, spot- en vlaklicht.' },
+                    { headline: 'Beheer je presentaties in Git.', subtext: 'Een presentatie is een MD- en een JSON-bestand.' },
+                    { headline: 'Concentreer je op de tekst in Obsidian.', subtext: 'Bewerken in Obsidian, opmaken in MarkdownPoint.' },
+                    { headline: 'Geavanceerde thema-ondersteuning.', subtext: 'Maak er zelf een of blader door de online galerij.' },
+                    { headline: 'Ingebouwde fysica voor starre lichamen.', subtext: 'Breng je 3D-scènes tot leven.' },
+                    { headline: 'Geavanceerde vormbewerkingen.', subtext: 'Vormen verenigen, aftrekken, snijden of uitsluiten.' },
+                    { headline: 'Code, LaTeX en Mermaid ondersteund.', subtext: 'Alles wat je van een Markdown-editor verwacht.' },
+                    { headline: 'Gratis voor privé en zakelijk gebruik.', subtext: 'Beschikbaar voor Mac of Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

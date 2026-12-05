@@ -2735,41 +2735,32 @@ export const STRINGS_PT_BR = {
             markdownPointBanner: {
                 heading: 'Você cria apresentações?',
                 atTop: {
-                    name: 'Mostrar o banner do MarkdownPoint no topo',
-                    desc: 'Quando desativado, o banner aparece mais abaixo na página de configurações.'
+                    name: 'Mostrar o banner do MarkdownPoint no topo das configurações',
+                    desc: 'Desative para mostrar o banner abaixo das configurações.'
                 },
                 credit: 'por Johan Sanneblad',
                 messages: [
-                    { headline: 'Escreva seus slides em Markdown.', subtext: 'Arraste textos e imagens para onde quiser.' },
-                    { headline: 'Crie apresentações grátis.', subtext: 'Não há assinatura.' },
-                    { headline: 'Tudo fica salvo no seu computador.', subtext: 'Você não precisa de conta para criar slides.' },
-                    { headline: 'Anime como no Apple Motion.', subtext: 'Use keyframes, caminhos e morphs.' },
-                    { headline: 'Coloque modelos 3D nos seus slides.', subtext: 'Importe um GLB ou glTF, ou gere um com o Meshy.' },
-                    { headline: 'Edite em equipe no Dropbox ou OneDrive.', subtext: 'Veja os cursores e comentários de todos.' },
-                    { headline: 'Veja todo o texto em um só lugar.', subtext: 'Abra o Esboço e edite o texto em Markdown.' },
-                    { headline: 'Encaixe os objetos no lugar.', subtext: 'Alinhe por espaçamento, tamanho e ângulo.' },
-                    { headline: 'Exporte seus slides em vídeo 4K.', subtext: 'O vídeo reproduz as animações e o som.' },
-                    { headline: 'Personagens 3D que andam e correm.', subtext: 'Use o Meshy para rigging e animação.' },
-                    { headline: 'Destaque com ==sinais de igual==.', subtext: '**Negrito** e *itálico* são iguais ao Obsidian.' },
-                    { headline: 'Desenhe gráficos a partir de tabelas.', subtext: 'Colunas, barras, linhas, uma pizza ou um contador.' },
-                    { headline: 'Compartilhe com um link.', subtext: 'Publique online com uma conta gratuita.' },
-                    { headline: 'Ilumine cenas 3D como no Blender.', subtext: 'Luzes ponto, direcionais, spot e área com sombras.' },
-                    { headline: 'Versione suas apresentações no Git.', subtext: 'São arquivos de texto Markdown e JSON.' },
-                    { headline: 'Escreva sua palestra no Obsidian.', subtext: 'Os dois apps podem ficar abertos ao mesmo tempo.' },
-                    { headline: 'Explore temas no app.', subtext: 'Adicione um tema grátis para novas apresentações.' },
-                    {
-                        headline: 'Peça ao Agente para alterar seus slides.',
-                        subtext: 'Use sua própria chave de API ou um modelo local.'
-                    },
-                    {
-                        headline: 'Objetos 3D caem como corpos rígidos.',
-                        subtext: 'Peça ao Agente para fazê-los quicar ou se amontoar.'
-                    },
-                    { headline: 'Notas do apresentador são Markdown.', subtext: 'Elas ficam salvas no mesmo arquivo dos slides.' },
-                    { headline: 'Combine formas para criar novas.', subtext: 'Una, subtraia, intersecte ou exclua.' },
-                    { headline: 'Coloque código nos seus slides.', subtext: 'O código é destacado em 21 linguagens.' },
-                    { headline: 'Adicione fórmulas e diagramas.', subtext: 'Escreva-os em LaTeX ou Mermaid.' },
-                    { headline: 'Grátis para uso pessoal e comercial.', subtext: 'Baixe para Mac ou Windows.' }
+                    { headline: 'Escreva seus slides no Obsidian.', subtext: 'Depois, organize e anime no MarkdownPoint.' },
+                    { headline: 'Apresentações bonitas e grátis.', subtext: 'Sem assinatura, sem anúncios. Simplesmente grátis.' },
+                    { headline: 'Cada apresentação é uma pasta local.', subtext: 'Tudo o que você cria é seu.' },
+                    { headline: 'Anime como no Apple Motion.', subtext: 'Com quadros principais, caminhos e morphs.' },
+                    { headline: 'Use modelos 3D nos seus slides.', subtext: 'Importe GLB ou glTF, ou gere um com o Meshy.' },
+                    { headline: 'Edite em equipe no Dropbox ou OneDrive.', subtext: 'Em tempo real, com cursores e comentários.' },
+                    { headline: 'Veja todo o texto em um só lugar.', subtext: 'Abra o Esboço e edite o Markdown diretamente.' },
+                    { headline: 'Encaixe que simplesmente funciona.', subtext: 'Alinhe por espaçamento, tamanho e ângulo.' },
+                    { headline: 'Exporte apresentações como vídeos 4K.', subtext: 'Com animações, sons e música.' },
+                    { headline: 'Personagens 3D que andam e correm.', subtext: 'Use o Agente integrado para animar qualquer objeto.' },
+                    { headline: 'Destaque com ==sinais de igual==.', subtext: '**Negrito** e *itálico* também funcionam bem.' },
+                    { headline: 'Suporte completo a gráficos e tabelas.', subtext: 'Colunas, barras, linhas, gráficos de pizza e mais.' },
+                    { headline: 'Compartilhe apresentações na web.', subtext: 'Publique com uma conta gratuita.' },
+                    { headline: 'Iluminação 3D avançada como no Blender.', subtext: 'Luzes de ponto, direcionais, de foco e de área.' },
+                    { headline: 'Versione suas apresentações no Git.', subtext: 'Uma apresentação é um arquivo MD e um JSON.' },
+                    { headline: 'No Obsidian, foque no texto.', subtext: 'Edite no Obsidian, organize no MarkdownPoint.' },
+                    { headline: 'Suporte avançado a temas.', subtext: 'Crie o seu ou explore a galeria online.' },
+                    { headline: 'Física de corpos rígidos integrada.', subtext: 'Dê vida às suas cenas 3D.' },
+                    { headline: 'Operações avançadas com formas.', subtext: 'Unir, subtrair, interseccionar ou excluir formas.' },
+                    { headline: 'Suporte a código, LaTeX e Mermaid.', subtext: 'Tudo o que você espera de um editor de Markdown.' },
+                    { headline: 'Grátis para uso pessoal e comercial.', subtext: 'Disponível para Mac ou Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

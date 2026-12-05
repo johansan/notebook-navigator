@@ -2724,41 +2724,32 @@ export const STRINGS_VI = {
             markdownPointBanner: {
                 heading: 'Bạn có làm bài thuyết trình không?',
                 atTop: {
-                    name: 'Hiện banner MarkdownPoint ở trên cùng',
-                    desc: 'Khi tắt, banner xuất hiện thấp hơn trên trang cài đặt.'
+                    name: 'Hiện banner MarkdownPoint ở đầu phần cài đặt',
+                    desc: 'Tắt để hiện banner bên dưới phần cài đặt.'
                 },
                 credit: 'bởi Johan Sanneblad',
                 messages: [
-                    { headline: 'Viết slide của bạn bằng Markdown.', subtext: 'Kéo chữ và hình ảnh đến nơi bạn muốn.' },
-                    { headline: 'Làm bài thuyết trình miễn phí.', subtext: 'Không có phí thuê bao.' },
-                    { headline: 'Mỗi bài thuyết trình là một thư mục.', subtext: 'Bạn không cần tài khoản để làm slide.' },
-                    { headline: 'Tạo chuyển động như Apple Motion.', subtext: 'Dùng keyframe, path và morph.' },
-                    { headline: 'Đưa mô hình 3D lên slide của bạn.', subtext: 'Nhập tệp GLB hoặc glTF, hoặc tạo bằng Meshy.' },
-                    { headline: 'Cùng sửa trong Dropbox hoặc OneDrive.', subtext: 'Thấy con trỏ và bình luận của mọi người.' },
-                    { headline: 'Xem chữ của mọi slide ở một chỗ.', subtext: 'Chọn “View › Outline” và sửa chữ bằng Markdown.' },
-                    { headline: 'Bắt dính đối tượng vào đúng chỗ.', subtext: 'Căn chúng theo khoảng cách, kích thước và góc.' },
-                    { headline: 'Xuất bài thuyết trình thành video 4K.', subtext: 'Video có cả chuyển động và âm thanh.' },
-                    { headline: 'Cho nhân vật 3D đi hoặc chạy.', subtext: 'Dùng Meshy để rigging và tạo chuyển động.' },
-                    { headline: 'Tô sáng chữ bằng ==dấu bằng==.', subtext: '**Đậm** và *nghiêng* dùng như trong Obsidian.' },
-                    { headline: 'Vẽ biểu đồ từ một bảng số.', subtext: 'Cột, thanh, đường, biểu đồ tròn hoặc bộ đếm.' },
-                    { headline: 'Chia sẻ dưới dạng trang web.', subtext: 'Đăng lên mạng với tài khoản miễn phí.' },
-                    { headline: 'Chiếu sáng cảnh 3D như trong Blender.', subtext: 'Đèn điểm, định hướng, spot và vùng có đổ bóng.' },
-                    { headline: 'Theo dõi bài thuyết trình trong Git.', subtext: 'Chúng là các tệp văn bản Markdown và JSON.' },
-                    { headline: 'Viết nội dung thuyết trình trong Obsidian.', subtext: 'Bạn có thể mở cả hai ứng dụng cùng lúc.' },
-                    { headline: 'Duyệt chủ đề ngay trong ứng dụng.', subtext: 'Thêm chủ đề miễn phí cho bài thuyết trình sau.' },
-                    {
-                        headline: 'Nhờ Agent chỉnh sửa slide của bạn.',
-                        subtext: 'Dùng API key của riêng bạn hoặc mô hình cục bộ.'
-                    },
-                    {
-                        headline: 'Để vật thể 3D rơi theo vật lý vật rắn.',
-                        subtext: 'Nhờ Agent cho chúng nảy lên hoặc chất đống.'
-                    },
-                    { headline: 'Ghi chú diễn giả cũng là Markdown.', subtext: 'Chúng được lưu chung tệp với các slide.' },
-                    { headline: 'Kết hợp các hình thành hình mới.', subtext: 'Hợp, trừ, giao hoặc loại trừ.' },
-                    { headline: 'Đưa code lên slide của bạn.', subtext: 'Khối code được tô màu cú pháp cho 21 ngôn ngữ.' },
-                    { headline: 'Thêm công thức và sơ đồ.', subtext: 'Viết chúng bằng LaTeX hoặc Mermaid.' },
-                    { headline: 'Miễn phí cho cá nhân và thương mại.', subtext: 'Tải về cho Mac hoặc Windows.' }
+                    { headline: 'Viết slide trong Obsidian.', subtext: 'Rồi dàn trang và tạo chuyển động ở MarkdownPoint.' },
+                    { headline: 'Bài thuyết trình đẹp, miễn phí.', subtext: 'Không thuê bao, không quảng cáo. Miễn phí thôi.' },
+                    { headline: 'Mỗi bài thuyết trình là thư mục trên máy.', subtext: 'Mọi thứ bạn tạo ra đều thuộc về bạn.' },
+                    { headline: 'Tạo chuyển động như trong Apple Motion.', subtext: 'Với keyframe, path và morph.' },
+                    { headline: 'Dùng mô hình 3D trong slide.', subtext: 'Nhập GLB hoặc glTF, hoặc tạo bằng Meshy.' },
+                    { headline: 'Cùng sửa trong Dropbox hoặc OneDrive.', subtext: 'Thời gian thực, kèm con trỏ và bình luận.' },
+                    { headline: 'Xem chữ của mọi slide ở một chỗ.', subtext: 'Chọn “View › Outline” và sửa Markdown trực tiếp.' },
+                    { headline: 'Bắt dính hoạt động trơn tru.', subtext: 'Căn theo khoảng cách, kích thước và góc.' },
+                    { headline: 'Xuất bài thuyết trình thành video 4K.', subtext: 'Kèm chuyển động, âm thanh và nhạc.' },
+                    { headline: 'Nhân vật 3D biết đi và chạy.', subtext: 'Agent có sẵn tạo chuyển động cho mọi đối tượng.' },
+                    { headline: 'Tô sáng chữ bằng ==dấu bằng==.', subtext: '**Đậm** và *nghiêng* cũng dùng tốt.' },
+                    { headline: 'Hỗ trợ đầy đủ biểu đồ và bảng.', subtext: 'Cột, thanh, đường, biểu đồ tròn và nhiều loại khác.' },
+                    { headline: 'Chia sẻ bài thuyết trình thành trang web.', subtext: 'Đăng bằng tài khoản miễn phí.' },
+                    { headline: 'Ánh sáng 3D nâng cao như trong Blender.', subtext: 'Đèn điểm, định hướng, spot và vùng.' },
+                    { headline: 'Theo dõi bài thuyết trình trong Git.', subtext: 'Bài thuyết trình là một tệp MD và một tệp JSON.' },
+                    { headline: 'Tập trung vào nội dung chữ ở Obsidian.', subtext: 'Sửa trong Obsidian, sắp xếp trong MarkdownPoint.' },
+                    { headline: 'Hỗ trợ chủ đề nâng cao.', subtext: 'Tự tạo chủ đề hoặc duyệt thư viện trực tuyến.' },
+                    { headline: 'Vật lý vật rắn tích hợp sẵn.', subtext: 'Làm cảnh 3D của bạn sống động.' },
+                    { headline: 'Phép toán hình nâng cao.', subtext: 'Hợp, trừ, giao hoặc loại trừ hình.' },
+                    { headline: 'Hỗ trợ code, LaTeX và Mermaid.', subtext: 'Mọi thứ bạn mong đợi ở trình soạn thảo Markdown.' },
+                    { headline: 'Miễn phí cho cá nhân và thương mại.', subtext: 'Có bản cho Mac và Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {
