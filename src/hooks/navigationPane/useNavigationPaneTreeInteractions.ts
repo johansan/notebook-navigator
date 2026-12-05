@@ -71,8 +71,8 @@ interface UseNavigationPaneTreeInteractionsProps {
     app: App;
     commandQueue: CommandQueueService | null;
     settings: NotebookNavigatorSettings;
-    /** Hide folders patterns of the active profile, which folder clicks apply to subfolders as the chevron does. */
-    hiddenFolders: string[];
+    /** Whether a folder is hidden, by Hide folders patterns or by a rule on its folder note. */
+    isExcludedFolderPath: (folderPath: string) => boolean;
     showHiddenItems: boolean;
     uiState: UIStateLike;
     expansionState: ExpansionStateLike;
@@ -114,7 +114,7 @@ export function useNavigationPaneTreeInteractions({
     app,
     commandQueue,
     settings,
-    hiddenFolders,
+    isExcludedFolderPath,
     showHiddenItems,
     uiState,
     expansionState,
@@ -180,10 +180,10 @@ export function useNavigationPaneTreeInteractions({
                 clearActiveShortcut();
             }
 
-            // Uses the chevron's rule: Hide folders patterns skip subfolders unless Show hidden items is on. Counting
-            // subfolders the patterns hide would spend the click on an expansion with nothing visible under it, and
-            // single pane would stay on the navigation pane.
-            const hasChildFolders = hasSubfolders(folder, hiddenFolders, showHiddenItems);
+            // Uses the chevron's rule: hidden subfolders don't count unless Show hidden items is on. Counting them
+            // would spend the click on an expansion with nothing visible under it, and single pane would stay on
+            // the navigation pane.
+            const hasChildFolders = hasSubfolders(folder, isExcludedFolderPath, showHiddenItems);
             const isExpanded = isFolderEffectivelyExpanded(folder.path, expansionState.expandedFolders, settings.showRootFolder);
             const isSelectedFolder =
                 selectionState.selectionType === ItemType.FOLDER && selectionState.selectedFolder?.path === folder.path;
@@ -218,7 +218,7 @@ export function useNavigationPaneTreeInteractions({
             clearActiveShortcut,
             expansionState.expandedFolders,
             handleFolderToggle,
-            hiddenFolders,
+            isExcludedFolderPath,
             selectionDispatch,
             selectionState.selectedFolder,
             selectionState.selectionType,
@@ -248,7 +248,7 @@ export function useNavigationPaneTreeInteractions({
 
             // Folder-note name clicks stop before the row click handler, so automatic expansion must run in this branch,
             // with the same subfolder rule as the row click.
-            const hasChildFolders = hasSubfolders(folder, hiddenFolders, showHiddenItems);
+            const hasChildFolders = hasSubfolders(folder, isExcludedFolderPath, showHiddenItems);
             const isExpanded = isFolderEffectivelyExpanded(folder.path, expansionState.expandedFolders, settings.showRootFolder);
             if (settings.autoExpandNavItems && hasChildFolders && !isExpanded) {
                 handleFolderToggle(folder.path);
@@ -282,7 +282,7 @@ export function useNavigationPaneTreeInteractions({
             focusListPaneAfterRightSidebarFolderNoteSelection,
             handleFolderClick,
             handleFolderToggle,
-            hiddenFolders,
+            isExcludedFolderPath,
             openFolderNoteInRightSidebar,
             selectionDispatch,
             selectionState.selectedFolder,

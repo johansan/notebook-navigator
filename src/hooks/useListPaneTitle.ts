@@ -32,7 +32,6 @@ import { hasSubfolders } from '../utils/fileFilters';
 import { resolveFolderNoteName } from '../utils/folderNoteName';
 import { EXCALIDRAW_BASENAME_SUFFIX } from '../utils/fileNameUtils';
 import { getVirtualTagCollection, VIRTUAL_TAG_COLLECTION_IDS } from '../utils/virtualTagCollections';
-import { getActiveHiddenFolders } from '../utils/vaultProfiles';
 import { resolveUXIcon } from '../utils/uxIcons';
 import { buildPropertyKeyNodeId, parsePropertyNodeId, type PropertySelectionNodeId } from '../utils/propertyTree';
 import { resolveFolderDisplayName, resolveFolderDisplayPathSegments } from '../utils/folderDisplayName';
@@ -115,7 +114,6 @@ export function useListPaneTitle({ folderDecorationModel, fileItemPillDecoration
     const uxPreferences = useUXPreferences();
     const showHiddenItems = uxPreferences.showHiddenItems;
     // Memoized list of folders hidden by the active vault profile
-    const hiddenFolders = useMemo(() => getActiveHiddenFolders(settings), [settings]);
     const selectionState = useSelectionState();
     const selectedFolderPath = selectionState.selectedFolder?.path ?? null;
     const selectedFolderName = selectionState.selectedFolder?.name ?? null;
@@ -257,9 +255,7 @@ export function useListPaneTitle({ folderDecorationModel, fileItemPillDecoration
                 return customIcon;
             }
 
-            const excludedFolders = hiddenFolders;
-            const showHiddenFolders = showHiddenItems;
-            const hasChildren = hasSubfolders(folder, excludedFolders, showHiddenFolders);
+            const hasChildren = hasSubfolders(folder, folderDecorationModel.isExcludedPath, showHiddenItems);
             const isExpanded = isFolderEffectivelyExpanded(folder.path, expansionState.expandedFolders, settings.showRootFolder);
             return hasChildren && isExpanded
                 ? resolveUXIcon(settings.interfaceIcons, 'nav-folder-open')
@@ -304,7 +300,7 @@ export function useListPaneTitle({ folderDecorationModel, fileItemPillDecoration
         selectionState.selectedTag,
         selectionState.selectedProperty,
         selectionState.selectionType,
-        hiddenFolders,
+        folderDecorationModel.isExcludedPath,
         showHiddenItems,
         settings.interfaceIcons,
         settings.showFolderIcons,

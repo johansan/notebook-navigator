@@ -78,6 +78,7 @@ function renderLabelMouseDown(kind: 'folder' | 'shortcut', onMouseDown: MouseDow
                       onClick: vi.fn(),
                       onNameMouseDown: onMouseDown,
                       excludedFolders: [],
+                      isExcludedFolderPath: () => false,
                       descendantExcludedFolders: [],
                       vaultChangeVersion: 0
                   })

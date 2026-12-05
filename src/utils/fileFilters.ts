@@ -645,43 +645,17 @@ export function isPathInExcludedFolder(filePath: string, excludedFolderPatterns:
 }
 
 /**
- * Checks if a folder has any subfolders based on visibility settings.
- * This is used to determine whether to show expand/collapse chevrons
- * and whether to use the open/closed folder icon.
+ * Checks if a folder has a subfolder the navigation tree shows. This decides the expand/collapse chevron, the
+ * open/closed folder icon and whether selecting or hovering a folder expands it, so all of them must use the
+ * same rule as the tree, otherwise a folder can expand with nothing visible under it.
  *
  * @param folder - The folder to check
- * @param excludePatterns - Array of exclusion patterns
- * @param showHiddenItems - Whether excluded folders are being shown
- * @returns True if the folder has subfolders (visible or all, depending on settings)
+ * @param isExcludedPath - Whether a folder is hidden, by Hide folders patterns or by a rule on its folder note
+ * @param showHiddenItems - Whether hidden folders are being shown, in which case every subfolder counts
+ * @returns True if the folder has a subfolder the tree shows
  */
-export function hasSubfolders(folder: TFolder, excludePatterns: string[], showHiddenItems: boolean): boolean {
-    if (!folder.children || folder.children.length === 0) {
-        return false;
-    }
-
-    // When showing hidden items, count all child folders regardless of exclusion patterns
-    // This ensures chevrons appear so users can expand to reveal excluded children
-    if (showHiddenItems) {
-        return folder.children.some(child => child instanceof TFolder);
-    }
-
-    // Skip exclusion check if no exclusion patterns are defined
-    const noPatterns = excludePatterns.length === 0;
-
-    // Check if any visible (non-excluded) child folder exists
-    return folder.children.some(child => {
-        if (!(child instanceof TFolder)) {
-            return false;
-        }
-
-        // If there are no patterns, any folder counts
-        if (noPatterns) {
-            return true;
-        }
-
-        // Exclude subfolders that match patterns when not showing hidden items
-        return !shouldExcludeFolder(child.name, excludePatterns, child.path);
-    });
+export function hasSubfolders(folder: TFolder, isExcludedPath: (folderPath: string) => boolean, showHiddenItems: boolean): boolean {
+    return folder.children.some(child => child instanceof TFolder && (showHiddenItems || !isExcludedPath(child.path)));
 }
 
 /**

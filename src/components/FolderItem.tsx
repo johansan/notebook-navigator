@@ -89,6 +89,8 @@ interface FolderItemProps {
     adjacentFilledClassName?: string;
     countInfo?: NoteCountInfo;
     excludedFolders: string[];
+    /** Whether a folder is hidden, by Hide folders patterns or by a rule on its folder note. */
+    isExcludedFolderPath: (folderPath: string) => boolean;
     descendantExcludedFolders: string[];
     vaultChangeVersion: number;
     disableContextMenu?: boolean;
@@ -130,6 +132,7 @@ export const FolderItem = React.memo(function FolderItem({
     adjacentFilledClassName,
     countInfo,
     excludedFolders,
+    isExcludedFolderPath,
     descendantExcludedFolders,
     vaultChangeVersion,
     disableContextMenu,
@@ -189,8 +192,7 @@ export const FolderItem = React.memo(function FolderItem({
 
     // Check if folder has children - not memoized because Obsidian mutates the children array
     // The hasSubfolders function handles the logic of whether to show all or only visible subfolders
-    const showHiddenFolders = showHiddenItems;
-    const hasChildren = hasSubfolders(folder, excludedFolders, showHiddenFolders);
+    const hasChildren = hasSubfolders(folder, isExcludedFolderPath, showHiddenItems);
 
     // Use color from props (passed from NavigationPane)
     const customColor = color;
@@ -415,14 +417,12 @@ export const FolderItem = React.memo(function FolderItem({
     }, [showsHiddenFromParentsIndicator, isMobile, settings.showTooltips, shouldDisplayCount]);
 
     const folderMenuOptions = useMemo(
-        () =>
-            disableNavigationSeparatorActions || onStartInlineRename
-                ? {
-                      ...(disableNavigationSeparatorActions ? { disableNavigationSeparatorActions: true } : {}),
-                      ...(onStartInlineRename ? { onStartInlineRename } : {})
-                  }
-                : undefined,
-        [disableNavigationSeparatorActions, onStartInlineRename]
+        () => ({
+            defaultIcon: dragFallbackIconId,
+            ...(disableNavigationSeparatorActions ? { disableNavigationSeparatorActions: true } : {}),
+            ...(onStartInlineRename ? { onStartInlineRename } : {})
+        }),
+        [disableNavigationSeparatorActions, dragFallbackIconId, onStartInlineRename]
     );
 
     // Enable context menu

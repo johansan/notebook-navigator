@@ -66,6 +66,8 @@ export interface NavigationPaneRowContext {
     vaultChangeVersion: number;
     fileVisibility: FileVisibility;
     hiddenFolders: string[];
+    /** Whether a folder is hidden, by Hide folders patterns or by a rule on its folder note. */
+    isExcludedFolderPath: (folderPath: string) => boolean;
     descendantExcludedFolders: string[];
     getFileDisplayName: (file: TFile) => string;
     getFileTimestamps: (file: TFile) => { created: number; modified: number };

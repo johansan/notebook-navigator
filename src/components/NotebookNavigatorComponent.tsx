@@ -528,9 +528,6 @@ export const NotebookNavigatorComponent = React.memo(
             };
         }, [settings.paneTransitionDuration, uiState.currentSinglePaneView, uiState.singlePane]);
 
-        // Enable drag and drop only on desktop
-        useDragAndDrop(containerRef);
-
         // Switches to navigation pane when dragging starts in single pane mode
         const handleDragActivateNavigation = useCallback(() => {
             if (!uiState.singlePane) {
@@ -1495,6 +1492,10 @@ export const NotebookNavigatorComponent = React.memo(
             settings.calendarPlacement === 'left-sidebar' &&
             settings.calendarLeftPlacement === 'below';
         const { folderNavigationSource, folderDecorationModel, navRainbowState } = useFolderDecorationState();
+
+        // Enable drag and drop only on desktop
+        useDragAndDrop(containerRef, folderDecorationModel.isExcludedPath);
+
         const navigationSourceState = useNavigationPaneSourceState({
             app,
             settings,

@@ -22,22 +22,12 @@ import { strings } from '../../i18n';
 import { showNotice } from '../noticeUtils';
 import { executeCommand, getInternalPlugin, isFolderAncestor, isPluginInstalled } from '../../utils/typeGuards';
 import { getFolderNote, createFolderNote } from '../../utils/folderNotes';
-import {
-    cleanupExclusionPatterns,
-    hasSubfolders,
-    isFolderInExcludedFolder,
-    shouldExcludeFolderFromDescendants
-} from '../../utils/fileFilters';
+import { cleanupExclusionPatterns, isFolderInExcludedFolder, shouldExcludeFolderFromDescendants } from '../../utils/fileFilters';
 import { ItemType } from '../../types';
 import { addCopySubmenu, setAsyncOnClick, setSubmenuOnClick, tryCreateSubmenu } from './menuAsyncHelpers';
 import { addShortcutRenameMenuItem } from './shortcutRenameMenuItem';
-import { resolveNavigationFolderIcon, resolveUXIconForMenu } from '../uxIcons';
-import {
-    getActiveHiddenFolders,
-    getActiveVaultProfile,
-    getHiddenFolderPatternMatch,
-    normalizeHiddenFolderPath
-} from '../../utils/vaultProfiles';
+import { resolveUXIconForMenu } from '../uxIcons';
+import { getActiveVaultProfile, getHiddenFolderPatternMatch, normalizeHiddenFolderPath } from '../../utils/vaultProfiles';
 import { casefold } from '../../utils/recordUtils';
 import { EXCALIDRAW_PLUGIN_ID, TLDRAW_PLUGIN_ID } from '../../constants/pluginIds';
 import { addFolderStyleChangeActions, addFolderStyleMenu } from './styleMenuBuilder';
@@ -311,12 +301,9 @@ export function buildFolderMenu(params: FolderMenuBuilderParams): void {
         metadataService,
         folderPath: folder.path,
         showFolderIcons: settings.showFolderIcons,
-        defaultIcon: resolveNavigationFolderIcon({
-            interfaceIcons: settings.interfaceIcons,
-            isRoot: folder.path === '/',
-            hasChildren: hasSubfolders(folder, getActiveHiddenFolders(settings), services.visibility.showHiddenItems),
-            isExpanded: isFolderEffectivelyExpanded(folder.path, expandedFolders, settings.showRootFolder)
-        })
+        // The tree row passes the icon it shows, which already follows its expansion and visible subfolders.
+        // Menus opened from shortcuts pass none and preview the closed folder icon.
+        defaultIcon: options?.defaultIcon
     });
 
     addFolderStyleMenu({

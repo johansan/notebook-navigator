@@ -214,7 +214,7 @@ export function getPropertyAncestorNodeIds(propertyNodeId: string): string[] {
 
 export function getNavigationExpansionTargetForItem(
     item: CombinedNavigationItem,
-    options: { showHiddenItems: boolean; showRootFolder: boolean }
+    options: { showHiddenItems: boolean; showRootFolder: boolean; isExcludedFolderPath: (folderPath: string) => boolean }
 ): NavigationExpansionTarget | null {
     switch (item.type) {
         case NavigationPaneItemType.FOLDER:
@@ -227,7 +227,7 @@ export function getNavigationExpansionTargetForItem(
             return {
                 type: 'folder',
                 id: item.data.path,
-                hasChildren: hasSubfolders(item.data, item.parsedExcludedFolders ?? [], options.showHiddenItems),
+                hasChildren: hasSubfolders(item.data, options.isExcludedFolderPath, options.showHiddenItems),
                 ancestorIds: getFolderAncestorPaths(item.data, { includeRootFolder: options.showRootFolder })
             };
         case NavigationPaneItemType.TAG:

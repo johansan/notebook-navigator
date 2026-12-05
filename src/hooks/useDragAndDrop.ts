@@ -35,6 +35,7 @@ import { buildFilePathInFolder, generateUniqueFilename } from '../utils/fileCrea
 import { setNativeDragPreview } from '../utils/nativeDragPreview';
 import { normalizeTagPathValue } from '../utils/tagPrefixMatcher';
 import { runAsyncAction } from '../utils/async';
+import { hasSubfolders } from '../utils/fileFilters';
 import {
     extractFilePathsFromDataTransfer,
     getVaultItemFolderDropEffect,
@@ -212,7 +213,11 @@ const setNativeFileDragPayload = (dataTransfer: DataTransfer, vaultName: string,
     dataTransfer.setData(TEXT_URI_LIST_MIME, payload);
 };
 
-export function useDragAndDrop(containerRef: React.RefObject<HTMLElement | null>) {
+/**
+ * @param isExcludedFolderPath - Whether a folder is hidden, by Hide folders patterns or by a rule on its folder note;
+ * hovering a folder during a drag expands it only when it has a subfolder the tree shows.
+ */
+export function useDragAndDrop(containerRef: React.RefObject<HTMLElement | null>, isExcludedFolderPath: (folderPath: string) => boolean) {
     const { app, isMobile, tagTreeService } = useServices();
     const fileSystemOps = useFileSystemOps();
     const tagOperations = useTagOperations();
@@ -755,7 +760,7 @@ export function useDragAndDrop(containerRef: React.RefObject<HTMLElement | null>
                     }
                     return {
                         isValid: true,
-                        hasChildren: folder.children.some(child => child instanceof TFolder)
+                        hasChildren: hasSubfolders(folder, isExcludedFolderPath, showHiddenItems)
                     };
                 },
                 expand: () => {
@@ -772,7 +777,15 @@ export function useDragAndDrop(containerRef: React.RefObject<HTMLElement | null>
                 }
             });
         },
-        [app, expansionDispatch, scheduleAutoExpand, settings.collapseOtherBranchesOnExpand, settings.showRootFolder]
+        [
+            app,
+            expansionDispatch,
+            isExcludedFolderPath,
+            scheduleAutoExpand,
+            settings.collapseOtherBranchesOnExpand,
+            settings.showRootFolder,
+            showHiddenItems
+        ]
     );
 
     /**

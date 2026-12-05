@@ -149,7 +149,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                 app: new App(),
                 commandQueue: null,
                 settings: DEFAULT_SETTINGS,
-                hiddenFolders: [],
+                isExcludedFolderPath: () => false,
                 showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {
@@ -220,7 +220,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'right-sidebar',
                     showNearestFolderNoteInSidebar: false
                 },
-                hiddenFolders: [],
+                isExcludedFolderPath: () => false,
                 showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {
@@ -290,7 +290,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                         ...DEFAULT_SETTINGS,
                         autoExpandNavItems: true
                     },
-                    hiddenFolders: ['_*'],
+                    isExcludedFolderPath: folderPath => folderPath === 'Documents/_attachments',
                     showHiddenItems,
                     uiState: { singlePane: true },
                     expansionState: {
@@ -366,7 +366,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'right-sidebar',
                     showNearestFolderNoteInSidebar: false
                 },
-                hiddenFolders: ['_*'],
+                isExcludedFolderPath: folderPath => folderPath === 'Documents/_attachments',
                 showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {
@@ -435,7 +435,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'right-sidebar',
                     showNearestFolderNoteInSidebar: true
                 },
-                hiddenFolders: [],
+                isExcludedFolderPath: () => false,
                 showHiddenItems: false,
                 uiState: { singlePane: true },
                 expansionState: {
@@ -506,7 +506,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                     folderNoteOpenLocation: 'current-tab',
                     showNearestFolderNoteInSidebar: true
                 },
-                hiddenFolders: [],
+                isExcludedFolderPath: () => false,
                 showHiddenItems: false,
                 uiState: { singlePane: true },
                 expansionState: {
@@ -566,7 +566,7 @@ describe('useNavigationPaneTreeInteractions', () => {
                     ...DEFAULT_SETTINGS,
                     showRootFolder: false
                 },
-                hiddenFolders: [],
+                isExcludedFolderPath: () => false,
                 showHiddenItems: false,
                 uiState: { singlePane: false },
                 expansionState: {

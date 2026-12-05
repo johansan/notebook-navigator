@@ -55,6 +55,7 @@ export function NavigationPaneTreeRow({
         tagCounts,
         propertyCounts,
         vaultChangeVersion,
+        isExcludedFolderPath,
         descendantExcludedFolders,
         getSolidBackground,
         shortcuts,
@@ -93,6 +94,7 @@ export function NavigationPaneTreeRow({
                     adjacentFilledClassName={adjacentFilledClassName}
                     countInfo={countInfo}
                     excludedFolders={item.parsedExcludedFolders || []}
+                    isExcludedFolderPath={isExcludedFolderPath}
                     descendantExcludedFolders={descendantExcludedFolders}
                     vaultChangeVersion={vaultChangeVersion}
                     disableNavigationSeparatorActions={shouldHideFolderSeparatorActions}

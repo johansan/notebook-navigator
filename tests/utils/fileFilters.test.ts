@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import { describe, expect, it } from 'vitest';
-import { App, TFile } from 'obsidian';
+import { App, TFile, TFolder } from 'obsidian';
 import { DEFAULT_SETTINGS } from '../../src/settings/defaultSettings';
 import type { NotebookNavigatorSettings } from '../../src/settings/types';
 import { FILE_VISIBILITY } from '../../src/utils/fileTypeUtils';
@@ -25,6 +25,7 @@ import {
     createHiddenFileNameMatcher,
     getFilteredFiles,
     getFilteredIndexableFiles,
+    hasSubfolders,
     shouldExcludeFileName,
     shouldExcludeFolder
 } from '../../src/utils/fileFilters';
@@ -143,6 +144,36 @@ describe('shouldExcludeFolder', () => {
     it('matches NFC and NFD-equivalent folder names for literal and wildcard rules', () => {
         expect(shouldExcludeFolder('re\u0301union', ['réunion'])).toBe(true);
         expect(shouldExcludeFolder('re\u0301union-notes', ['réunion*'])).toBe(true);
+    });
+});
+
+function createFolderWithChildren(path: string, childNames: string[]): TFolder {
+    const folder = new TFolder(path);
+    folder.children = childNames.map(name => new TFolder(`${path}/${name}`));
+    return folder;
+}
+
+describe('hasSubfolders', () => {
+    it('ignores hidden subfolders unless hidden items are shown', () => {
+        const folder = createFolderWithChildren('Projects', ['Archive']);
+        const isExcludedPath = (folderPath: string) => folderPath === 'Projects/Archive';
+
+        expect(hasSubfolders(folder, isExcludedPath, false)).toBe(false);
+        expect(hasSubfolders(folder, isExcludedPath, true)).toBe(true);
+    });
+
+    it('counts a visible subfolder beside hidden ones', () => {
+        const folder = createFolderWithChildren('Projects', ['Archive', 'Active']);
+        const isExcludedPath = (folderPath: string) => folderPath === 'Projects/Archive';
+
+        expect(hasSubfolders(folder, isExcludedPath, false)).toBe(true);
+    });
+
+    it('ignores files', () => {
+        const folder = new TFolder('Projects');
+        folder.children = [createTestTFile('Projects/note.md')];
+
+        expect(hasSubfolders(folder, () => false, true)).toBe(false);
     });
 });
 

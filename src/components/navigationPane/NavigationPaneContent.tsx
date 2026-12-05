@@ -501,7 +501,7 @@ export const NavigationPane = React.memo(
             app,
             commandQueue,
             settings,
-            hiddenFolders: activeProfile.hiddenFolders,
+            isExcludedFolderPath: props.folderDecorationModel.isExcludedPath,
             showHiddenItems,
             uiState,
             expansionState,
@@ -971,7 +971,11 @@ export const NavigationPane = React.memo(
                 return false;
             }
 
-            const target = getNavigationExpansionTargetForItem(item, { showHiddenItems, showRootFolder: settings.showRootFolder });
+            const target = getNavigationExpansionTargetForItem(item, {
+                showHiddenItems,
+                showRootFolder: settings.showRootFolder,
+                isExcludedFolderPath: props.folderDecorationModel.isExcludedPath
+            });
             return target
                 ? toggleNavigationExpansionTarget(target, expansionState, expansionDispatch, 'toggle', {
                       collapseOtherBranches: settings.collapseOtherBranchesOnExpand
@@ -981,6 +985,7 @@ export const NavigationPane = React.memo(
             expansionDispatch,
             expansionState,
             getSelectedRenderedItem,
+            props.folderDecorationModel.isExcludedPath,
             settings.collapseOtherBranchesOnExpand,
             settings.showRootFolder,
             showHiddenItems
@@ -1019,7 +1024,8 @@ export const NavigationPane = React.memo(
             containerRef: props.rootContainerRef,
             pathToIndex: keyboardPathToIndex,
             onStartRename: handleStartInlineRename,
-            getFolderSortName
+            getFolderSortName,
+            isExcludedFolderPath: props.folderDecorationModel.isExcludedPath
         });
 
         const navigationPaneStyle = useMemo<CSSPropertiesWithVars>(() => {
@@ -1092,6 +1098,7 @@ export const NavigationPane = React.memo(
                 vaultChangeVersion,
                 fileVisibility: activeProfile.fileVisibility,
                 hiddenFolders: activeProfile.hiddenFolders,
+                isExcludedFolderPath: props.folderDecorationModel.isExcludedPath,
                 descendantExcludedFolders: activeProfile.descendantExcludedFolders,
                 getFileDisplayName,
                 getFileTimestamps,
@@ -1119,6 +1126,7 @@ export const NavigationPane = React.memo(
                 activeProfile.fileVisibility,
                 activeProfile.hiddenFolders,
                 activeProfile.descendantExcludedFolders,
+                props.folderDecorationModel.isExcludedPath,
                 getFileDisplayName,
                 getFileTimestamps,
                 getFileWordCount,

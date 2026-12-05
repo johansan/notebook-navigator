@@ -117,6 +117,8 @@ export interface MenuBuilderParams {
 export interface FolderMenuOptions {
     disableNavigationSeparatorActions?: boolean;
     onStartInlineRename?: (folder: TFolder) => boolean;
+    /** Icon the folder's row shows without a custom icon, previewed as the default in the appearance modal. */
+    defaultIcon?: string;
 }
 
 export interface TagMenuOptions {
