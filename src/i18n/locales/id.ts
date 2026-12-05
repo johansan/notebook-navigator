@@ -154,7 +154,15 @@ export const STRINGS_ID = {
         remove: 'Hapus dari pintasan',
         removeAll: 'Hapus semua pintasan',
         removeAllConfirm: 'Hapus semua pintasan?',
-        folderNotesPinned: 'Menyematkan {count} catatan folder'
+        folderNotesPinned: 'Menyematkan {count} catatan folder',
+        addPeriodicNote: 'Tambahkan catatan berkala',
+        periodicNotes: {
+            day: 'Catatan harian',
+            week: 'Catatan mingguan',
+            month: 'Catatan bulanan',
+            quarter: 'Catatan kuartalan',
+            year: 'Catatan tahunan'
+        }
     },
 
     // Pane header

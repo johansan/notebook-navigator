@@ -24,11 +24,21 @@ import type { NavigationSelectionState, SelectionAction } from '../../context/Se
 import type { UIAction } from '../../context/UIStateContext';
 import type { NotebookNavigatorSettings } from '../../settings/types';
 import type { SearchShortcut, ShortcutEntry } from '../../types/shortcuts';
-import { isFolderShortcut, isNoteShortcut, isPropertyShortcut, isSearchShortcut, isTagShortcut } from '../../types/shortcuts';
+import {
+    isFolderShortcut,
+    isNoteShortcut,
+    isPeriodicShortcut,
+    isPropertyShortcut,
+    isSearchShortcut,
+    isTagShortcut
+} from '../../types/shortcuts';
 import { resolvePropertyShortcutNodeId } from '../../utils/propertyTree';
 import { resolveCanonicalTagPath } from '../../utils/tagUtils';
 import { runAsyncAction } from '../../utils/async';
 import { openFileInContext } from '../../utils/openFileInContext';
+import { applyPendingTemplateCursor } from '../../utils/templateCursor';
+import type { CalendarNoteKind } from '../../utils/calendarNotes';
+import { getOrCreateCurrentPeriodicNote } from '../../components/calendar/calendarNoteResolution';
 import { getFolderNote, openFolderNoteFile, revealFolderNoteInNavigator, type FolderNoteOpenContext } from '../../utils/folderNotes';
 import { resolveFolderNoteClickOpenContext, shouldOpenNoteClickInNewTab } from '../../utils/keyboardOpenContext';
 import { ItemType } from '../../types';
@@ -128,6 +138,8 @@ export function useNavigationPaneShortcutActions({
                 }
 
                 await leaf.openFile(note, { active: false });
+                // Places the cursor a template set for a periodic note created by the shortcut
+                applyPendingTemplateCursor(app, note);
             };
 
             if (commandQueue) {
@@ -137,7 +149,7 @@ export function useNavigationPaneShortcutActions({
 
             runAsyncAction(() => openFile(getLeaf()));
         },
-        [app.workspace, commandQueue]
+        [app, commandQueue]
     );
 
     const handleShortcutFolderActivate = useCallback(
@@ -296,6 +308,46 @@ export function useNavigationPaneShortcutActions({
         [app, commandQueue]
     );
 
+    // Opens today's periodic note as a note shortcut opens its note, after creating it when it does not exist. The note
+    // is resolved on each activation, so a device that slept through the end of the period opens the current note.
+    const handleShortcutPeriodicActivate = useCallback(
+        (kind: CalendarNoteKind, shortcutKey: string, event?: React.MouseEvent<HTMLDivElement>) => {
+            const openInNewTab = Boolean(event && shouldOpenNoteClickInNewTab(event, settings.multiSelectModifier));
+            runAsyncAction(async () => {
+                const note = await getOrCreateCurrentPeriodicNote(app, settings, kind);
+                if (!note) {
+                    return;
+                }
+
+                if (openInNewTab) {
+                    await openFileInContext({ app, commandQueue, file: note, context: 'tab' });
+                    return;
+                }
+
+                handleShortcutNoteActivate(note, shortcutKey);
+            });
+        },
+        [app, commandQueue, handleShortcutNoteActivate, settings]
+    );
+
+    const handleShortcutPeriodicMouseDown = useCallback(
+        (event: React.MouseEvent<HTMLDivElement>, kind: CalendarNoteKind) => {
+            if (event.button !== 1) {
+                return;
+            }
+
+            // Prevents the default without stopping propagation, as handleShortcutNoteMouseDown does
+            event.preventDefault();
+            runAsyncAction(async () => {
+                const note = await getOrCreateCurrentPeriodicNote(app, settings, kind);
+                if (note) {
+                    await openFileInContext({ app, commandQueue, file: note, context: 'tab' });
+                }
+            });
+        },
+        [app, commandQueue, settings]
+    );
+
     const handleRecentNoteActivate = useCallback(
         (note: TFile, event?: React.MouseEvent<HTMLDivElement>) => {
             if (event && shouldOpenNoteClickInNewTab(event, settings.multiSelectModifier)) {
@@ -410,17 +462,15 @@ export function useNavigationPaneShortcutActions({
         ]
     );
 
-    // Selects a note shortcut's note without revealing it and shows the shortcut as selected, as a click does, for
-    // callers that open the note themselves.
+    // Selects a note or periodic shortcut's note without revealing it and shows the shortcut as selected, as a click
+    // does, for callers that open the note themselves. The shortcut is passed by key, because a note can be both a
+    // note shortcut and today's note of a periodic shortcut.
     const selectNoteShortcut = useCallback(
-        (note: TFile) => {
+        (note: TFile, shortcutKey: string) => {
             selectionDispatch({ type: 'SET_SELECTED_FILE', file: note });
-            const entry = hydratedShortcuts.find(candidate => candidate.note?.path === note.path);
-            if (entry) {
-                setSelectedShortcut({ key: entry.key, target: { type: 'note', note } });
-            }
+            setSelectedShortcut({ key: shortcutKey, target: { type: 'note', note } });
         },
-        [hydratedShortcuts, selectionDispatch, setSelectedShortcut]
+        [selectionDispatch, setSelectedShortcut]
     );
 
     const openShortcutByNumber = useCallback(
@@ -443,6 +493,11 @@ export function useNavigationPaneShortcutActions({
 
             if (isNoteShortcut(shortcut) && note) {
                 handleShortcutNoteActivate(note, key);
+                return true;
+            }
+
+            if (isPeriodicShortcut(shortcut)) {
+                handleShortcutPeriodicActivate(shortcut.kind, key);
                 return true;
             }
 
@@ -473,6 +528,7 @@ export function useNavigationPaneShortcutActions({
         [
             handleShortcutFolderActivate,
             handleShortcutNoteActivate,
+            handleShortcutPeriodicActivate,
             handleShortcutPropertyActivate,
             handleShortcutSearchActivate,
             handleShortcutTagActivate,
@@ -486,6 +542,8 @@ export function useNavigationPaneShortcutActions({
         handleShortcutFolderNoteMouseDown,
         handleShortcutNoteActivate,
         handleShortcutNoteMouseDown,
+        handleShortcutPeriodicActivate,
+        handleShortcutPeriodicMouseDown,
         handleRecentNoteActivate,
         handleShortcutSearchActivate,
         handleShortcutTagActivate,

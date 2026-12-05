@@ -154,7 +154,15 @@ export const STRINGS_TR = {
         remove: 'Kısayollardan kaldır',
         removeAll: 'Tüm kısayolları kaldır',
         removeAllConfirm: 'Tüm kısayollar kaldırılsın mı?',
-        folderNotesPinned: '{count} klasör notu sabitlendi'
+        folderNotesPinned: '{count} klasör notu sabitlendi',
+        addPeriodicNote: 'Periyodik not ekle',
+        periodicNotes: {
+            day: 'Günlük not',
+            week: 'Haftalık not',
+            month: 'Aylık not',
+            quarter: 'Çeyreklik not',
+            year: 'Yıllık not'
+        }
     },
 
     // Pane header

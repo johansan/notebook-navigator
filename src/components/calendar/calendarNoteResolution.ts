@@ -16,16 +16,25 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { normalizePath, type App, type TFile } from 'obsidian';
-import { getCurrentLanguage } from '../../i18n';
+import { normalizePath, TFile, type App } from 'obsidian';
+import { getCurrentLanguage, strings } from '../../i18n';
+import { ConfirmModal } from '../../modals/ConfirmModal';
 import type { NotebookNavigatorSettings } from '../../settings/types';
 import { escapeMomentLiteralPath, normalizeCalendarCustomRootFolder } from '../../utils/calendarCustomNotePatterns';
-import { createDailyNoteDatePathParser, getDailyNoteSettings as getCoreDailyNoteSettings } from '../../utils/dailyNotes';
+import {
+    createDailyNote,
+    createDailyNoteDatePathParser,
+    getDailyNotePath,
+    getDailyNoteSettings as getCoreDailyNoteSettings
+} from '../../utils/dailyNotes';
 import { isPathInExcludedFolder } from '../../utils/fileFilters';
+import { showNotice } from '../../utils/noticeUtils';
 import {
     buildCustomCalendarFilePathForPattern,
     buildCustomCalendarMomentPattern,
+    createCalendarMarkdownFile,
     getCalendarNoteConfig,
+    getCalendarTemplatePath,
     resolveCalendarCustomNotePathDate,
     type CalendarNoteKind,
     type CalendarNoteLocation
@@ -265,6 +274,12 @@ export function parseCalendarNoteDateFromPath(options: ParseCalendarNoteDateFrom
     return createCalendarNoteDatePathParser(options)?.(options.filePath) ?? null;
 }
 
+/**
+ * Periodic note kinds from the shortest period to the longest: the order `Open parent periodic note` climbs and the order
+ * periodic note shortcuts are offered in.
+ */
+export const PERIODIC_NOTE_KINDS: readonly CalendarNoteKind[] = ['day', 'week', 'month', 'quarter', 'year'];
+
 /** Moment API plus the locale that Notebook Navigator periodic note paths are formatted and parsed with. */
 export interface PeriodicNoteLocaleContext {
     momentApi: MomentApi;
@@ -343,4 +358,142 @@ export function createPeriodicNotePathParser(
         );
         return kind === 'week' ? periodStart : periodStart.startOf(kind);
     };
+}
+
+/**
+ * Returns whether the calendar settings have notes of `kind`, the kinds `createPeriodicNotePathParser` builds a parser
+ * for: the Daily Notes integration only has daily notes, and Notebook Navigator periodic notes need a valid pattern. The
+ * Daily Notes core plugin is not checked, because it can be turned on without a settings change that would run this
+ * again, so a periodic shortcut stays clickable and `getOrCreateCurrentPeriodicNote` reports the plugin instead.
+ */
+export function isPeriodicNoteKindEnabled(settings: NotebookNavigatorSettings, kind: CalendarNoteKind): boolean {
+    if (settings.calendarIntegrationMode === 'daily-notes') {
+        return kind === 'day';
+    }
+
+    const momentApi = getMomentApi();
+    if (!momentApi) {
+        return false;
+    }
+
+    const { config, momentPattern } = createCalendarNotePathResolverContext(kind, settings);
+    return config.isPatternValid(momentPattern, momentApi);
+}
+
+/** The periodic note of the current period: the path it has or will be created at, and the file when it exists. */
+export interface PeriodicNoteTarget {
+    path: string;
+    file: TFile | null;
+    /**
+     * Creates the note at `path` from its template, or returns the note already there. Returns null when creation stopped
+     * after a notice. Throws on vault failures.
+     */
+    create: () => Promise<TFile | null>;
+}
+
+/**
+ * Resolves the note of `kind` that covers today, with the paths the calendar and the `Open daily note` commands use.
+ * Returns null when the calendar has no notes of `kind` or the Daily Notes core plugin is off.
+ */
+export function resolveCurrentPeriodicNote(
+    app: App,
+    settings: NotebookNavigatorSettings,
+    kind: CalendarNoteKind
+): PeriodicNoteTarget | null {
+    const localeContext = getPeriodicNoteLocaleContext(settings);
+    if (!localeContext) {
+        return null;
+    }
+
+    const { momentApi, periodicNotesLocale } = localeContext;
+    const today = momentApi().startOf('day');
+    const getFile = (path: string): TFile | null => {
+        const file = app.vault.getAbstractFileByPath(path);
+        return file instanceof TFile ? file : null;
+    };
+
+    if (settings.calendarIntegrationMode === 'daily-notes') {
+        const dailyNoteSettings = kind === 'day' ? getCoreDailyNoteSettings(app) : null;
+        if (!dailyNoteSettings) {
+            return null;
+        }
+
+        const date = today.locale(resolveDailyNoteLocale(momentApi));
+        const path = getDailyNotePath(date, dailyNoteSettings);
+        return {
+            path,
+            file: getFile(path),
+            create: () => createDailyNote(app, date, dailyNoteSettings, settings)
+        };
+    }
+
+    const location = resolveCalendarNotePath({
+        kind,
+        date: today,
+        resolverContext: createCalendarNotePathResolverContext(kind, settings),
+        calendarLocale: periodicNotesLocale,
+        weekLocale: periodicNotesLocale,
+        customCalendarRootFolderSettings: { calendarCustomRootFolder: getActiveVaultProfile(settings).periodicNotesFolder },
+        momentApi
+    });
+    if (!location) {
+        return null;
+    }
+
+    return {
+        path: location.filePath,
+        file: getFile(location.filePath),
+        create: async () =>
+            getFile(location.filePath) ?? createCalendarMarkdownFile(app, kind, location, getCalendarTemplatePath(kind, settings), settings)
+    };
+}
+
+/**
+ * Returns today's note of `kind`, creating it when it does not exist. Callers check `isPeriodicNoteKindEnabled` first.
+ * With `Confirm before creating new note` on, the note is created after a confirmation dialog, at the path the dialog
+ * showed even when the day ends while it is open. Returns null after a notice when the note cannot be resolved or
+ * created, and when the dialog is cancelled or a template prompt stops creation.
+ */
+export async function getOrCreateCurrentPeriodicNote(
+    app: App,
+    settings: NotebookNavigatorSettings,
+    kind: CalendarNoteKind
+): Promise<TFile | null> {
+    const target = resolveCurrentPeriodicNote(app, settings, kind);
+    if (!target) {
+        const message =
+            settings.calendarIntegrationMode === 'daily-notes'
+                ? strings.navigationCalendar.dailyNotesNotEnabled
+                : getCalendarNoteConfig(kind, settings).parsingErrorText;
+        showNotice(message, { variant: 'warning' });
+        return null;
+    }
+
+    if (target.file) {
+        return target.file;
+    }
+
+    if (settings.calendarConfirmBeforeCreate) {
+        const confirmed = await new Promise<boolean>(resolve => {
+            new ConfirmModal(
+                app,
+                kind === 'day' ? strings.navigationCalendar.createDailyNote.title : strings.paneHeader.newNote,
+                strings.navigationCalendar.createDailyNote.message.replace('{filename}', target.path),
+                () => resolve(true),
+                strings.navigationCalendar.createDailyNote.confirmButton,
+                { confirmButtonClass: 'mod-cta', onCancel: () => resolve(false) }
+            ).open();
+        });
+        if (!confirmed) {
+            return null;
+        }
+    }
+
+    try {
+        return await target.create();
+    } catch (error) {
+        console.error('Failed to create periodic note', error);
+        showNotice(strings.common.unknownError, { variant: 'warning' });
+        return null;
+    }
 }

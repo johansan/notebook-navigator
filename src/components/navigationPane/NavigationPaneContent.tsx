@@ -111,8 +111,8 @@ export interface NavigationPaneHandle {
     requestScroll: (path: string, options: { align?: 'auto' | 'center' | 'start' | 'end'; itemType: ItemType }) => void;
     triggerSelectedItemCollapse: () => boolean;
     openShortcutByNumber: (shortcutNumber: number) => Promise<boolean>;
-    // Selects a note shortcut's note without revealing it and shows the shortcut as selected
-    selectNoteShortcut: (note: TFile) => void;
+    // Selects a note or periodic shortcut's note without revealing it and shows the shortcut with `shortcutKey` as selected
+    selectNoteShortcut: (note: TFile, shortcutKey: string) => void;
 }
 
 interface NavigationPaneProps {
@@ -420,6 +420,8 @@ export const NavigationPane = React.memo(
             'handleShortcutFolderNoteMouseDown',
             'handleShortcutNoteActivate',
             'handleShortcutNoteMouseDown',
+            'handleShortcutPeriodicActivate',
+            'handleShortcutPeriodicMouseDown',
             'handleRecentNoteActivate',
             'handleShortcutSearchActivate',
             'handleShortcutTagActivate',
@@ -1074,6 +1076,8 @@ export const NavigationPane = React.memo(
                         propertyShortcutKeysByNodeId: currentShortcuts.propertyShortcutKeysByNodeId,
                         addTagShortcut: currentShortcuts.addTagShortcut,
                         addPropertyShortcut: currentShortcuts.addPropertyShortcut,
+                        hasPeriodicShortcut: currentShortcuts.hasPeriodicShortcut,
+                        addPeriodicShortcut: currentShortcuts.addPeriodicShortcut,
                         removeShortcut: currentShortcuts.removeShortcut,
                         clearShortcuts: currentShortcuts.clearShortcuts
                     }

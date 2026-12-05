@@ -154,7 +154,15 @@ export const STRINGS_EN = {
         remove: 'Remove from shortcuts',
         removeAll: 'Remove all shortcuts',
         removeAllConfirm: 'Remove all shortcuts?',
-        folderNotesPinned: 'Pinned {count} folder notes'
+        folderNotesPinned: 'Pinned {count} folder notes',
+        addPeriodicNote: 'Add periodic note',
+        periodicNotes: {
+            day: 'Daily note',
+            week: 'Weekly note',
+            month: 'Monthly note',
+            quarter: 'Quarterly note',
+            year: 'Yearly note'
+        }
     },
 
     // Pane header

@@ -31,6 +31,9 @@ import {
     TAGS_ROOT_VIRTUAL_FOLDER_ID
 } from '../../types';
 import { executeCommand } from '../../utils/typeGuards';
+import type { CalendarNoteKind } from '../../utils/calendarNotes';
+import { isPeriodicNoteKindEnabled, PERIODIC_NOTE_KINDS } from '../../components/calendar/calendarNoteResolution';
+import { setSubmenuOnClick, tryCreateSubmenu } from './menuAsyncHelpers';
 import { ensureRecord, isStringRecordValue, sanitizeRecord } from '../../utils/recordUtils';
 import { resolveUXIcon, resolveUXIconForMenu, type UXIconId } from '../../utils/uxIcons';
 import { addStyleMenu } from './styleMenuBuilder';
@@ -44,6 +47,8 @@ interface NavigationSectionShortcutActions {
     propertyShortcutKeysByNodeId: Map<string, string>;
     addTagShortcut: (tagPath: string) => Promise<boolean>;
     addPropertyShortcut: (nodeId: string) => Promise<boolean>;
+    hasPeriodicShortcut: (kind: CalendarNoteKind) => boolean;
+    addPeriodicShortcut: (kind: CalendarNoteKind) => Promise<boolean>;
     removeShortcut: (key: string) => Promise<boolean>;
     clearShortcuts: () => Promise<boolean>;
 }
@@ -370,6 +375,30 @@ export function showNavigationSectionContextMenu({
                 });
         });
         hasActions = true;
+
+        // Offers the periodic note kinds the calendar settings have notes of and the shortcuts do not list yet
+        const addablePeriodicKinds = PERIODIC_NOTE_KINDS.filter(
+            kind => isPeriodicNoteKindEnabled(settings, kind) && !shortcutActions.hasPeriodicShortcut(kind)
+        );
+        if (addablePeriodicKinds.length > 0) {
+            menu.addItem(item => {
+                const periodicSubmenu = tryCreateSubmenu(item);
+                item.setTitle(strings.shortcuts.addPeriodicNote).setIcon('lucide-calendar');
+                if (!periodicSubmenu) {
+                    item.setDisabled(true);
+                    return;
+                }
+
+                addablePeriodicKinds.forEach(kind => {
+                    periodicSubmenu.addItem(subItem => {
+                        subItem.setTitle(strings.shortcuts.periodicNotes[kind]);
+                        setSubmenuOnClick(menu, subItem, async () => {
+                            await shortcutActions.addPeriodicShortcut(kind);
+                        });
+                    });
+                });
+            });
+        }
 
         const shouldShowSeparatorAction = allowSeparator && !isShortcutsPinned;
         const shouldShowRemoveAll = shortcutActions.shortcutsCount > 0;

@@ -28,7 +28,8 @@ import {
     isNoteShortcut,
     isSearchShortcut,
     isTagShortcut,
-    isPropertyShortcut
+    isPropertyShortcut,
+    isPeriodicShortcut
 } from '../types/shortcuts';
 import {
     areNavRainbowSettingsEqual,
@@ -156,6 +157,17 @@ const areShortcutsEqual = (prev?: ShortcutEntry[] | null, next?: ShortcutEntry[]
             if (
                 !isPropertyShortcut(nextShortcut) ||
                 prevShortcut.nodeId !== nextShortcut.nodeId ||
+                !areShortcutAliasesEqual(prevShortcut.alias, nextShortcut.alias)
+            ) {
+                return false;
+            }
+            continue;
+        }
+
+        if (isPeriodicShortcut(prevShortcut)) {
+            if (
+                !isPeriodicShortcut(nextShortcut) ||
+                prevShortcut.kind !== nextShortcut.kind ||
                 !areShortcutAliasesEqual(prevShortcut.alias, nextShortcut.alias)
             ) {
                 return false;

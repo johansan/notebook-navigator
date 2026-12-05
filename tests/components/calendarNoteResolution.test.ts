@@ -16,17 +16,20 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import type { App, TFile } from 'obsidian';
 import {
     createCalendarNoteDatePathParser,
     createCalendarNotePathResolverContext,
+    isPeriodicNoteKindEnabled,
     parseCalendarNoteDateFromPath,
     resolveCalendarNotePath,
-    resolveCalendarNoteTarget
+    resolveCalendarNoteTarget,
+    resolveCurrentPeriodicNote
 } from '../../src/components/calendar/calendarNoteResolution';
 import { strings } from '../../src/i18n';
 import { DEFAULT_SETTINGS } from '../../src/settings/defaultSettings';
-import type { MomentApi, MomentInstance, MomentLocaleData } from '../../src/utils/moment';
+import { resetMomentApiCacheForTests, type MomentApi, type MomentInstance, type MomentLocaleData } from '../../src/utils/moment';
 import { createTestTFile } from '../utils/createTestTFile';
 
 const realMoment = (await vi.importActual<{ default: unknown }>('moment')).default as MomentApi;
@@ -324,5 +327,70 @@ describe('calendar note path parsing with Moment', () => {
             'Periodic/2023/W01.md'
         );
         expect(parse('week', 'YYYY/[W]ww', 'Periodic/2023/W01.md')?.format('YYYY-MM-DD')).toBe('2023-01-01');
+    });
+});
+
+describe('current periodic note', () => {
+    afterEach(() => {
+        resetMomentApiCacheForTests();
+        vi.unstubAllGlobals();
+        vi.useRealTimers();
+    });
+
+    function useMomentOn(isoDateTime: string): void {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date(isoDateTime));
+        vi.stubGlobal('window', { moment: realMoment });
+        resetMomentApiCacheForTests();
+    }
+
+    function createApp(files: TFile[], dailyNotesOptions?: Record<string, string>): App {
+        return {
+            internalPlugins: {
+                getPluginById: (pluginId: string) =>
+                    pluginId === 'daily-notes' && dailyNotesOptions
+                        ? { enabled: true, instance: { options: dailyNotesOptions } }
+                        : undefined
+            },
+            vault: {
+                getAbstractFileByPath: (path: string) => files.find(file => file.path === path) ?? null
+            }
+        } as unknown as App;
+    }
+
+    const dailyNotesSettings = { ...DEFAULT_SETTINGS, calendarIntegrationMode: 'daily-notes' as const };
+
+    test('has only daily notes in Daily Notes mode and kinds with a valid pattern otherwise', () => {
+        useMomentOn('2026-12-05T10:00:00');
+
+        expect(isPeriodicNoteKindEnabled(dailyNotesSettings, 'day')).toBe(true);
+        expect(isPeriodicNoteKindEnabled(dailyNotesSettings, 'week')).toBe(false);
+        expect(isPeriodicNoteKindEnabled(DEFAULT_SETTINGS, 'week')).toBe(true);
+        expect(isPeriodicNoteKindEnabled({ ...DEFAULT_SETTINGS, calendarCustomWeekPattern: '' }, 'week')).toBe(false);
+    });
+
+    test("resolves today's Notebook Navigator periodic notes and the file when it exists", () => {
+        useMomentOn('2026-12-05T10:00:00');
+        const dailyNote = createTestTFile('2026/20261205.md');
+        const app = createApp([dailyNote]);
+
+        const daily = resolveCurrentPeriodicNote(app, DEFAULT_SETTINGS, 'day');
+        expect(daily?.path).toBe('2026/20261205.md');
+        expect(daily?.file).toBe(dailyNote);
+
+        const monthly = resolveCurrentPeriodicNote(app, DEFAULT_SETTINGS, 'month');
+        expect(monthly?.path).toBe('2026/202612.md');
+        expect(monthly?.file).toBeNull();
+
+        expect(resolveCurrentPeriodicNote(app, { ...DEFAULT_SETTINGS, calendarCustomYearPattern: '' }, 'year')).toBeNull();
+    });
+
+    test("resolves today's daily note from the Daily Notes core plugin, and nothing while it is off", () => {
+        useMomentOn('2026-12-05T10:00:00');
+        const dailyNotesOptions = { folder: 'Daily', format: 'YYYY-MM-DD', template: '' };
+
+        expect(resolveCurrentPeriodicNote(createApp([], dailyNotesOptions), dailyNotesSettings, 'day')?.path).toBe('Daily/2026-12-05.md');
+        expect(resolveCurrentPeriodicNote(createApp([], dailyNotesOptions), dailyNotesSettings, 'week')).toBeNull();
+        expect(resolveCurrentPeriodicNote(createApp([]), dailyNotesSettings, 'day')).toBeNull();
     });
 });

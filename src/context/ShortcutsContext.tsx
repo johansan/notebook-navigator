@@ -24,6 +24,7 @@ import {
     ShortcutEntry,
     ShortcutType,
     SearchShortcut,
+    type PeriodicShortcut,
     type ShortcutStartTarget,
     getShortcutStartTargetFingerprint,
     getShortcutKey,
@@ -32,6 +33,7 @@ import {
     isSearchShortcut,
     isTagShortcut,
     isPropertyShortcut,
+    isPeriodicShortcut,
     normalizePropertyShortcutNodeId,
     normalizeSearchShortcutName,
     normalizeShortcutStartTarget
@@ -43,12 +45,23 @@ import { normalizeTagPath } from '../utils/tagUtils';
 import { runAsyncAction } from '../utils/async';
 import { findVaultProfileById } from '../utils/vaultProfiles';
 import { buildShortcutTargetKeyMaps, foldShortcutTargetPath, resolveShortcutTargets } from '../utils/shortcutPathResolver';
+import type { CalendarNoteKind } from '../utils/calendarNotes';
+import {
+    isPeriodicNoteKindEnabled,
+    resolveCurrentPeriodicNote,
+    type PeriodicNoteTarget
+} from '../components/calendar/calendarNoteResolution';
+import { useLocalDayKey } from '../hooks/useLocalDayKey';
 
 // Generates a unique fingerprint for a shortcut based on its type and key properties
 const getShortcutFingerprint = (shortcut: ShortcutEntry): string => {
     if (isFolderShortcut(shortcut) || isNoteShortcut(shortcut) || isTagShortcut(shortcut) || isPropertyShortcut(shortcut)) {
         const path = isTagShortcut(shortcut) ? shortcut.tagPath : isPropertyShortcut(shortcut) ? shortcut.nodeId : shortcut.path;
         return `${shortcut.type}:${path}`;
+    }
+
+    if (isPeriodicShortcut(shortcut)) {
+        return `${shortcut.type}:${shortcut.kind}`;
     }
 
     const startTarget = getShortcutStartTargetFingerprint(shortcut.startTarget);
@@ -71,10 +84,12 @@ interface HydratedShortcut {
     key: string;
     shortcut: ShortcutEntry;
     folder: TFolder | null;
+    /** The note of a note shortcut, or today's note of a periodic shortcut. Null for a periodic note not created yet. */
     note: TFile | null;
     search: SearchShortcut | null;
     tagPath: string | null;
     propertyNodeId: string | null;
+    /** True when the target is gone. A periodic shortcut is missing when the calendar settings have no notes of its kind. */
     isMissing: boolean;
 }
 
@@ -94,6 +109,7 @@ export interface ShortcutsContextValue {
     addNoteShortcut: (path: string, options?: { index?: number }) => Promise<boolean>;
     addTagShortcut: (tagPath: string, options?: { index?: number }) => Promise<boolean>;
     addPropertyShortcut: (nodeId: string, options?: { index?: number }) => Promise<boolean>;
+    addPeriodicShortcut: (kind: CalendarNoteKind) => Promise<boolean>;
     addSearchShortcut: (
         input: { name: string; query: string; provider: SearchProvider; startTarget?: ShortcutStartTarget },
         options?: { index?: number }
@@ -108,6 +124,7 @@ export interface ShortcutsContextValue {
     hasNoteShortcut: (path: string) => boolean;
     hasTagShortcut: (tagPath: string) => boolean;
     hasPropertyShortcut: (nodeId: string) => boolean;
+    hasPeriodicShortcut: (kind: CalendarNoteKind) => boolean;
     findSearchShortcut: (name: string) => SearchShortcut | undefined;
 }
 
@@ -304,6 +321,35 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
         return resolveShortcutTargets(app, rawShortcuts);
     }, [app, rawShortcuts, vaultChangeVersion]);
 
+    // Changes at local midnight and when the device resumes on a later day, so periodic shortcuts move to the new note
+    const dayKey = useLocalDayKey();
+
+    // Today's note for each periodic shortcut kind. Changes to the Daily Notes core plugin settings are not observed,
+    // because activating a periodic shortcut resolves its note again.
+    const periodicNoteTargets = useMemo(() => {
+        void dayKey;
+        void vaultChangeVersion;
+        const targets = new Map<CalendarNoteKind, PeriodicNoteTarget | null>();
+        rawShortcuts.forEach(shortcut => {
+            if (isPeriodicShortcut(shortcut) && !targets.has(shortcut.kind)) {
+                targets.set(shortcut.kind, resolveCurrentPeriodicNote(app, settings, shortcut.kind));
+            }
+        });
+        return targets;
+    }, [app, dayKey, rawShortcuts, settings, vaultChangeVersion]);
+
+    // Paths of today's periodic notes, watched whether or not the notes exist, so a note created by the calendar, a
+    // command or sync shows in its shortcut
+    const periodicNotePaths = useMemo(() => {
+        const paths = new Set<string>();
+        periodicNoteTargets.forEach(target => {
+            if (target) {
+                paths.add(target.path);
+            }
+        });
+        return paths;
+    }, [periodicNoteTargets]);
+
     // Maps folder paths to their shortcut keys for duplicate detection
     const shortcutTargetKeyMaps = useMemo(
         () => buildShortcutTargetKeyMaps(rawShortcuts, shortcutTargetResolution),
@@ -363,13 +409,14 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
         const foldedFolderPaths = new Set(Array.from(folderPaths.keys(), foldShortcutTargetPath));
         const foldedNotePaths = new Set(Array.from(notePaths.keys(), foldShortcutTargetPath));
 
-        if (folderPaths.size === 0 && notePaths.size === 0) {
+        if (folderPaths.size === 0 && notePaths.size === 0 && periodicNotePaths.size === 0) {
             return;
         }
 
         const vault = app.vault;
 
-        const matchesShortcutExactPath = (path: string): boolean => folderPaths.has(path) || notePaths.has(path);
+        const matchesShortcutExactPath = (path: string): boolean =>
+            folderPaths.has(path) || notePaths.has(path) || periodicNotePaths.has(path);
 
         const matchesShortcutPath = (file: TFile | TFolder, path: string): boolean => {
             if (matchesShortcutExactPath(path)) {
@@ -421,7 +468,7 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
             vault.offref(deleteRef);
             vault.offref(renameRef);
         };
-    }, [app.vault, folderShortcutKeysByPath, noteShortcutKeysByPath]);
+    }, [app.vault, folderShortcutKeysByPath, noteShortcutKeysByPath, periodicNotePaths]);
 
     const hydratedShortcuts = useMemo<HydratedShortcut[]>(() => {
         return rawShortcuts.map(shortcut => {
@@ -479,6 +526,19 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
                 };
             }
 
+            if (isPeriodicShortcut(shortcut)) {
+                return {
+                    key,
+                    shortcut,
+                    folder: null,
+                    note: periodicNoteTargets.get(shortcut.kind)?.file ?? null,
+                    search: null,
+                    tagPath: null,
+                    propertyNodeId: null,
+                    isMissing: !isPeriodicNoteKindEnabled(settings, shortcut.kind)
+                };
+            }
+
             if (isTagShortcut(shortcut)) {
                 const normalizedTagPath = normalizeTagPath(shortcut.tagPath);
                 return {
@@ -519,7 +579,7 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
                 isMissing: false
             };
         });
-    }, [rawShortcuts, shortcutTargetResolution]);
+    }, [periodicNoteTargets, rawShortcuts, settings, shortcutTargetResolution]);
 
     // Inserts a shortcut at the specified index or appends to the end
     const insertShortcut = useCallback(
@@ -764,6 +824,21 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
         [insertShortcut, propertyShortcutKeysByNodeId]
     );
 
+    // Appends a periodic note shortcut unless one of the same kind exists. The check reads the stored list rather than
+    // shortcutMap, because the Shortcuts header menu calls this with the shortcut map from when it opened, and Sync can
+    // add the same shortcut while the menu is open.
+    const addPeriodicShortcut = useCallback(
+        async (kind: CalendarNoteKind) =>
+            updateActiveProfileShortcuts(existing => {
+                if (existing.some(entry => isPeriodicShortcut(entry) && entry.kind === kind)) {
+                    return null;
+                }
+                const shortcut: PeriodicShortcut = { type: ShortcutType.PERIODIC, kind };
+                return [...existing, shortcut];
+            }),
+        [updateActiveProfileShortcuts]
+    );
+
     // Adds a search shortcut with validation for name and query uniqueness
     const addSearchShortcut = useCallback(
         async (
@@ -952,6 +1027,11 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
         [propertyShortcutKeysByNodeId]
     );
 
+    const hasPeriodicShortcut = useCallback(
+        (kind: CalendarNoteKind) => shortcutMap.has(getShortcutKey({ type: ShortcutType.PERIODIC, kind })),
+        [shortcutMap]
+    );
+
     // Finds a search shortcut by name (case-insensitive)
     const findSearchShortcut = useCallback(
         (name: string) => searchShortcutsByName.get(normalizeSearchShortcutName(name)),
@@ -972,6 +1052,7 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
             addNoteShortcut,
             addTagShortcut,
             addPropertyShortcut,
+            addPeriodicShortcut,
             addSearchShortcut,
             addShortcutsBatch,
             removeShortcut,
@@ -983,6 +1064,7 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
             hasNoteShortcut,
             hasTagShortcut,
             hasPropertyShortcut,
+            hasPeriodicShortcut,
             findSearchShortcut
         }),
         [
@@ -998,6 +1080,7 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
             addNoteShortcut,
             addTagShortcut,
             addPropertyShortcut,
+            addPeriodicShortcut,
             addSearchShortcut,
             addShortcutsBatch,
             removeShortcut,
@@ -1009,6 +1092,7 @@ export function ShortcutsProvider({ children }: ShortcutsProviderProps) {
             hasNoteShortcut,
             hasTagShortcut,
             hasPropertyShortcut,
+            hasPeriodicShortcut,
             findSearchShortcut
         ]
     );

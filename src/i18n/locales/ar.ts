@@ -154,7 +154,15 @@ export const STRINGS_AR = {
         remove: 'إزالة من الاختصارات',
         removeAll: 'إزالة جميع الاختصارات',
         removeAllConfirm: 'إزالة جميع الاختصارات؟',
-        folderNotesPinned: 'تم تثبيت {count} من ملاحظات المجلدات'
+        folderNotesPinned: 'تم تثبيت {count} من ملاحظات المجلدات',
+        addPeriodicNote: 'إضافة ملاحظة دورية',
+        periodicNotes: {
+            day: 'ملاحظة يومية',
+            week: 'ملاحظة أسبوعية',
+            month: 'ملاحظة شهرية',
+            quarter: 'ملاحظة ربع سنوية',
+            year: 'ملاحظة سنوية'
+        }
     },
 
     // Pane header

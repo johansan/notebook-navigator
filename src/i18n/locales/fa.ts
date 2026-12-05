@@ -154,7 +154,15 @@ export const STRINGS_FA = {
         remove: 'حذف از میانبرها',
         removeAll: 'حذف همه میانبرها',
         removeAllConfirm: 'حذف همه میانبرها؟',
-        folderNotesPinned: '{count} یادداشت پوشه سنجاق شد'
+        folderNotesPinned: '{count} یادداشت پوشه سنجاق شد',
+        addPeriodicNote: 'افزودن یادداشت دوره‌ای',
+        periodicNotes: {
+            day: 'یادداشت روزانه',
+            week: 'یادداشت هفتگی',
+            month: 'یادداشت ماهانه',
+            quarter: 'یادداشت فصلی',
+            year: 'یادداشت سالانه'
+        }
     },
 
     // Pane header

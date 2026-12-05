@@ -155,7 +155,15 @@ export const STRINGS_PT_BR = {
         remove: 'Remover dos atalhos',
         removeAll: 'Remover todos os atalhos',
         removeAllConfirm: 'Remover todos os atalhos?',
-        folderNotesPinned: '{count} notas de pasta fixadas'
+        folderNotesPinned: '{count} notas de pasta fixadas',
+        addPeriodicNote: 'Adicionar nota periódica',
+        periodicNotes: {
+            day: 'Nota diária',
+            week: 'Nota semanal',
+            month: 'Nota mensal',
+            quarter: 'Nota trimestral',
+            year: 'Nota anual'
+        }
     },
 
     // Pane header

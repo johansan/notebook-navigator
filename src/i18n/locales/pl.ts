@@ -154,7 +154,15 @@ export const STRINGS_PL = {
         remove: 'Usuń ze skrótów',
         removeAll: 'Usuń wszystkie skróty',
         removeAllConfirm: 'Usunąć wszystkie skróty?',
-        folderNotesPinned: 'Przypięte notatki folderu: {count}'
+        folderNotesPinned: 'Przypięte notatki folderu: {count}',
+        addPeriodicNote: 'Dodaj notatkę okresową',
+        periodicNotes: {
+            day: 'Dziennik',
+            week: 'Notatka tygodniowa',
+            month: 'Notatka miesięczna',
+            quarter: 'Notatka kwartalna',
+            year: 'Notatka roczna'
+        }
     },
 
     // Pane header

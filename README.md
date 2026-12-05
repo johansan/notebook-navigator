@@ -442,7 +442,7 @@ Set custom hotkeys for these commands in Obsidian's Hotkeys settings:
 ### 10.2 Navigation
 
 - **Vault profiles** - Multiple filtered views with per-profile hidden folders/tags/notes, file visibility, banner, and shortcuts
-- **Shortcuts** - Notes, folders, tags, properties, and saved searches with pinning and reordering
+- **Shortcuts** - Notes, folders, tags, properties, saved searches, and the current daily, weekly, monthly, quarterly, or yearly note, with pinning and reordering
 - **Recent notes/files** - Recent items section stored per vault profile, optionally pinned with shortcuts
 - **Calendar** - Daily notes calendar with day selection, feature image previews, and vertical split support
 - **Folder tree** - Expand/collapse navigation with manual root folder ordering

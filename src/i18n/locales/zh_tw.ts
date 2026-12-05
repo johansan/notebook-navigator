@@ -153,7 +153,15 @@ export const STRINGS_ZH_TW = {
         remove: '從捷徑移除',
         removeAll: '移除所有捷徑',
         removeAllConfirm: '移除所有捷徑？',
-        folderNotesPinned: '已釘選 {count} 個資料夾筆記'
+        folderNotesPinned: '已釘選 {count} 個資料夾筆記',
+        addPeriodicNote: '新增週期筆記',
+        periodicNotes: {
+            day: '每日筆記',
+            week: '週記',
+            month: '月記',
+            quarter: '季度筆記',
+            year: '年度筆記'
+        }
     },
 
     // Pane header
