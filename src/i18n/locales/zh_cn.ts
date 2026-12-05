@@ -2738,7 +2738,7 @@ export const STRINGS_ZH_CN = {
                     { headline: '以网页形式分享演示文稿。', subtext: '用免费账户发布。' },
                     { headline: '像 Blender 一样的高级 3D 光照。', subtext: '点光、平行光、聚光和面光。' },
                     { headline: '用 Git 管理你的演示文稿。', subtext: '演示文稿就是一个 MD 文件和一个 JSON 文件。' },
-                    { headline: '在 Obsidian 中专注于文字内容。', subtext: '在 Obsidian 中编辑，在 MarkdownPoint 中编排。' },
+                    { headline: '专注于内容，不受干扰。', subtext: '在 Obsidian 中编辑，在 MarkdownPoint 中编排。' },
                     { headline: '高级主题支持。', subtext: '自己制作，或浏览在线主题库。' },
                     { headline: '内置刚体物理。', subtext: '让你的 3D 场景活起来。' },
                     { headline: '高级形状操作。', subtext: '联合、减去、相交或排除形状。' },

@@ -2749,7 +2749,7 @@ export const STRINGS_AR = {
                     { headline: 'شارك عروضك كصفحات ويب.', subtext: 'انشرها بحساب مجاني.' },
                     { headline: 'إضاءة ثلاثية الأبعاد متقدمة مثل Blender.', subtext: 'أضواء نقطية واتجاهية وبقعية ومساحية.' },
                     { headline: 'تتبّع عروضك في Git.', subtext: 'العرض ملف MD وملف JSON.' },
-                    { headline: 'ركّز على المحتوى النصي في Obsidian.', subtext: 'حرّر في Obsidian، ورتّب في MarkdownPoint.' },
+                    { headline: 'ركّز على المحتوى دون تشتيت.', subtext: 'حرّر في Obsidian، ورتّب في MarkdownPoint.' },
                     { headline: 'دعم متقدم للسمات.', subtext: 'اصنع سمتك الخاصة أو تصفّح المعرض على الإنترنت.' },
                     { headline: 'فيزياء مدمجة للأجسام الصلبة.', subtext: 'اجعل مشاهدك ثلاثية الأبعاد تنبض بالحياة.' },
                     { headline: 'عمليات متقدمة على الأشكال.', subtext: 'وحّد أو اطرح أو قاطع أو استبعد الأشكال.' },

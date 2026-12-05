@@ -2767,7 +2767,7 @@ export const STRINGS_DE = {
                     },
                     { headline: 'Verwalte deine Präsentationen in Git.', subtext: 'Eine Präsentation ist eine MD- und eine JSON-Datei.' },
                     {
-                        headline: 'Konzentrier dich in Obsidian auf den Text.',
+                        headline: 'Konzentrier dich ungestört auf den Inhalt.',
                         subtext: 'In Obsidian bearbeiten, in MarkdownPoint anordnen.'
                     },
                     { headline: 'Erweiterte Unterstützung für Themen.', subtext: 'Erstelle eigene oder durchsuche die Online-Galerie.' },

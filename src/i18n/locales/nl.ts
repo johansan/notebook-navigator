@@ -2766,7 +2766,7 @@ export const STRINGS_NL = {
                     { headline: 'Deel presentaties als webpagina’s.', subtext: 'Publiceer ze met een gratis account.' },
                     { headline: 'Geavanceerd 3D-licht zoals in Blender.', subtext: 'Punt-, richtings-, spot- en vlaklicht.' },
                     { headline: 'Beheer je presentaties in Git.', subtext: 'Een presentatie is een MD- en een JSON-bestand.' },
-                    { headline: 'Concentreer je op de tekst in Obsidian.', subtext: 'Bewerken in Obsidian, opmaken in MarkdownPoint.' },
+                    { headline: 'Focus op de inhoud zonder afleiding.', subtext: 'Bewerken in Obsidian, opmaken in MarkdownPoint.' },
                     { headline: 'Geavanceerde thema-ondersteuning.', subtext: 'Maak er zelf een of blader door de online galerij.' },
                     { headline: 'Ingebouwde fysica voor starre lichamen.', subtext: 'Breng je 3D-scènes tot leven.' },
                     { headline: 'Geavanceerde vormbewerkingen.', subtext: 'Vormen verenigen, aftrekken, snijden of uitsluiten.' },

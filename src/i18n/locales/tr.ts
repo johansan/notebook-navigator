@@ -2753,7 +2753,7 @@ export const STRINGS_TR = {
                     { headline: 'Sunumları web sayfası olarak paylaşın.', subtext: 'Ücretsiz bir hesapla yayınlayın.' },
                     { headline: 'Blender gibi gelişmiş 3D ışıklandırma.', subtext: 'Nokta, yönlü, spot ve alan ışıkları.' },
                     { headline: "Sunumlarınızı Git'te takip edin.", subtext: 'Bir sunum, bir MD dosyası ve bir JSON dosyasıdır.' },
-                    { headline: "Obsidian'da metin içeriğine odaklanın.", subtext: "Obsidian'da yazın, MarkdownPoint'te yerleştirin." },
+                    { headline: 'Dikkatiniz dağılmadan içeriğe odaklanın.', subtext: "Obsidian'da yazın, MarkdownPoint'te yerleştirin." },
                     { headline: 'Gelişmiş tema desteği.', subtext: 'Kendi temanızı yapın veya çevrimiçi galeriye göz atın.' },
                     { headline: 'Yerleşik katı cisim fiziği.', subtext: '3D sahnelerinize hayat verin.' },
                     { headline: 'Gelişmiş şekil işlemleri.', subtext: 'Birleştirin, çıkarın, kesiştirin veya hariç tutun.' },
