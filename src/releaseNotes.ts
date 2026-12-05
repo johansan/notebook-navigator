@@ -115,11 +115,11 @@ const RELEASE_NOTES: ReleaseNote[] = [
         new: [
             'Support for MarkdownPoint presentations. `slides.md` show as a cover slide with the presentation name in its theme colors, and `presentation.mdpoint` show the theme, number of slides and slide size.',
             "Added a small banner at the top of settings for MarkdownPoint, my new app and plugin. If you don't want to see it, just toggle Advanced > ==Show MarkdownPoint banner at the top== that moves it below settings. You can easily hide it completely with a [CSS snippet](https://github.com/johansan/notebook-navigator/wiki/Custom-CSS#hide-the-markdownpoint-banner-in-settings).",
-            'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane.',
-            'New `Add periodic note` in the Shortcuts header menu adds a shortcut that opens the current daily, weekly, monthly, quarterly or yearly note, and creates the note when it does not exist yet.'
+            'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane [#1599](https://github.com/johansan/notebook-navigator/issues/1599).',
+            'New `Add periodic note` in the Shortcuts header menu adds a shortcut that opens the current daily, weekly, monthly, quarterly or yearly note, and creates the note when it does not exist yet [#1610](https://github.com/johansan/notebook-navigator/issues/1610).'
         ],
         improved: [
-            'Shortened long paths in group headers from the start when ==Show subfolder paths== is enabled, so the closest folder stays visible [#1608](https://github.com/johansan/notebook-navigator/issues/1608).'
+            'When a subfolder path is too long for its group header, the header now cuts off the beginning of the path instead of the end, so the folder the notes are in stays visible [#1608](https://github.com/johansan/notebook-navigator/issues/1608).'
         ],
         fixed: [
             'In single pane mode with ==Expand on selection== enabled, the first click now opens the file list for a folder whose subfolders are all hidden by ==Hide folders (vault profile)== [#1607](https://github.com/johansan/notebook-navigator/issues/1607).',
