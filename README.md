@@ -617,8 +617,8 @@ Notebook Navigator runs locally, but some features make HTTP requests from Obsid
 
 - **Feature images (Optional):** Controlled by the "Download external images" setting. Downloads remote images and YouTube thumbnails for feature images and stores them locally in IndexedDB.
 - **Welcome modal (First launch):** Loads a YouTube thumbnail from `https://img.youtube.com/vi/<id>/...`.
-- **What's new modal (On update / when opened):** Loads release banner images and videos from `https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/<filename>` using the filename and extension declared by the release note. Clicking a linked banner image opens the same URL in the browser.
-- **What's new modal (When opening a release video):** Opens release videos from `https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/<filename>` so browsers can play the video directly.
+- **What's new modal (On update / when opened):** Loads release banner images and videos from `https://raw.githubusercontent.com/johansan/notebook-navigator/main/images/version-banners/<filename>` using the filename and extension declared by the release note.
+- **What's new modal (When clicking a linked release banner):** Opens the banner image from the same URL, the banner video from `https://cdn.jsdelivr.net/gh/johansan/notebook-navigator@main/images/version-banners/<filename>` so browsers can play it directly, or the web page the release note links, such as `https://markdownpoint.com/`, in the browser.
 - **What's new modal (On update / when opened):** Loads YouTube thumbnails from `https://img.youtube.com/vi/<id>/...` for release notes that include a YouTube link.
 
 ### 11.4 Startup debug files (Optional)

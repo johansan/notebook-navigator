@@ -135,60 +135,61 @@ export class WhatsNewModal extends Modal {
         });
     }
 
-    private renderReleaseBanner(container: HTMLElement, imageUrl: string, isClickable: boolean): void {
+    /**
+     * Renders a release banner: an .mp4 plays as a muted, looping video and any other file shows as an image.
+     * With a link, the whole banner is one link with an external-link icon in its corner. A banner whose file
+     * fails to load is removed.
+     */
+    private renderReleaseBanner(container: HTMLElement, fileName: string, link: ReleaseNote['bannerLink']): void {
+        const mediaUrl = getReleaseBannerUrl(fileName);
+        const isVideo = fileName.endsWith('.mp4');
+
         let banner: HTMLElement;
-        if (isClickable) {
-            const link = container.createEl('a', { cls: 'nn-whats-new-banner' });
-            link.setAttr('href', imageUrl);
-            link.setAttr('rel', 'noopener noreferrer');
-            link.setAttr('target', '_blank');
-            link.setAttr('aria-label', strings.whatsNew.openBannerImage);
-            banner = link;
+        if (link) {
+            const anchor = container.createEl('a', { cls: 'nn-whats-new-banner' });
+            if (link === true) {
+                anchor.setAttr('href', isVideo ? getReleaseVideoOpenUrl(fileName) : mediaUrl);
+                anchor.setAttr('aria-label', isVideo ? strings.modals.welcome.openVideoButton : strings.whatsNew.openBannerImage);
+            } else {
+                anchor.setAttr('href', link);
+                anchor.setAttr('aria-label', new URL(link).hostname);
+            }
+            anchor.setAttr('rel', 'noopener noreferrer');
+            anchor.setAttr('target', '_blank');
+            const icon = anchor.createSpan({ cls: 'nn-whats-new-banner-link-icon' });
+            icon.setAttr('aria-hidden', 'true');
+            setIcon(icon, 'external-link');
+            banner = anchor;
         } else {
             banner = container.createDiv({ cls: 'nn-whats-new-banner' });
         }
 
-        const image = banner.createEl('img', { cls: 'nn-whats-new-banner-image' });
-        image.setAttr('alt', '');
-        image.setAttr('loading', 'lazy');
-        image.setAttr('decoding', 'async');
-
-        image.addEventListener('error', () => {
-            banner.remove();
-        });
-
-        image.src = imageUrl;
-    }
-
-    private renderReleaseVideo(container: HTMLElement, videoUrl: string, openUrl: string | null): void {
-        const frame = container.createDiv({ cls: 'nn-whats-new-video-frame' });
-        const video = frame.createEl('video', { cls: 'nn-whats-new-video' });
-
-        video.autoplay = true;
-        video.defaultMuted = true;
-        video.loop = true;
-        video.muted = true;
-        video.playsInline = true;
-        video.preload = 'auto';
-        video.setAttr('autoplay', '');
-        video.setAttr('loop', '');
-        video.setAttr('muted', '');
-        video.setAttr('playsinline', '');
-        video.setAttr('webkit-playsinline', '');
-
-        video.addEventListener('error', () => {
-            frame.remove();
-        });
-
-        video.src = videoUrl;
-
-        if (openUrl) {
-            const openLink = frame.createEl('a', { cls: 'nn-whats-new-video-open' });
-            openLink.setAttr('href', openUrl);
-            openLink.setAttr('rel', 'noopener noreferrer');
-            openLink.setAttr('target', '_blank');
-            openLink.setAttr('aria-label', strings.modals.welcome.openVideoButton);
-            setIcon(openLink, 'external-link');
+        if (isVideo) {
+            const video = banner.createEl('video', { cls: 'nn-whats-new-banner-media' });
+            video.autoplay = true;
+            video.defaultMuted = true;
+            video.loop = true;
+            video.muted = true;
+            video.playsInline = true;
+            video.preload = 'auto';
+            video.setAttr('autoplay', '');
+            video.setAttr('loop', '');
+            video.setAttr('muted', '');
+            video.setAttr('playsinline', '');
+            video.setAttr('webkit-playsinline', '');
+            video.addEventListener('error', () => {
+                banner.remove();
+            });
+            video.src = mediaUrl;
+        } else {
+            const image = banner.createEl('img', { cls: 'nn-whats-new-banner-media' });
+            image.setAttr('alt', '');
+            image.setAttr('loading', 'lazy');
+            image.setAttr('decoding', 'async');
+            image.addEventListener('error', () => {
+                banner.remove();
+            });
+            image.src = mediaUrl;
         }
     }
 
@@ -278,13 +279,7 @@ export class WhatsNewModal extends Modal {
             versionContainer.createEl('h3', { text: headerText });
 
             if (note.banner) {
-                const bannerUrl = getReleaseBannerUrl(note.banner);
-                const isClickable = note.bannerClickable === true;
-                if (note.banner.endsWith('.mp4')) {
-                    this.renderReleaseVideo(versionContainer, bannerUrl, isClickable ? getReleaseVideoOpenUrl(note.banner) : null);
-                } else {
-                    this.renderReleaseBanner(versionContainer, bannerUrl, isClickable);
-                }
+                this.renderReleaseBanner(versionContainer, note.banner, note.bannerLink);
             }
 
             if (note.youtubeUrl) {

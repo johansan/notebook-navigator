@@ -82,8 +82,8 @@ export interface ReleaseNote {
     showOnUpdate?: boolean;
     /** File name inside images/version-banners, extension included, such as '3.3.4.gif' or '3.6.0.mp4'. An .mp4 plays as a muted, looping video; any other file shows as an image. */
     banner?: string;
-    /** When true, the banner can be opened in a new tab: an image becomes a link, a video gets an open button in its corner */
-    bannerClickable?: boolean;
+    /** Makes the whole banner a link: true opens the banner file itself in the browser, a URL such as 'https://markdownpoint.com/' opens that page */
+    bannerLink?: true | string;
     /** Optional YouTube video URL shown above the release notes for this version */
     youtubeUrl?: string;
     /** Optional play button placement; thumbnails otherwise use a centered button at its default size */
@@ -108,7 +108,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
         date: '2026-12-07',
         showOnUpdate: true,
         banner: '3.6.0.mp4',
-        bannerClickable: true,
+        bannerLink: 'https://markdownpoint.com/',
         info: "A big thanks to everyone who bought me a coffee! Here is what I spent it on!\n\nI give two or three presentations every week at work, and I never really liked **Keynote** or **PowerPoint**. They feel old and clumsy. I tried **Canva**, but it locks your slides in, and I tried **Slidev**, but found it cluttered and limited. I tried **Claude Artifacts**, but then my presentations live on Anthropic's servers, not on my computer. So I made my own application: [MarkdownPoint](https://markdownpoint.com).\n\nIt's out now, and it's free for real, for both personal and commercial use. It's like a mix of **Keynote**, **PowerPoint**, **After Effects**, **Motion**, **Cinema4D**, **Blender**, **Figma**, **Illustrator** and **Canva**, bringing the strongest features of each app into one. It ships as a desktop app for Mac and Windows with no tracking, no in-app purchases and no subscriptions. Just free.\n\nSince I love Obsidian [I also launched an Obsidian plugin](https://community.obsidian.md/plugins/markdownpoint) for it, so you can focus on the presentation content in Obsidian while doing the layout in MarkdownPoint.\n\nGive it a try at [markdownpoint.com](https://markdownpoint.com) and let me know if you love using it as much as I do!",
         new: [
             'Support for MarkdownPoint presentations. `slides.md` show as a cover slide with the presentation name in its theme colors, and `presentation.mdpoint` show the theme, number of slides and slide size.',
@@ -368,7 +368,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
         date: '2026-07-29',
         showOnUpdate: true,
         banner: '3.3.0.mp4',
-        bannerClickable: true,
+        bannerLink: true,
         info: 'Finally **dual pane support for iPads**! And much better **search results with Omnisearch**! You can now also quickly **collapse or expand all list pane groups** with a new command or toolbar button, and much more!\n\nThank you for using Notebook Navigator!',
         new: [
             'New on tablets: ==Dual pane layout==! Obsidian 1.13 introduced resizable sidebars - so Notebook Navigator now brings the full desktop experience to your iPad. Dual pane layout, desktop toolbars, multi-select, and keyboard navigation: everything available on desktop now works on tablets. Find the settings under Settings > Appearance & behavior.',
@@ -510,7 +510,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
         date: '2026-06-15',
         showOnUpdate: true,
         banner: '3.1.4.mp4',
-        bannerClickable: true,
+        bannerLink: true,
         new: [
             'When resizing the sidebar, Notebook Navigator can now automatically switch between dual pane, vertical split, and single pane. Configure this with ==When sidebar is too narrow== in Settings > Appearance & behavior > Desktop appearance.',
             'New setting ==One expanded branch== in Settings > Navigation pane. Enable to automatically collapse other branches in the same tree when expanding a folder, tag, or property.'
@@ -542,7 +542,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
         date: '2026-06-07',
         showOnUpdate: true,
         banner: '3.1.0.jpg',
-        bannerClickable: true,
+        bannerLink: true,
         info: 'This version adds two fantastic new features: ==Open folder notes in right sidebar== and ==Right sidebar: Show closest folder note==. When these settings are enabled, selecting a folder will now automatically open its folder note or the closest ancestor folder note in the right sidebar! Super useful for scratch pads related to different areas of your vault.\n\nThis release also includes dozens of ==list pane and navigation pane performance improvements==. Notebook Navigator now does less work when scrolling and moving through notes, folders, tags and properties. Give it a try and let me know if you notice any difference!',
         new: [
             '**Commands.** New command ==Collapse / expand selected item== to toggle the selected navigation item.',
