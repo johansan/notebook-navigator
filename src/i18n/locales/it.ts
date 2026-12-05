@@ -154,7 +154,15 @@ export const STRINGS_IT = {
         remove: 'Rimuovi dalle scorciatoie',
         removeAll: 'Rimuovi tutte le scorciatoie',
         removeAllConfirm: 'Rimuovere tutte le scorciatoie?',
-        folderNotesPinned: 'Fissate {count} note cartella'
+        folderNotesPinned: 'Fissate {count} note cartella',
+        addPeriodicNote: 'Aggiungi nota periodica',
+        periodicNotes: {
+            day: 'Nota giornaliera',
+            week: 'Nota settimanale',
+            month: 'Nota mensile',
+            quarter: 'Nota trimestrale',
+            year: 'Nota annuale'
+        }
     },
 
     // Pane header

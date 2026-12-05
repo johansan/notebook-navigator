@@ -18,6 +18,16 @@
     text-align: right;
 }
 
+/* Group header parent folders keep their base direction reversed from the workspace, so their overflow
+   and ellipsis stay at the start of the path (list-group-headers.css). */
+.mod-rtl .nn-list-group-header-path-parents {
+    direction: ltr;
+}
+
+.mod-rtl .nn-list-group-header-path-parents-content {
+    direction: rtl;
+}
+
 /* Bidi-safe text runs */
 .nn-navitem-name,
 .nn-file-name,

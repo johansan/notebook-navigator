@@ -115,6 +115,31 @@ export function useNavigationPaneShortcutMenus({
                 return;
             }
 
+            // Periodic shortcuts get only the shortcut actions, because the file menu of today's note works on the note
+            // and offers to add it as a separate note shortcut
+            if (target.type === 'periodic') {
+                addShortcutRenameMenuItem({
+                    app: menuServices.app,
+                    menu,
+                    shortcutKey: target.key,
+                    defaultLabel: target.defaultLabel,
+                    existingShortcut: target.shortcut,
+                    title: strings.shortcuts.rename,
+                    placeholder: strings.searchInput.shortcutNamePlaceholder,
+                    renameShortcut
+                });
+
+                menu.addItem(item => {
+                    item.setTitle(strings.shortcuts.remove)
+                        .setIcon(resolveUXIconForMenu(settings.interfaceIcons, 'nav-shortcuts', 'lucide-star-off'))
+                        .onClick(() => {
+                            runAsyncAction(() => removeShortcut(target.key));
+                        });
+                });
+                menu.showAtMouseEvent(event.nativeEvent);
+                return;
+            }
+
             if (target.type === 'missing') {
                 menu.addItem(item => {
                     item.setTitle(strings.shortcuts.remove)

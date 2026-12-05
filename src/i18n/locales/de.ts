@@ -154,7 +154,15 @@ export const STRINGS_DE = {
         remove: 'Aus Verknüpfungen entfernen',
         removeAll: 'Alle Verknüpfungen entfernen',
         removeAllConfirm: 'Alle Verknüpfungen entfernen?',
-        folderNotesPinned: '{count} Ordnernotizen angeheftet'
+        folderNotesPinned: '{count} Ordnernotizen angeheftet',
+        addPeriodicNote: 'Periodische Notiz hinzufügen',
+        periodicNotes: {
+            day: 'Tagesnotiz',
+            week: 'Wochennotiz',
+            month: 'Monatsnotiz',
+            quarter: 'Quartalsnotiz',
+            year: 'Jahresnotiz'
+        }
     },
 
     // Pane header

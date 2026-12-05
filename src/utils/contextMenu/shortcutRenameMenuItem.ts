@@ -18,7 +18,14 @@
 
 import type { App, Menu, MenuItem } from 'obsidian';
 import type { ShortcutEntry } from '../../types/shortcuts';
-import { isFolderShortcut, isNoteShortcut, isPropertyShortcut, isSearchShortcut, isTagShortcut } from '../../types/shortcuts';
+import {
+    isFolderShortcut,
+    isNoteShortcut,
+    isPeriodicShortcut,
+    isPropertyShortcut,
+    isSearchShortcut,
+    isTagShortcut
+} from '../../types/shortcuts';
 import { setAsyncOnClick } from './menuAsyncHelpers';
 
 interface AddShortcutRenameMenuItemParams {
@@ -42,7 +49,8 @@ function resolveInitialValue(existingShortcut: ShortcutEntry | undefined, defaul
         isFolderShortcut(existingShortcut) ||
         isNoteShortcut(existingShortcut) ||
         isTagShortcut(existingShortcut) ||
-        isPropertyShortcut(existingShortcut)
+        isPropertyShortcut(existingShortcut) ||
+        isPeriodicShortcut(existingShortcut)
     ) {
         const alias = existingShortcut.alias;
         if (alias && alias.length > 0) {

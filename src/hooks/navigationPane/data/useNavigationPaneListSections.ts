@@ -28,7 +28,14 @@ import {
     SHORTCUTS_VIRTUAL_FOLDER_ID
 } from '../../../types';
 import type { TagTreeNode } from '../../../types/storage';
-import { isFolderShortcut, isNoteShortcut, isPropertyShortcut, isSearchShortcut, isTagShortcut } from '../../../types/shortcuts';
+import {
+    isFolderShortcut,
+    isNoteShortcut,
+    isPeriodicShortcut,
+    isPropertyShortcut,
+    isSearchShortcut,
+    isTagShortcut
+} from '../../../types/shortcuts';
 import type { CombinedNavigationItem } from '../../../types/virtualization';
 import { isFolderInExcludedFolder, shouldExcludeFileName, shouldExcludeFileWithMatcher } from '../../../utils/fileFilters';
 import { getDBInstance } from '../../../storage/fileOperations';
@@ -215,7 +222,7 @@ export function useNavigationPaneListSections({
         };
 
         hydratedShortcuts.forEach(entry => {
-            const { key, shortcut, folder, note, search, tagPath, propertyNodeId } = entry;
+            const { key, shortcut, folder, note, search, tagPath, propertyNodeId, isMissing: isTargetMissing } = entry;
 
             if (isFolderShortcut(shortcut)) {
                 if (!folder) {
@@ -243,7 +250,9 @@ export function useNavigationPaneListSections({
                 return;
             }
 
-            if (isNoteShortcut(shortcut)) {
+            // Periodic shortcuts show as note shortcuts of today's note. Without a note, a periodic shortcut is missing only
+            // when the calendar has no notes of its kind; otherwise the note is not created yet and the row creates it.
+            if (isNoteShortcut(shortcut) || isPeriodicShortcut(shortcut)) {
                 if (!note) {
                     items.push({
                         type: NavigationPaneItemType.SHORTCUT_NOTE,
@@ -251,8 +260,8 @@ export function useNavigationPaneListSections({
                         level: itemLevel,
                         shortcut,
                         note: null,
-                        isMissing: true,
-                        missingLabel: shortcut.path
+                        isMissing: isTargetMissing,
+                        missingLabel: isNoteShortcut(shortcut) ? shortcut.path : undefined
                     });
                     return;
                 }
@@ -435,12 +444,13 @@ export function useNavigationPaneListSections({
         const itemLevel = headerLevel + 1;
         const limit = Math.max(1, settings.recentNotesCount ?? 1);
         const recentPaths = recentNotes.slice(0, limit);
-        // Notes listed under shortcuts are left out of recent files. Stored entries are kept, so a note shows here
-        // again when its shortcut is removed. Opens of shortcut notes are not recorded (RecentNotesService).
+        // Notes listed under shortcuts, including today's periodic notes, are left out of recent files. Stored entries
+        // are kept, so a note shows here again when its shortcut is removed or its period ends. Opens of note shortcut
+        // notes are not recorded (RecentNotesService), while opens of periodic notes are.
         const shortcutNotePaths = new Set<string>();
         if (settings.showShortcuts) {
             hydratedShortcuts.forEach(({ shortcut, note }) => {
-                if (isNoteShortcut(shortcut) && note) {
+                if ((isNoteShortcut(shortcut) || isPeriodicShortcut(shortcut)) && note) {
                     shortcutNotePaths.add(note.path);
                 }
             });

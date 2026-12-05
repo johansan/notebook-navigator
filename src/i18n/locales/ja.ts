@@ -155,7 +155,15 @@ export const STRINGS_JA = {
         remove: 'ショートカットから削除',
         removeAll: 'すべてのショートカットを削除',
         removeAllConfirm: 'すべてのショートカットを削除しますか？',
-        folderNotesPinned: 'フォルダノート {count} 件をピン留めしました'
+        folderNotesPinned: 'フォルダノート {count} 件をピン留めしました',
+        addPeriodicNote: '定期ノートを追加',
+        periodicNotes: {
+            day: 'デイリーノート',
+            week: 'ウィークリーノート',
+            month: 'マンスリーノート',
+            quarter: '四半期ノート',
+            year: '年次ノート'
+        }
     },
 
     // Pane header

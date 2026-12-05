@@ -17,7 +17,7 @@
  */
 
 import { App, Modal, Platform, setIcon } from 'obsidian';
-import { getReleaseBannerUrl, getReleaseVideoOpenUrl, getReleaseVideoUrl, SUPPORT_BUY_ME_A_COFFEE_URL } from '../constants/urls';
+import { getReleaseBannerUrl, getReleaseVideoOpenUrl, SUPPORT_BUY_ME_A_COFFEE_URL } from '../constants/urls';
 import { getCurrentLanguage, strings } from '../i18n';
 import { ReleaseNote, YoutubePlayButtonOptions } from '../releaseNotes';
 import { addAsyncEventListener } from '../utils/domEventListeners';
@@ -279,13 +279,12 @@ export class WhatsNewModal extends Modal {
 
             if (note.banner) {
                 const bannerUrl = getReleaseBannerUrl(note.banner);
-                this.renderReleaseBanner(versionContainer, bannerUrl, note.bannerClickable === true);
-            }
-
-            const videoUrl = getReleaseVideoUrl(note.videoUrl, note.version);
-            if (videoUrl) {
-                const openUrl = note.videoClickable === true ? getReleaseVideoOpenUrl(note.videoUrl, note.version) : null;
-                this.renderReleaseVideo(versionContainer, videoUrl, openUrl);
+                const isClickable = note.bannerClickable === true;
+                if (note.banner.endsWith('.mp4')) {
+                    this.renderReleaseVideo(versionContainer, bannerUrl, isClickable ? getReleaseVideoOpenUrl(note.banner) : null);
+                } else {
+                    this.renderReleaseBanner(versionContainer, bannerUrl, isClickable);
+                }
             }
 
             if (note.youtubeUrl) {

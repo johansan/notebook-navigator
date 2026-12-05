@@ -18,6 +18,7 @@
 
 import { NavigationPaneItemType, PROPERTIES_ROOT_VIRTUAL_FOLDER_ID } from '../../../types';
 import type { CombinedNavigationItem } from '../../../types/virtualization';
+import { isPeriodicShortcut } from '../../../types/shortcuts';
 import { parsePropertyNodeId } from '../../../utils/propertyTree';
 import { resolveUXIcon } from '../../../utils/uxIcons';
 import {
@@ -113,13 +114,21 @@ function decorateShortcutNoteNavigationItem(
     item: ShortcutNoteNavigationItem
 ): CombinedNavigationItem {
     const note = item.note;
+    const isPeriodic = isPeriodicShortcut(item.shortcut);
     if (!note) {
-        return item;
+        // A periodic note that is not created yet keeps the shortcut colors, because its row is not missing
+        if (!isPeriodic || item.isMissing) {
+            return item;
+        }
+
+        const colors = resolveShortcutDecorationColors({ ctx, itemKey: item.key, color: undefined, backgroundColor: undefined });
+        return { ...item, color: colors.color, backgroundColor: colors.backgroundColor };
     }
 
     const baseColor = ctx.metadataService.getFileColor(note.path);
     const customIconId = ctx.metadataService.getFileIcon(note.path);
-    const resolvedIconId = resolveNavigationFileIconId(ctx, note, customIconId);
+    // A periodic shortcut shows the note's own icon, otherwise the row's calendar icon instead of a file type icon
+    const resolvedIconId = isPeriodic ? customIconId : resolveNavigationFileIconId(ctx, note, customIconId);
     const colors = resolveShortcutDecorationColors({
         ctx,
         itemKey: item.key,

@@ -153,7 +153,15 @@ export const STRINGS_KO = {
         remove: '바로가기에서 제거',
         removeAll: '모든 바로가기 제거',
         removeAllConfirm: '모든 바로가기를 제거하시겠습니까?',
-        folderNotesPinned: '폴더 노트 {count}개를 고정했습니다'
+        folderNotesPinned: '폴더 노트 {count}개를 고정했습니다',
+        addPeriodicNote: '정기 노트 추가',
+        periodicNotes: {
+            day: '일일 노트',
+            week: '주간 노트',
+            month: '월간 노트',
+            quarter: '분기 노트',
+            year: '연간 노트'
+        }
     },
 
     // Pane header

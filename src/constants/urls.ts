@@ -33,41 +33,16 @@ export const WELCOME_VIDEO_URL = 'https://www.youtube.com/watch?v=m2maDNtho7Y';
 /** MarkdownPoint, the author's presentation app, opened from the settings banner */
 export const MARKDOWNPOINT_URL = 'https://markdownpoint.com';
 
-/** Builds a repository URL from a release banner filename, including its extension. */
+/** Builds the raw GitHub URL of a release banner image or video from its file name, extension included. */
 export function getReleaseBannerUrl(fileName: string): string {
     return `${NOTEBOOK_NAVIGATOR_RAW_BASE_URL}/images/version-banners/${fileName}`;
 }
 
-export function getReleaseVideoUrl(videoUrl: boolean | string | undefined, version: string): string | null {
-    if (!videoUrl) {
-        return null;
-    }
-
-    const videoSource = videoUrl === true ? version : videoUrl.trim();
-    if (videoSource.length === 0) {
-        return null;
-    }
-
-    if (/^https?:\/\//i.test(videoSource)) {
-        return videoSource;
-    }
-
-    return `${NOTEBOOK_NAVIGATOR_RAW_BASE_URL}/images/version-banners/${videoSource}.mp4`;
-}
-
-export function getReleaseVideoOpenUrl(videoUrl: boolean | string | undefined, version: string): string | null {
-    if (!videoUrl) {
-        return null;
-    }
-
-    const videoSource = videoUrl === true ? version : videoUrl.trim();
-    if (videoSource.length === 0) {
-        return null;
-    }
-
-    if (/^https?:\/\//i.test(videoSource)) {
-        return videoSource;
-    }
-
-    return `${NOTEBOOK_NAVIGATOR_CDN_BASE_URL}/images/version-banners/${videoSource}.mp4`;
+/**
+ * Builds the jsDelivr URL that opens a release banner video in the browser.
+ * The modal's <video> element plays the raw GitHub URL, but a browser tab downloads it instead because raw GitHub
+ * serves .mp4 files as application/octet-stream; jsDelivr serves them as video/mp4.
+ */
+export function getReleaseVideoOpenUrl(fileName: string): string {
+    return `${NOTEBOOK_NAVIGATOR_CDN_BASE_URL}/images/version-banners/${fileName}`;
 }
