@@ -2717,38 +2717,32 @@ export const STRINGS_EN = {
             markdownPointBanner: {
                 heading: 'Do you make presentations?',
                 atTop: {
-                    name: 'Show MarkdownPoint banner at the top',
-                    desc: 'When off, the banner appears further down the settings page.'
+                    name: 'Show MarkdownPoint banner at the top of settings',
+                    desc: 'Switch off to show the banner below settings.'
                 },
                 credit: 'by Johan Sanneblad',
                 messages: [
-                    { headline: 'Write your slides in Markdown.', subtext: 'Drag text and images where you want them.' },
-                    { headline: 'Make presentations for free.', subtext: 'There’s no subscription.' },
-                    { headline: 'Each presentation is a local folder.', subtext: 'You don’t need an account to make slides.' },
-                    { headline: 'Animate like Apple Motion.', subtext: 'Use keyframes, paths, and morphs.' },
-                    { headline: 'Put 3D models on your slides.', subtext: 'Import a GLB or glTF, or generate one with Meshy.' },
-                    { headline: 'Edit together in Dropbox or OneDrive.', subtext: 'See everyone’s pointer and comments.' },
-                    { headline: 'See every slide’s text in one place.', subtext: 'Choose “View › Outline” and edit the Markdown.' },
-                    { headline: 'Snap objects into place.', subtext: 'Line them up by spacing, size, and angle.' },
-                    { headline: 'Export your presentation as a 4K video.', subtext: 'Animations and sound play in the video.' },
-                    { headline: 'Make 3D characters walk or run.', subtext: 'Use Meshy for rigging and animation.' },
-                    { headline: 'Highlight words with ==equal signs==.', subtext: '**Bold** and *italic* work as they do in Obsidian.' },
-                    { headline: 'Draw charts from a table of numbers.', subtext: 'Columns, bars, lines, a pie, or a counter.' },
-                    { headline: 'Share a presentation as a web page.', subtext: 'Publish it online with a free account.' },
-                    {
-                        headline: 'Light 3D scenes the way Blender does.',
-                        subtext: 'Point, directional, spot, and area lights with shadows.'
-                    },
-                    { headline: 'Track your presentations in Git.', subtext: 'They’re Markdown and JSON text files.' },
-                    { headline: 'Write your talk in Obsidian.', subtext: 'Both apps can be open at once.' },
-                    { headline: 'Browse themes in the app.', subtext: 'Add a free theme for your next presentation.' },
-                    { headline: 'Ask the Agent to change your slides.', subtext: 'Use your own API key or a local model.' },
-                    { headline: 'Let 3D objects fall with rigid-body physics.', subtext: 'Ask the Agent to make them bounce or pile up.' },
-                    { headline: 'Presenter notes are Markdown too.', subtext: 'They’re saved in the same file as the slides.' },
-                    { headline: 'Combine shapes into new ones.', subtext: 'Unite, subtract, intersect, or exclude.' },
-                    { headline: 'Put code on your slides.', subtext: 'Code blocks are highlighted in 21 languages.' },
-                    { headline: 'Add formulas and diagrams.', subtext: 'Write them in LaTeX or Mermaid.' },
-                    { headline: 'Free for personal and commercial use.', subtext: 'Download it for Mac or Windows.' }
+                    { headline: 'Write your slides in Obsidian.', subtext: 'Then layout and animate in MarkdownPoint.' },
+                    { headline: 'Beautiful presentations for free.', subtext: 'No subscription, no ads. Just free.' },
+                    { headline: 'Every presentation is a local folder.', subtext: 'You own everything you create.' },
+                    { headline: 'Animate like in Apple Motion.', subtext: 'With keyframes, paths, and morphs.' },
+                    { headline: 'Use 3D models in your slides.', subtext: 'Import GLB or glTF, or generate one with Meshy.' },
+                    { headline: 'Edit together in Dropbox or OneDrive.', subtext: 'Real-time with pointers and comments.' },
+                    { headline: 'See every slide’s text in one place.', subtext: 'View outline and edit Markdown directly.' },
+                    { headline: 'Snapping that just works.', subtext: 'Line up by spacing, size, and angle.' },
+                    { headline: 'Export presentations as a 4K videos.', subtext: 'With animations, sounds and music.' },
+                    { headline: '3D characters that can walk and run.', subtext: 'Use the built-in agent to animate any object.' },
+                    { headline: 'Highlight words with ==equal signs==.', subtext: '**Bold** and *italic* works fine too.' },
+                    { headline: 'Full support for charts and tables.', subtext: 'Columns, bars, lines, pie charts and more.' },
+                    { headline: 'Share presentations as web pages.', subtext: 'Publish it with a free account.' },
+                    { headline: 'Advanced 3D lightning like Blender.', subtext: 'Point, directional, spot, and area lights.' },
+                    { headline: 'Track your presentations in Git.', subtext: 'A presentation is an MD file and a JSON file.' },
+                    { headline: 'Focus on text content in Obsidian.', subtext: 'Edit in Obsidian, arrange in MarkdownPoint.' },
+                    { headline: 'Advanced theming support.', subtext: 'Build your own or browse the online gallery.' },
+                    { headline: 'Rigid-body physics built-in.', subtext: 'Make your 3D scenes come alive.' },
+                    { headline: 'Advanced shape operations.', subtext: 'Unite, subtract, intersect, or exclude shapes.' },
+                    { headline: 'Code, LaTeX and Mermaid support.', subtext: 'Everything you expect from a Markdown editor.' },
+                    { headline: 'Free for personal and commercial use.', subtext: 'Available for Mac or Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {
