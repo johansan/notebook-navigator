@@ -116,6 +116,9 @@ const RELEASE_NOTES: ReleaseNote[] = [
             'Support for MarkdownPoint presentations. `slides.md` show as a cover slide with the presentation name in its theme colors, and `presentation.mdpoint` show the theme, number of slides and slide size.',
             "Added a small banner at the top of settings for MarkdownPoint, my new app and plugin. If you don't want to see it, just toggle Advanced > ==Show MarkdownPoint banner at the top== that moves it below settings. You can easily hide it completely with a [CSS snippet](https://github.com/johansan/notebook-navigator/wiki/Custom-CSS#hide-the-markdownpoint-banner-in-settings).",
             'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane.'
+        ],
+        fixed: [
+            'In single pane mode with ==Expand on selection== enabled, the first click now opens the file list for a folder whose subfolders are all hidden by ==Hide folders (vault profile)== [#1607](https://github.com/johansan/notebook-navigator/issues/1607).'
         ]
     },
     {
