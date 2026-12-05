@@ -108,10 +108,13 @@ export interface ReleaseNote {
  */
 const RELEASE_NOTES: ReleaseNote[] = [
     {
-        version: '3.5.4',
+        version: '3.6.0',
         date: '2026-12-07',
         showOnUpdate: true,
+        info: "A big thanks to everyone who bought me a coffee! Here is what I spent it on!\n\nI give two or three presentations every week at work, and I never really liked **Keynote** or **PowerPoint**. They feel old and clumsy. I tried **Canva**, but it locks your slides in, and I tried **Slidev**, but found it cluttered and limited. I tried **Claude Artifacts**, but then Anthropic owns all my presentations. So I made my own application: [MarkdownPoint](https://markdownpoint.com).\n\nIt's out now, and it's free for real, for both personal and commercial use. It's like a mix of **Keynote**, **PowerPoint**, **After Effects**, **Motion**, **Cinema4D**, **Blender**, **Figma**, **Illustrator** and **Canva**, bringing the strongest features of each app into one. It ships as a desktop app for Mac and Windows with no tracking, no in-app purchases and no subscriptions. Just free.\n\nSince I love Obsidian [I also launched an Obsidian plugin](https://community.obsidian.md/plugins/markdownpoint) for it, so you can focus on the presentation content in Obsidian while doing the layout in MarkdownPoint.\n\nGive it a try at [markdownpoint.com](https://markdownpoint.com) and let me know if you love using it as much as I do!",
         new: [
+            'Support for MarkdownPoint presentations. `slides.md` show as a cover slide with the presentation name in its theme colors, and `presentation.mdpoint` show the theme, number of slides and slide size.',
+            "Added a small banner at the top of settings for MarkdownPoint, my new app and plugin. If you don't want to see it, just toggle Advanced > ==Show MarkdownPoint banner at the top== that moves it below settings. You can easily hide it completely with a [CSS snippet](https://github.com/johansan/notebook-navigator/wiki/Custom-CSS#hide-the-markdownpoint-banner-in-settings).",
             'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane.'
         ]
     },
