@@ -2740,32 +2740,34 @@ export const STRINGS_PL = {
                 credit: 'od Johana Sanneblada',
                 messages: [
                     { headline: 'Pisz slajdy w Markdown.', subtext: 'Przeciągaj tekst i obrazy tam, gdzie chcesz.' },
-                    { headline: 'Twórz prezentacje za darmo.', subtext: 'Udostępnianie i wspólna edycja też są darmowe.' },
+                    { headline: 'Twórz prezentacje za darmo.', subtext: 'Nie ma żadnego abonamentu.' },
                     { headline: 'Prezentacja to folder na komputerze.', subtext: 'Do tworzenia slajdów nie potrzebujesz konta.' },
                     { headline: 'Animuj jak w Apple Motion.', subtext: 'Używaj klatek kluczowych, ścieżek i morfingu.' },
                     { headline: 'Umieść modele 3D na slajdach.', subtext: 'Zaimportuj plik GLB lub glTF albo użyj Meshy.' },
-                    { headline: 'Współpracuj jak w Google Slides.', subtext: 'Widzisz kursory i komentarze wszystkich.' },
+                    { headline: 'Edytuj wspólnie w Dropbox lub OneDrive.', subtext: 'Widzisz kursory i komentarze wszystkich.' },
                     { headline: 'Cały tekst slajdów w jednym miejscu.', subtext: 'Wybierz „View › Outline” i edytuj tekst w Markdown.' },
                     { headline: 'Przyciągaj obiekty na miejsce.', subtext: 'Wyrównuj je według odstępów, rozmiaru i kąta.' },
-                    { headline: 'Eksportuj prezentację jako wideo 4K.', subtext: 'Do animacji nie potrzebujesz After Effects.' },
+                    { headline: 'Eksportuj prezentację jako wideo 4K.', subtext: 'Animacje i dźwięk trafiają do wideo.' },
                     { headline: 'Postacie 3D chodzą i biegają.', subtext: 'Użyj Meshy do riggingu i animacji.' },
-                    {
-                        headline: 'Wyróżniaj słowa ==znakami równości==.',
-                        subtext: '**Pogrubienie** i *kursywa* są jak w Obsidian.'
-                    },
+                    { headline: 'Wyróżniaj słowa ==znakami równości==.', subtext: '**Pogrubienie** i *kursywa* są jak w Obsidian.' },
                     { headline: 'Rysuj wykresy z tabeli liczb.', subtext: 'Kolumny, słupki, linie, wykres kołowy lub licznik.' },
                     { headline: 'Udostępnij prezentację linkiem.', subtext: 'Opublikuj ją online z darmowym kontem.' },
-                    {
-                        headline: 'Oświetlaj sceny 3D jak w Blenderze.',
-                        subtext: 'Cztery rodzaje źródeł światła z cieniami.'
-                    },
+                    { headline: 'Oświetlaj sceny 3D jak w Blenderze.', subtext: 'Cztery rodzaje źródeł światła z cieniami.' },
                     { headline: 'Śledź zmiany prezentacji w Git.', subtext: 'Prezentacje to pliki tekstowe Markdown i JSON.' },
+                    { headline: 'Pisz tekst wystąpienia w Obsidian.', subtext: 'Obie aplikacje mogą być otwarte jednocześnie.' },
                     { headline: 'Przeglądaj motywy w aplikacji.', subtext: 'Dodaj darmowy motyw do następnej prezentacji.' },
-                    { headline: 'Trzymaj prezentacje w chmurze.', subtext: 'Działa z Dropbox, iCloud Drive i OneDrive.' },
-                    { headline: 'Obiekty 3D spadają jak bryły sztywne.', subtext: 'Upuszczaj, przewracaj i układaj obiekty.' },
+                    {
+                        headline: 'Poproś Agenta o zmiany w slajdach.',
+                        subtext: 'Użyj własnego klucza API lub lokalnego modelu.'
+                    },
+                    {
+                        headline: 'Obiekty 3D spadają jak bryły sztywne.',
+                        subtext: 'Poproś Agenta, żeby się odbijały lub piętrzyły.'
+                    },
                     { headline: 'Notatki prelegenta to też Markdown.', subtext: 'Są zapisane w tym samym pliku co slajdy.' },
                     { headline: 'Łącz kształty w nowe formy.', subtext: 'Suma, różnica, część wspólna lub wykluczenie.' },
                     { headline: 'Umieść kod na slajdach.', subtext: 'Bloki kodu są podświetlane w 21 językach.' },
+                    { headline: 'Dodaj wzory i diagramy.', subtext: 'Pisz je w LaTeX lub Mermaid.' },
                     { headline: 'Darmowy w domu i w pracy.', subtext: 'Pobierz na Mac lub Windows.' }
                 ]
             },

@@ -2741,26 +2741,34 @@ export const STRINGS_DE = {
                 credit: 'von Johan Sanneblad',
                 messages: [
                     { headline: 'Schreib deine Folien in Markdown.', subtext: 'Zieh Text und Bilder an die richtige Stelle.' },
-                    { headline: 'Erstelle gratis Präsentationen.', subtext: 'Auch Teilen und Zusammenarbeit sind gratis.' },
+                    { headline: 'Erstelle gratis Präsentationen.', subtext: 'Es gibt kein Abo.' },
                     { headline: 'Deine Folien liegen auf deinem Rechner.', subtext: 'Du brauchst kein Konto, um Folien zu erstellen.' },
                     { headline: 'Animiere wie mit Apple Motion.', subtext: 'Nutze Keyframes, Pfade und Morphs.' },
                     { headline: 'Bring 3D-Modelle auf deine Folien.', subtext: 'Importiere GLB und glTF oder generiere mit Meshy.' },
-                    { headline: 'Arbeite zusammen wie in Google Slides.', subtext: 'Du siehst alle Zeiger und Kommentare.' },
+                    { headline: 'Bearbeite live in Dropbox oder OneDrive.', subtext: 'Du siehst alle Zeiger und Kommentare.' },
                     { headline: 'Sieh alle Folientexte an einem Ort.', subtext: 'Öffne die Gliederung und bearbeite in Markdown.' },
                     { headline: 'Lass Objekte einrasten.', subtext: 'Ausrichten nach Abstand, Größe und Winkel.' },
-                    { headline: 'Exportiere deine Folien als 4K-Video.', subtext: 'Zum Animieren brauchst du kein After Effects.' },
+                    { headline: 'Exportiere deine Folien als 4K-Video.', subtext: 'Animationen und Ton laufen im Video mit.' },
                     { headline: 'Lass 3D-Figuren gehen oder rennen.', subtext: 'Nutze Meshy für Rigging und Animation.' },
                     { headline: 'Markieren mit ==Gleichheitszeichen==.', subtext: '**Fett** und *kursiv* gehen genau wie in Obsidian.' },
                     { headline: 'Zeichne Diagramme aus Zahlentabellen.', subtext: 'Säulen, Balken, Linien, Kreis oder Zähler.' },
                     { headline: 'Teile Präsentationen per Link.', subtext: 'Stell sie mit einem Gratis-Konto online.' },
                     { headline: 'Beleuchte 3D-Szenen wie in Blender.', subtext: 'Punkt, Spot, Fläche, gerichtetes Licht mit Schatten.' },
                     { headline: 'Verwalte deine Präsentationen in Git.', subtext: 'Es sind Markdown- und JSON-Textdateien.' },
-                    { headline: 'Stöbere in Themes direkt in der App.', subtext: 'Füge Gratis-Themes für neue Präsentationen hinzu.' },
-                    { headline: 'Nutze einen synchronisierten Ordner.', subtext: 'Dropbox, iCloud Drive und OneDrive funktionieren.' },
-                    { headline: 'Gib 3D-Objekten Starrkörperphysik.', subtext: 'Lass Objekte fallen, kippen oder sich stapeln.' },
+                    { headline: 'Schreib deinen Vortrag in Obsidian.', subtext: 'Beide Apps können gleichzeitig offen sein.' },
+                    { headline: 'Durchsuche Themen in der App.', subtext: 'Füge Gratis-Themen für neue Präsentationen hinzu.' },
+                    {
+                        headline: 'Bitte Agent, deine Folien zu ändern.',
+                        subtext: 'Nutze deinen API-Schlüssel oder ein lokales Modell.'
+                    },
+                    {
+                        headline: 'Gib 3D-Objekten Starrkörperphysik.',
+                        subtext: 'Bitte Agent, sie hüpfen oder sich stapeln zu lassen.'
+                    },
                     { headline: 'Sprechernotizen sind auch Markdown.', subtext: 'Sie stehen in derselben Datei wie die Folien.' },
                     { headline: 'Kombiniere Formen zu neuen.', subtext: 'Vereinen, abziehen, schneiden oder ausschließen.' },
                     { headline: 'Zeig Code auf deinen Folien.', subtext: 'Code wird in 21 Sprachen hervorgehoben.' },
+                    { headline: 'Füge Formeln und Diagramme hinzu.', subtext: 'Schreib sie in LaTeX oder Mermaid.' },
                     { headline: 'Privat und beruflich gratis.', subtext: 'Lade es für Mac oder Windows herunter.' }
                 ]
             },

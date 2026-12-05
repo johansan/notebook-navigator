@@ -2744,29 +2744,34 @@ export const STRINGS_ES = {
                 credit: 'por Johan Sanneblad',
                 messages: [
                     { headline: 'Escribe tus diapositivas en Markdown.', subtext: 'Arrastra textos e imágenes adonde quieras.' },
-                    { headline: 'Crea presentaciones gratis.', subtext: 'Compartir y colaborar también es gratis.' },
+                    { headline: 'Crea presentaciones gratis.', subtext: 'No hay suscripción.' },
                     { headline: 'Tus diapos están en tu ordenador.', subtext: 'No necesitas una cuenta para crear diapos.' },
                     { headline: 'Anima como en Apple Motion.', subtext: 'Usa fotogramas clave, trayectorias y morphs.' },
                     { headline: 'Pon modelos 3D en tus diapositivas.', subtext: 'Importa un GLB o glTF, o genera uno con Meshy.' },
-                    { headline: 'Colabora como en Google Slides.', subtext: 'Ve los punteros y comentarios de todos.' },
+                    { headline: 'Edita con otros en Dropbox o OneDrive.', subtext: 'Ve los punteros y comentarios de todos.' },
                     { headline: 'Ve todo el texto en un solo lugar.', subtext: 'Abre el esquema y edita el texto en Markdown.' },
                     { headline: 'Ajusta los objetos a su sitio.', subtext: 'Alinéalos por espaciado, tamaño y ángulo.' },
-                    { headline: 'Exporta tu presentación en vídeo 4K.', subtext: 'No necesitas After Effects para animarla.' },
+                    { headline: 'Exporta tu presentación en vídeo 4K.', subtext: 'El vídeo incluye las animaciones y el sonido.' },
                     { headline: 'Personajes 3D que caminan y corren.', subtext: 'Usa Meshy para el rigging y la animación.' },
                     { headline: 'Resalta con ==signos de igual==.', subtext: '**Negrita** y *cursiva* van como en Obsidian.' },
                     { headline: 'Dibuja gráficas de tablas de números.', subtext: 'Columnas, barras, líneas, sectores o un contador.' },
                     { headline: 'Comparte tus diapos con un enlace.', subtext: 'Publícalas en línea con una cuenta gratis.' },
-                    {
-                        headline: 'Ilumina escenas 3D como en Blender.',
-                        subtext: 'Luz direccional, de punto, foco y área con sombras.'
-                    },
+                    { headline: 'Ilumina escenas 3D como en Blender.', subtext: 'Luz direccional, de punto, foco y área con sombras.' },
                     { headline: 'Versiona tus presentaciones con Git.', subtext: 'Son archivos de texto Markdown y JSON.' },
-                    { headline: 'Explora temas sin salir de la app.', subtext: 'Añade un tema gratis para tu próxima presentación.' },
-                    { headline: 'Usa una carpeta sincronizada.', subtext: 'Funcionan Dropbox, iCloud Drive y OneDrive.' },
-                    { headline: 'Simula física de cuerpos rígidos en 3D.', subtext: 'Deja caer, vuelca o apila objetos.' },
+                    { headline: 'Escribe tu charla en Obsidian.', subtext: 'Puedes tener las dos apps abiertas a la vez.' },
+                    { headline: 'Explora temas en la app.', subtext: 'Añade un tema gratis para tu próxima presentación.' },
+                    {
+                        headline: 'Pide al agente que cambie tus diapos.',
+                        subtext: 'Usa tu propia clave de API o un modelo local.'
+                    },
+                    {
+                        headline: 'Simula física de cuerpos rígidos en 3D.',
+                        subtext: 'Pide al agente que los haga rebotar o amontonarse.'
+                    },
                     { headline: 'Las notas del orador son Markdown.', subtext: 'Se guardan en el mismo archivo que las diapos.' },
                     { headline: 'Combina formas para crear otras nuevas.', subtext: 'Une, resta, interseca o excluye.' },
                     { headline: 'Pon código en tus diapositivas.', subtext: 'El código se resalta en 21 lenguajes.' },
+                    { headline: 'Añade fórmulas y diagramas.', subtext: 'Escríbelos en LaTeX o Mermaid.' },
                     { headline: 'Gratis para uso personal y comercial.', subtext: 'Descárgalo para Mac o Windows.' }
                 ]
             },

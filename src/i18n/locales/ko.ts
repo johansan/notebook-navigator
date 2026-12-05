@@ -2726,26 +2726,37 @@ export const STRINGS_KO = {
                 credit: '제작: Johan Sanneblad',
                 messages: [
                     { headline: '슬라이드를 Markdown으로 쓰세요.', subtext: '텍스트와 이미지는 원하는 곳으로 드래그하세요.' },
-                    { headline: '프레젠테이션을 무료로 만드세요.', subtext: '공유와 공동 작업도 무료입니다.' },
+                    { headline: '프레젠테이션을 무료로 만드세요.', subtext: '구독이 없습니다.' },
                     { headline: '프레젠테이션은 컴퓨터 속 폴더 하나입니다.', subtext: '슬라이드를 만드는 데 계정이 필요 없습니다.' },
                     { headline: 'Apple Motion처럼 애니메이션을 만드세요.', subtext: '키프레임, 경로, 모핑을 사용할 수 있습니다.' },
                     { headline: '슬라이드에 3D 모델을 넣으세요.', subtext: 'GLB나 glTF를 가져오거나 Meshy로 생성하세요.' },
-                    { headline: 'Google Slides처럼 공동 작업하세요.', subtext: '모두의 포인터와 댓글이 보입니다.' },
+                    { headline: 'Dropbox나 OneDrive에서 함께 편집하세요.', subtext: '모두의 포인터와 댓글이 보입니다.' },
                     { headline: '모든 슬라이드의 글을 한곳에서 보세요.', subtext: '‘보기 › 개요’를 선택하고 Markdown으로 편집하세요.' },
                     { headline: '개체를 제자리에 스냅하세요.', subtext: '간격, 크기, 각도에 맞춰 정렬됩니다.' },
-                    { headline: '프레젠테이션을 4K 동영상으로 내보내세요.', subtext: '애니메이션에 After Effects가 필요 없습니다.' },
+                    {
+                        headline: '프레젠테이션을 4K 동영상으로 내보내세요.',
+                        subtext: '애니메이션과 오디오가 동영상에서 재생됩니다.'
+                    },
                     { headline: '3D 캐릭터를 걷거나 뛰게 하세요.', subtext: '리깅과 애니메이션에는 Meshy를 사용하세요.' },
                     { headline: '==등호==로 감싸면 하이라이트됩니다.', subtext: '**굵게**와 *기울임*도 Obsidian과 같습니다.' },
                     { headline: '숫자 표로 차트를 그리세요.', subtext: '세로형 막대, 가로형 막대, 선, 원형 또는 카운터.' },
                     { headline: '프레젠테이션을 웹 페이지로 공유하세요.', subtext: '무료 계정으로 웹에 게시할 수 있습니다.' },
                     { headline: 'Blender처럼 3D 장면에 조명을 비추세요.', subtext: '포인트, 디렉셔널, 스폿, 영역 조명과 그림자.' },
                     { headline: '프레젠테이션을 Git으로 관리하세요.', subtext: 'Markdown과 JSON 텍스트 파일입니다.' },
-                    { headline: '앱 안에서 테마를 둘러보세요.', subtext: '다음 프레젠테이션에 쓸 무료 테마를 추가하세요.' },
-                    { headline: '프레젠테이션을 동기화 폴더에 두세요.', subtext: 'Dropbox, iCloud Drive, OneDrive 모두 됩니다.' },
-                    { headline: '3D 개체를 강체 물리로 낙하시키세요.', subtext: '개체를 떨어뜨리고, 넘어뜨리고, 쌓으세요.' },
+                    { headline: '발표 내용을 Obsidian에서 쓰세요.', subtext: '두 앱을 동시에 열어 둘 수 있습니다.' },
+                    { headline: '앱에서 테마를 둘러보세요.', subtext: '다음 프레젠테이션에 쓸 무료 테마를 추가하세요.' },
+                    {
+                        headline: '에이전트에게 슬라이드 변경을 요청하세요.',
+                        subtext: '본인의 API 키나 로컬 모델을 사용하세요.'
+                    },
+                    {
+                        headline: '3D 개체를 강체 물리로 낙하시키세요.',
+                        subtext: '튀어 오르거나 쌓이게 하려면 에이전트에게 요청하세요.'
+                    },
                     { headline: '발표자 노트도 Markdown입니다.', subtext: '슬라이드와 같은 파일에 저장됩니다.' },
                     { headline: '도형을 결합해 새 도형을 만드세요.', subtext: '합집합, 빼기, 교집합, 제외를 쓸 수 있습니다.' },
                     { headline: '슬라이드에 코드를 넣으세요.', subtext: '코드 블록은 21개 언어의 구문 강조를 지원합니다.' },
+                    { headline: '수식과 다이어그램을 넣으세요.', subtext: 'LaTeX 또는 Mermaid로 쓰세요.' },
                     { headline: '개인용과 상업용 모두 무료입니다.', subtext: 'Mac 또는 Windows용으로 내려받으세요.' }
                 ]
             },

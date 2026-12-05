@@ -2736,17 +2736,14 @@ export const STRINGS_IT = {
                 credit: 'di Johan Sanneblad',
                 messages: [
                     { headline: 'Scrivi le tue slide in Markdown.', subtext: 'Trascina testi e immagini dove vuoi.' },
-                    { headline: 'Crea presentazioni gratis.', subtext: 'Anche condividere e modificare insieme è gratis.' },
+                    { headline: 'Crea presentazioni gratis.', subtext: 'Non c’è nessun abbonamento.' },
                     { headline: 'Le tue slide sono cartelle sul computer.', subtext: 'Non ti serve un account per creare slide.' },
                     { headline: 'Anima come in Apple Motion.', subtext: 'Usa keyframe, tracciati e morph.' },
                     { headline: 'Metti modelli 3D nelle tue slide.', subtext: 'Importa un GLB o glTF, o generane uno con Meshy.' },
-                    { headline: 'Collabora come su Google Slides.', subtext: 'Vedi i puntatori e i commenti di tutti.' },
-                    {
-                        headline: 'Vedi tutto il testo in un unico posto.',
-                        subtext: 'Apri View > Outline e modificalo in Markdown.'
-                    },
+                    { headline: 'Modifica in gruppo su Dropbox o OneDrive.', subtext: 'Vedi i puntatori e i commenti di tutti.' },
+                    { headline: 'Vedi tutto il testo in un unico posto.', subtext: 'Apri View > Outline e modificalo in Markdown.' },
                     { headline: 'Aggancia gli oggetti al posto giusto.', subtext: 'Allineali per spaziatura, dimensione e angolo.' },
-                    { headline: 'Esporta la presentazione in video 4K.', subtext: 'Per animare le slide non ti serve After Effects.' },
+                    { headline: 'Esporta la presentazione in video 4K.', subtext: 'Animazioni e audio sono inclusi nel video.' },
                     { headline: 'Fai camminare o correre personaggi 3D.', subtext: 'Usa Meshy per rigging e animazione.' },
                     { headline: 'Evidenzia con i ==segni di uguale==.', subtext: '**Grassetto** e *corsivo* vanno come in Obsidian.' },
                     { headline: 'Crea grafici da una tabella di numeri.', subtext: 'Colonne, barre, linee, una torta o un contatore.' },
@@ -2756,15 +2753,20 @@ export const STRINGS_IT = {
                         subtext: 'Luci puntiformi, direzionali, spot e d’area con ombre.'
                     },
                     { headline: 'Versiona le presentazioni con Git.', subtext: 'Sono file di testo Markdown e JSON.' },
-                    { headline: 'Sfoglia i temi senza uscire dall’app.', subtext: 'Aggiungi un tema gratis alla prossima presentazione.' },
+                    { headline: 'Scrivi il tuo intervento in Obsidian.', subtext: 'Puoi tenere aperte entrambe le app.' },
+                    { headline: 'Sfoglia i temi nell’app.', subtext: 'Aggiungi un tema gratis alla prossima presentazione.' },
                     {
-                        headline: 'Usa una cartella sincronizzata.',
-                        subtext: 'Dropbox, iCloud Drive e OneDrive funzionano.'
+                        headline: 'Chiedi all’Agent di modificare le tue slide.',
+                        subtext: 'Usa la tua chiave API o un modello locale.'
                     },
-                    { headline: 'Oggetti 3D che cadono come corpi rigidi.', subtext: 'Fai cadere, ribalta o impila oggetti.' },
+                    {
+                        headline: 'Oggetti 3D che cadono come corpi rigidi.',
+                        subtext: 'Chiedi all’Agent di farli rimbalzare o ammucchiare.'
+                    },
                     { headline: 'Le note del relatore sono in Markdown.', subtext: 'Stanno nello stesso file delle slide.' },
                     { headline: 'Combina forme per crearne di nuove.', subtext: 'Unisci, sottrai, interseca o escludi.' },
                     { headline: 'Metti del codice nelle tue slide.', subtext: 'Il codice è evidenziato in 21 linguaggi.' },
+                    { headline: 'Aggiungi formule e diagrammi.', subtext: 'Scrivili in LaTeX o Mermaid.' },
                     { headline: 'Gratis per uso personale e commerciale.', subtext: 'Scaricala per Mac o Windows.' }
                 ]
             },
