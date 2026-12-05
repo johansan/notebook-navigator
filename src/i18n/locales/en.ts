@@ -2734,7 +2734,7 @@ export const STRINGS_EN = {
                     { headline: '3D characters that can walk and run.', subtext: 'Use the built-in agent to animate any object.' },
                     { headline: 'Highlight words with ==equal signs==.', subtext: '**Bold** and *italic* work fine too.' },
                     { headline: 'Full support for charts and tables.', subtext: 'Columns, bars, lines, pie charts and more.' },
-                    { headline: 'Share presentations as web pages.', subtext: 'Publish it with a free account.' },
+                    { headline: 'Share presentations as web pages.', subtext: 'Publish them with a free account.' },
                     { headline: 'Advanced 3D lighting like Blender.', subtext: 'Point, directional, spot, and area lights.' },
                     { headline: 'Track your presentations in Git.', subtext: 'A presentation is an MD file and a JSON file.' },
                     { headline: 'Focus on text content in Obsidian.', subtext: 'Edit in Obsidian, arrange in MarkdownPoint.' },
