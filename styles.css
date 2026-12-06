@@ -8319,7 +8319,7 @@ button.nn-youtube-button svg {
 /* The three lines are centered on each other, and the column is only as wide as its widest line, so the
    group centers as a whole. Their spacing is set per line rather than
    with a gap, so the space from each line's baseline to the next line's capitals comes out equal (the
-   wordmark line is read by its text, not by the tile that hangs below it), and the padding puts as much
+   wordmark line is read by its text, not by the bird that reaches below it), and the padding puts as much
    space above the wordmark as below the subtext's baseline. */
 .nn-markdownpoint-copy {
     display: flex;
