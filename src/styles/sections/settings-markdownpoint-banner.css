@@ -204,10 +204,19 @@
     color: var(--nn-markdownpoint-muted);
 }
 
+/* Beside the file and slide, the headline and subtext shrink with the room they have instead of wrapping
+   onto a second line, which would make the banner taller. 286px is the strip's inline padding (32px), its
+   gap (28px) and the visual (226px). The divisors, 20.5em and 24.7em, are just over the widest headline and
+   subtext of any language in the system interface fonts (20.0em and 24.3em in Segoe UI), so every line fits
+   on one line. The line heights stay those of the full-size text, which keeps the height fixed. An
+   interface font wider than the divisors allow, such as Verdana, wraps instead of running into the slide.
+   Each fixed size comes first for iOS 15, whose WebKit has no container units and drops the size that
+   uses them. */
 .nn-markdownpoint-headline {
     font-size: 15px;
+    font-size: min(15px, (100cqi - 286px) / 20.5);
     font-weight: var(--font-bold);
-    line-height: 1.2;
+    line-height: calc(15px * 1.2);
     letter-spacing: -0.015em;
     text-wrap: balance;
 }
@@ -221,7 +230,8 @@
     margin-top: 5px;
     color: var(--nn-markdownpoint-muted);
     font-size: 12px;
-    line-height: 1.35;
+    font-size: min(12px, (100cqi - 286px) / 24.7);
+    line-height: calc(12px * 1.35);
     text-wrap: balance;
 }
 
@@ -241,15 +251,19 @@
 
 .is-mobile .nn-markdownpoint-headline {
     font-size: 18px;
+    font-size: min(18px, (100cqi - 286px) / 20.5);
+    line-height: calc(18px * 1.2);
 }
 
 .is-mobile .nn-markdownpoint-subtext {
     margin-top: 4.5px;
     font-size: 14px;
+    font-size: min(14px, (100cqi - 286px) / 24.7);
+    line-height: calc(14px * 1.35);
 }
 
-/* Every line of every language fits on one line beside the file and slide from about 560px; medium
-   panes drop the file and keep the slide, so the lines still fit without wrapping */
+/* Medium panes drop the file and keep the slide, which leaves the text 188px less than the banner's
+   width: the strip's inline padding, its gap and the slide (128px) */
 @container (max-width: 580px) {
     .nn-markdownpoint-visual {
         width: 128px;
@@ -257,6 +271,14 @@
 
     .nn-markdownpoint-file {
         display: none;
+    }
+
+    .nn-markdownpoint-headline {
+        font-size: min(15px, (100cqi - 188px) / 20.5);
+    }
+
+    .nn-markdownpoint-subtext {
+        font-size: min(12px, (100cqi - 188px) / 24.7);
     }
 }
 
@@ -269,6 +291,14 @@
     .is-mobile .nn-markdownpoint-file {
         display: none;
     }
+
+    .is-mobile .nn-markdownpoint-headline {
+        font-size: min(18px, (100cqi - 188px) / 20.5);
+    }
+
+    .is-mobile .nn-markdownpoint-subtext {
+        font-size: min(14px, (100cqi - 188px) / 24.7);
+    }
 }
 
 /* Narrow panes, such as phones, drop the slide too and show only the three lines, each kept on one line,
@@ -278,10 +308,8 @@
         display: none;
     }
 
-    /* Where the banner is too narrow for the longest headline or subtext of any language, the text
-       shrinks with the banner instead of wrapping. The divisors are the widest translation of each line
-       in em (19.6em and 23.5em) plus 5% for other interface fonts, and 32px is the strip's inline
-       padding. The line heights stay those of the full-size text, which keeps the height fixed. */
+    /* The text shrinks with the same divisors as beside the slide, with the whole banner but the strip's
+       inline padding (32px) as its room, and never wraps, since a second line would change the height */
     .nn-markdownpoint-headline,
     .nn-markdownpoint-subtext {
         white-space: nowrap;
@@ -289,21 +317,17 @@
 
     .nn-markdownpoint-headline {
         font-size: min(15px, (100cqi - 32px) / 20.5);
-        line-height: calc(15px * 1.2);
     }
 
     .nn-markdownpoint-subtext {
         font-size: min(12px, (100cqi - 32px) / 24.7);
-        line-height: calc(12px * 1.35);
     }
 
     .is-mobile .nn-markdownpoint-headline {
         font-size: min(18px, (100cqi - 32px) / 20.5);
-        line-height: calc(18px * 1.2);
     }
 
     .is-mobile .nn-markdownpoint-subtext {
         font-size: min(14px, (100cqi - 32px) / 24.7);
-        line-height: calc(14px * 1.35);
     }
 }
