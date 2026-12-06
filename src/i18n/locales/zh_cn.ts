@@ -2721,7 +2721,6 @@ export const STRINGS_ZH_CN = {
                     name: '在设置顶部显示 MarkdownPoint 横幅',
                     desc: '关闭后，横幅显示在设置下方。'
                 },
-                credit: '作者：Johan Sanneblad',
                 messages: [
                     { headline: '在 Obsidian 中写幻灯片。', subtext: '然后在 MarkdownPoint 中排版和做动画。' },
                     { headline: '免费的漂亮演示文稿。', subtext: '不用订阅，没有广告。就是免费。' },

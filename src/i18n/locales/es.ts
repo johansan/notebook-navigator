@@ -2749,7 +2749,6 @@ export const STRINGS_ES = {
                     name: 'Mostrar el banner de MarkdownPoint en la parte superior de los ajustes',
                     desc: 'Desactívalo para mostrar el banner debajo de los ajustes.'
                 },
-                credit: 'por Johan Sanneblad',
                 messages: [
                     { headline: 'Escribe tus diapositivas en Obsidian.', subtext: 'Luego maqueta y anima en MarkdownPoint.' },
                     { headline: 'Presentaciones bonitas, gratis.', subtext: 'Sin suscripción ni anuncios. Gratis, sin más.' },

@@ -2736,7 +2736,6 @@ export const STRINGS_TR = {
                     name: 'MarkdownPoint afişini ayarların en üstünde göster',
                     desc: 'Afişi ayarların altında göstermek için kapatın.'
                 },
-                credit: "Johan Sanneblad'dan",
                 messages: [
                     { headline: "Slaytlarınızı Obsidian'da yazın.", subtext: "Sonra MarkdownPoint'te yerleştirip canlandırın." },
                     { headline: 'Güzel sunumlar, ücretsiz.', subtext: 'Abonelik yok, reklam yok. Tamamen ücretsiz.' },

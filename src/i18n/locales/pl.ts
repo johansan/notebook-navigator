@@ -2745,7 +2745,6 @@ export const STRINGS_PL = {
                     name: 'Pokazuj baner MarkdownPoint na górze ustawień',
                     desc: 'Wyłącz, aby pokazywać baner pod ustawieniami.'
                 },
-                credit: 'od Johana Sanneblada',
                 messages: [
                     { headline: 'Pisz slajdy w Obsidian.', subtext: 'Potem układaj i animuj w MarkdownPoint.' },
                     { headline: 'Piękne prezentacje za darmo.', subtext: 'Bez abonamentu, bez reklam. Po prostu za darmo.' },

@@ -2728,7 +2728,6 @@ export const STRINGS_EN = {
                     name: 'Show MarkdownPoint banner at the top of settings',
                     desc: 'Switch off to show the banner below settings.'
                 },
-                credit: 'by Johan Sanneblad',
                 messages: [
                     { headline: 'Write your slides in Obsidian.', subtext: 'Then lay out and animate in MarkdownPoint.' },
                     { headline: 'Beautiful presentations for free.', subtext: 'No subscription, no ads. Just free.' },

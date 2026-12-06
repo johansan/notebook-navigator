@@ -2739,7 +2739,6 @@ export const STRINGS_JA = {
                     name: 'MarkdownPoint のバナーを設定の上部に表示',
                     desc: 'オフにすると、バナーは設定の下に表示されます。'
                 },
-                credit: '作者：Johan Sanneblad',
                 messages: [
                     { headline: 'スライドは Obsidian で書けます。', subtext: 'あとは MarkdownPoint で配置して動かします。' },
                     { headline: '美しいプレゼンを無料で。', subtext: 'サブスクも広告もなし。シンプルに無料です。' },

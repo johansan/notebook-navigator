@@ -2738,7 +2738,6 @@ export const STRINGS_ID = {
                     name: 'Tampilkan banner MarkdownPoint di atas pengaturan',
                     desc: 'Matikan untuk menampilkan banner di bawah pengaturan.'
                 },
-                credit: 'oleh Johan Sanneblad',
                 messages: [
                     { headline: 'Tulis slide Anda di Obsidian.', subtext: 'Lalu tata dan animasikan di MarkdownPoint.' },
                     { headline: 'Presentasi indah secara gratis.', subtext: 'Tanpa langganan, tanpa iklan. Gratis saja.' },

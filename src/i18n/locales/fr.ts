@@ -2749,7 +2749,6 @@ export const STRINGS_FR = {
                     name: 'Afficher la bannière MarkdownPoint en haut des paramètres',
                     desc: 'Désactivez pour afficher la bannière sous les paramètres.'
                 },
-                credit: 'par Johan Sanneblad',
                 messages: [
                     { headline: 'Écrivez vos diapos dans Obsidian.', subtext: 'Puis mettez en page et animez dans MarkdownPoint.' },
                     { headline: 'De belles présentations, gratuitement.', subtext: 'Ni abonnement ni pub. Tout simplement gratuit.' },

@@ -2731,7 +2731,6 @@ export const STRINGS_KO = {
                     name: 'MarkdownPoint 배너를 설정 맨 위에 표시',
                     desc: '배너를 설정 아래에 표시하려면 끄세요.'
                 },
-                credit: '제작: Johan Sanneblad',
                 messages: [
                     { headline: '슬라이드를 Obsidian에서 쓰세요.', subtext: '그 후 MarkdownPoint에서 배치하고 애니메이션하세요.' },
                     { headline: '아름다운 프레젠테이션을 무료로.', subtext: '구독도 광고도 없습니다. 그냥 무료입니다.' },

@@ -2743,7 +2743,6 @@ export const STRINGS_PT = {
                     name: 'Mostrar o banner do MarkdownPoint no topo das definições',
                     desc: 'Desative para mostrar o banner abaixo das definições.'
                 },
-                credit: 'por Johan Sanneblad',
                 messages: [
                     { headline: 'Escreva os diapositivos no Obsidian.', subtext: 'Depois, faça o layout e anime no MarkdownPoint.' },
                     { headline: 'Apresentações bonitas, de graça.', subtext: 'Sem subscrição, sem anúncios. Grátis e pronto.' },

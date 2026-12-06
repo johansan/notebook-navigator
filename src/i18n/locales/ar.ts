@@ -2732,7 +2732,6 @@ export const STRINGS_AR = {
                     name: 'إظهار لافتة MarkdownPoint في أعلى الإعدادات',
                     desc: 'عطّل هذا الخيار لإظهار اللافتة أسفل الإعدادات.'
                 },
-                credit: 'من تطوير Johan Sanneblad',
                 messages: [
                     { headline: 'اكتب شرائحك في Obsidian.', subtext: 'ثم نسّقها وأضف الحركة في MarkdownPoint.' },
                     { headline: 'عروض تقديمية جميلة مجانًا.', subtext: 'لا اشتراك ولا إعلانات. مجاني فحسب.' },

@@ -2735,7 +2735,6 @@ export const STRINGS_VI = {
                     name: 'Hiện banner MarkdownPoint ở đầu phần cài đặt',
                     desc: 'Tắt để hiện banner bên dưới phần cài đặt.'
                 },
-                credit: 'bởi Johan Sanneblad',
                 messages: [
                     { headline: 'Viết slide trong Obsidian.', subtext: 'Rồi dàn trang và tạo chuyển động ở MarkdownPoint.' },
                     { headline: 'Bài thuyết trình đẹp, miễn phí.', subtext: 'Không thuê bao, không quảng cáo. Miễn phí thôi.' },

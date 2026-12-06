@@ -2738,7 +2738,6 @@ export const STRINGS_RU = {
                     name: 'Показывать баннер MarkdownPoint вверху настроек',
                     desc: 'Выключите, чтобы показывать баннер под настройками.'
                 },
-                credit: 'от Johan Sanneblad',
                 messages: [
                     { headline: 'Пишите слайды в Obsidian.', subtext: 'Затем верстайте и анимируйте в MarkdownPoint.' },
                     { headline: 'Красивые презентации бесплатно.', subtext: 'Без подписки, без рекламы. Просто бесплатно.' },

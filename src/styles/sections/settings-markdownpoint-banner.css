@@ -176,10 +176,7 @@
     text-align: center;
 }
 
-/* The wordmark, the credit and the link icon, always on one line so the banner keeps its height. The
-   credit in every language fits from a banner about 330px wide on phones; below that it ends in an
-   ellipsis and the icon stays. The spacing is set per item because the icon sits closer to the credit
-   than the credit to the wordmark. */
+/* The wordmark and the link icon, always on one line so the banner keeps its height */
 .nn-markdownpoint-brand {
     display: flex;
     align-items: center;
@@ -197,25 +194,13 @@
     height: 17px;
 }
 
-.nn-markdownpoint-credit {
-    min-width: 0;
-    margin-inline-start: 7px;
-    overflow: hidden;
-    color: var(--nn-markdownpoint-muted);
-    font-size: 12px;
-    line-height: 17px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-/* Obsidian sizes the icon's SVG from --icon-size and mirrors it in right-to-left languages. The size
-   matches the height of the credit's capitals. */
+/* Obsidian sizes the icon's SVG from --icon-size and mirrors it in right-to-left languages */
 .nn-markdownpoint-link-icon {
     --icon-size: 11px;
     --icon-stroke: 2px;
     display: flex;
     flex: none;
-    margin-inline-start: 3px;
+    margin-inline-start: 5px;
     color: var(--nn-markdownpoint-muted);
 }
 
@@ -248,12 +233,6 @@
 
 .is-mobile .nn-markdownpoint-wordmark {
     height: 20px;
-}
-
-.is-mobile .nn-markdownpoint-credit {
-    margin-inline-start: 8px;
-    font-size: 14px;
-    line-height: 20px;
 }
 
 .is-mobile .nn-markdownpoint-link-icon {

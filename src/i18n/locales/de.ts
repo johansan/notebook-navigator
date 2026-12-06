@@ -2746,7 +2746,6 @@ export const STRINGS_DE = {
                     name: 'MarkdownPoint-Banner oben in den Einstellungen anzeigen',
                     desc: 'Deaktivieren, um das Banner unter den Einstellungen anzuzeigen.'
                 },
-                credit: 'von Johan Sanneblad',
                 messages: [
                     { headline: 'Schreib deine Folien in Obsidian.', subtext: 'Dann gestalte und animiere sie in MarkdownPoint.' },
                     { headline: 'Schöne Präsentationen gratis.', subtext: 'Kein Abo, keine Werbung. Einfach gratis.' },

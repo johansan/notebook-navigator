@@ -2746,7 +2746,6 @@ export const STRINGS_NL = {
                     name: 'MarkdownPoint-banner bovenaan de instellingen tonen',
                     desc: 'Schakel uit om de banner onder de instellingen te tonen.'
                 },
-                credit: 'door Johan Sanneblad',
                 messages: [
                     { headline: 'Schrijf je slides in Obsidian.', subtext: 'Daarna opmaken en animeren in MarkdownPoint.' },
                     { headline: 'Mooie presentaties, gratis.', subtext: 'Geen abonnement, geen reclame. Gewoon gratis.' },

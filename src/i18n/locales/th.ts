@@ -2720,7 +2720,6 @@ export const STRINGS_TH = {
                     name: 'แสดงแบนเนอร์ MarkdownPoint ที่ด้านบนของการตั้งค่า',
                     desc: 'ปิดเพื่อแสดงแบนเนอร์ไว้ด้านล่างการตั้งค่า'
                 },
-                credit: 'โดย Johan Sanneblad',
                 messages: [
                     { headline: 'เขียนสไลด์ใน Obsidian', subtext: 'จากนั้นจัดวางและทำแอนิเมชันใน MarkdownPoint' },
                     { headline: 'งานนำเสนอสวย ๆ ได้ฟรี', subtext: 'ไม่มีค่าสมาชิก ไม่มีโฆษณา ฟรีเลย' },

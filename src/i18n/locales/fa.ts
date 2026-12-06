@@ -2737,7 +2737,6 @@ export const STRINGS_FA = {
                     name: 'نمایش بنر MarkdownPoint در بالای تنظیمات',
                     desc: 'برای نمایش بنر در پایین تنظیمات، این گزینه را خاموش کنید.'
                 },
-                credit: 'ساختهٔ Johan Sanneblad',
                 messages: [
                     { headline: 'اسلایدهایتان را در Obsidian بنویسید.', subtext: 'سپس در MarkdownPoint چیدمان و متحرک‌سازی کنید.' },
                     { headline: 'ارائه‌های زیبا به‌رایگان.', subtext: 'نه اشتراکی، نه تبلیغی. کاملاً رایگان.' },

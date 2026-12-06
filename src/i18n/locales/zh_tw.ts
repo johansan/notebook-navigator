@@ -2721,7 +2721,6 @@ export const STRINGS_ZH_TW = {
                     name: '在設定頂端顯示 MarkdownPoint 橫幅',
                     desc: '關閉後，橫幅會顯示在設定下方。'
                 },
-                credit: '作者：Johan Sanneblad',
                 messages: [
                     { headline: '在 Obsidian 裡寫投影片。', subtext: '再到 MarkdownPoint 排版和做動畫。' },
                     { headline: '免費做出漂亮的簡報。', subtext: '沒有訂閱，沒有廣告。就是免費。' },

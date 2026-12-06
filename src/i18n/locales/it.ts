@@ -2741,7 +2741,6 @@ export const STRINGS_IT = {
                     name: 'Mostra il banner di MarkdownPoint in cima alle impostazioni',
                     desc: 'Disattiva per mostrare il banner sotto le impostazioni.'
                 },
-                credit: 'di Johan Sanneblad',
                 messages: [
                     { headline: 'Scrivi le tue slide in Obsidian.', subtext: 'Poi impagina e anima in MarkdownPoint.' },
                     { headline: 'Belle presentazioni gratis.', subtext: 'Niente abbonamento né pubblicità. Gratis e basta.' },

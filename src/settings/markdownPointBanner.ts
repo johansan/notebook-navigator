@@ -87,7 +87,7 @@ function appendHeadline(parentEl: HTMLElement, headline: string): void {
 
 /** Renders the banner for a position from advanceMarkdownPointBanner(), in the light or the dark design it picks, and returns it. */
 function renderMarkdownPointBanner(containerEl: HTMLElement, position: number, isDark: boolean): HTMLElement {
-    const { messages, credit } = strings.settings.items.markdownPointBanner;
+    const { messages } = strings.settings.items.markdownPointBanner;
     const designs = MARKDOWNPOINT_BANNER_DESIGNS.filter(candidate => candidate.dark === isDark);
     const design = designs[position % designs.length];
     const message = messages[position % messages.length];
@@ -122,13 +122,12 @@ function renderMarkdownPointBanner(containerEl: HTMLElement, position: number, i
     visualEl.createEl('img', { cls: 'nn-markdownpoint-slide', attr: { src: svgDataUrl(design.svg), alt: '' } });
 
     const copyEl = stripEl.createDiv({ cls: 'nn-markdownpoint-copy' });
-    // The wordmark, its maker and the link icon read as one line: "MarkdownPoint by Johan Sanneblad"
+    // The wordmark and the link icon read as one line
     const brandEl = copyEl.createDiv({ cls: 'nn-markdownpoint-brand' });
     brandEl.createEl('img', {
         cls: 'nn-markdownpoint-wordmark',
         attr: { src: svgDataUrl(design.dark ? MARKDOWNPOINT_WORDMARK_ON_DARK : MARKDOWNPOINT_WORDMARK_ON_LIGHT), alt: 'MarkdownPoint' }
     });
-    brandEl.createSpan({ cls: 'nn-markdownpoint-credit', text: credit });
     // The icon marks the banner as a link to the website, because touch screens show no pointer over it
     setIcon(brandEl.createSpan({ cls: 'nn-markdownpoint-link-icon', attr: { 'aria-hidden': 'true' } }), 'lucide-external-link');
     appendHeadline(copyEl.createDiv({ cls: 'nn-markdownpoint-headline' }), message.headline);
