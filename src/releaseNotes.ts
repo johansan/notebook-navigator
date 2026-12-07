@@ -122,7 +122,8 @@ const RELEASE_NOTES: ReleaseNote[] = [
         ],
         fixed: [
             'In single pane mode with ==Expand on selection== enabled, the first click now opens the file list for a folder whose subfolders are all hidden by ==Hide folders (vault profile)== [#1607](https://github.com/johansan/notebook-navigator/issues/1607).',
-            'When rules on folder notes hide all subfolders, the parent folder now shows no chevron and no longer expands on selection or when you drag over it.'
+            'When rules on folder notes hide all subfolders, the parent folder now shows no chevron and no longer expands on selection or when you drag over it.',
+            'Templater templates now run without a delay from Notebook Navigator when Templater has user scripts configured [#1617](https://github.com/johansan/notebook-navigator/issues/1617).'
         ]
     },
     {
