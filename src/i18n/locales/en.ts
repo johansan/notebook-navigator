@@ -431,6 +431,7 @@ export const STRINGS_EN = {
         },
         copy: {
             title: 'Copy',
+            name: 'name',
             noteLink: 'note link',
             fileLink: 'file link',
             noteLinkAsFootnote: 'note link as footnote',
@@ -941,6 +942,7 @@ export const STRINGS_EN = {
             folderNoteConversionSuccess: 'Converted file to folder note in "{name}"',
             folderMoved: 'Moved folder "{name}"',
             deepLinkCopied: 'Obsidian URL copied to clipboard',
+            nameCopied: 'Name copied to clipboard',
             pathCopied: 'Path copied to clipboard',
             relativePathCopied: 'Relative path copied to clipboard',
             linkCopied: 'Link copied to clipboard',

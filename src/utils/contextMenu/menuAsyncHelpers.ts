@@ -78,6 +78,8 @@ interface CopySubmenuLinkItemsConfig {
 
 interface CopySubmenuConfig {
     menu: Menu;
+    /** When provided, adds an item at the top that copies this name as plain text */
+    name?: string;
     getVaultPath: () => string;
     getObsidianUrl?: () => string;
     getSystemPath?: () => string;
@@ -101,6 +103,17 @@ export function addCopySubmenu(config: CopySubmenuConfig): boolean {
 
         item.setTitle(strings.contextMenu.copy.title).setIcon('lucide-copy');
         addedSubmenu = true;
+
+        const name = config.name;
+        if (name !== undefined) {
+            submenu.addItem(subItem => {
+                setSubmenuOnClick(config.menu, subItem.setTitle(strings.contextMenu.copy.name).setIcon('lucide-type'), async () => {
+                    if (await copyToClipboard(name)) {
+                        showNotice(strings.fileSystem.notifications.nameCopied, { variant: 'success' });
+                    }
+                });
+            });
+        }
 
         const linkItems = config.linkItems;
         if (linkItems) {

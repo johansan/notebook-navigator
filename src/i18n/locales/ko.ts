@@ -430,6 +430,7 @@ export const STRINGS_KO = {
         },
         copy: {
             title: '복사',
+            name: '이름',
             noteLink: '노트 링크',
             fileLink: '파일 링크',
             noteLinkAsFootnote: '각주로 노트 링크',
@@ -944,6 +945,7 @@ export const STRINGS_KO = {
             folderNoteConversionSuccess: '"{name}"에서 파일을 폴더 노트로 변환함',
             folderMoved: '폴더 "{name}"이(가) 이동됨',
             deepLinkCopied: 'Obsidian URL이 클립보드에 복사됨',
+            nameCopied: '이름이 클립보드에 복사됨',
             pathCopied: '경로가 클립보드에 복사됨',
             relativePathCopied: '상대 경로가 클립보드에 복사됨',
             linkCopied: '링크가 클립보드에 복사됨',

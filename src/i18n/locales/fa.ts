@@ -431,6 +431,7 @@ export const STRINGS_FA = {
         },
         copy: {
             title: 'کپی',
+            name: 'نام',
             noteLink: 'پیوند یادداشت',
             fileLink: 'پیوند فایل',
             noteLinkAsFootnote: 'پیوند یادداشت به‌صورت پاورقی',
@@ -947,6 +948,7 @@ export const STRINGS_FA = {
             folderNoteConversionSuccess: 'فایل به یادداشت پوشه در "{name}" تبدیل شد',
             folderMoved: 'پوشه "{name}" منتقل شد',
             deepLinkCopied: 'URL Obsidian در کلیپ‌بورد کپی شد',
+            nameCopied: 'نام در کلیپ‌بورد کپی شد',
             pathCopied: 'مسیر در کلیپ‌بورد کپی شد',
             relativePathCopied: 'مسیر نسبی در کلیپ‌بورد کپی شد',
             linkCopied: 'پیوند در کلیپ‌بورد کپی شد',

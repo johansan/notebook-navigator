@@ -431,6 +431,7 @@ export const STRINGS_AR = {
         },
         copy: {
             title: 'نسخ',
+            name: 'الاسم',
             noteLink: 'رابط الملاحظة',
             fileLink: 'رابط الملف',
             noteLinkAsFootnote: 'رابط الملاحظة كحاشية سفلية',
@@ -943,6 +944,7 @@ export const STRINGS_AR = {
             folderNoteConversionSuccess: 'تم تحويل الملف إلى ملاحظة مجلد في "{name}"',
             folderMoved: 'تم نقل المجلد "{name}"',
             deepLinkCopied: 'تم نسخ رابط Obsidian إلى الحافظة',
+            nameCopied: 'تم نسخ الاسم إلى الحافظة',
             pathCopied: 'تم نسخ المسار إلى الحافظة',
             relativePathCopied: 'تم نسخ المسار النسبي إلى الحافظة',
             linkCopied: 'تم نسخ الرابط إلى الحافظة',

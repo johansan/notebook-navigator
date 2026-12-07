@@ -433,6 +433,7 @@ export const STRINGS_DE = {
         },
         copy: {
             title: 'Kopieren',
+            name: 'Name',
             noteLink: 'Notiz-Link',
             fileLink: 'Datei-Link',
             noteLinkAsFootnote: 'Notiz-Link als Fußnote',
@@ -950,6 +951,7 @@ export const STRINGS_DE = {
             folderNoteConversionSuccess: 'Datei in Ordnernotiz in "{name}" konvertiert',
             folderMoved: 'Ordner "{name}" verschoben',
             deepLinkCopied: 'Obsidian-URL in die Zwischenablage kopiert',
+            nameCopied: 'Name in die Zwischenablage kopiert',
             pathCopied: 'Pfad in die Zwischenablage kopiert',
             relativePathCopied: 'Relativen Pfad in die Zwischenablage kopiert',
             linkCopied: 'Link in die Zwischenablage kopiert',

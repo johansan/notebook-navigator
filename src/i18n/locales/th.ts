@@ -431,6 +431,7 @@ export const STRINGS_TH = {
         },
         copy: {
             title: 'คัดลอก',
+            name: 'ชื่อ',
             noteLink: 'ลิงก์โน้ต',
             fileLink: 'ลิงก์ไฟล์',
             noteLinkAsFootnote: 'ลิงก์โน้ตเป็นเชิงอรรถ',
@@ -938,6 +939,7 @@ export const STRINGS_TH = {
             folderNoteConversionSuccess: 'แปลงไฟล์เป็นโน้ตโฟลเดอร์ใน "{name}"',
             folderMoved: 'ย้ายโฟลเดอร์ "{name}" แล้ว',
             deepLinkCopied: 'คัดลอก URL Obsidian ไปคลิปบอร์ดแล้ว',
+            nameCopied: 'คัดลอกชื่อไปคลิปบอร์ดแล้ว',
             pathCopied: 'คัดลอกเส้นทางไปคลิปบอร์ดแล้ว',
             relativePathCopied: 'คัดลอกเส้นทางสัมพัทธ์ไปคลิปบอร์ดแล้ว',
             linkCopied: 'คัดลอกลิงก์ไปคลิปบอร์ดแล้ว',

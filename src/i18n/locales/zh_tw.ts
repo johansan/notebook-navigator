@@ -431,6 +431,7 @@ export const STRINGS_ZH_TW = {
         },
         copy: {
             title: '複製',
+            name: '名稱',
             noteLink: '筆記連結',
             fileLink: '檔案連結',
             noteLinkAsFootnote: '註腳形式的筆記連結',
@@ -939,6 +940,7 @@ export const STRINGS_ZH_TW = {
             folderNoteConversionSuccess: '已在「{name}」中將檔案轉換為資料夾筆記',
             folderMoved: '已移動資料夾「{name}」',
             deepLinkCopied: 'Obsidian URL 已複製到剪貼簿',
+            nameCopied: '名稱已複製到剪貼簿',
             pathCopied: '路徑已複製到剪貼簿',
             relativePathCopied: '相對路徑已複製到剪貼簿',
             linkCopied: '連結已複製到剪貼簿',

@@ -431,6 +431,7 @@ export const STRINGS_IT = {
         },
         copy: {
             title: 'Copia',
+            name: 'nome',
             noteLink: 'link alla nota',
             fileLink: 'link al file',
             noteLinkAsFootnote: 'link alla nota come nota a piè di pagina',
@@ -944,6 +945,7 @@ export const STRINGS_IT = {
             folderNoteConversionSuccess: 'File convertito in nota cartella in "{name}"',
             folderMoved: 'Spostata cartella "{name}"',
             deepLinkCopied: 'URL Obsidian copiato negli appunti',
+            nameCopied: 'Nome copiato negli appunti',
             pathCopied: 'Percorso copiato negli appunti',
             relativePathCopied: 'Percorso relativo copiato negli appunti',
             linkCopied: 'Link copiato negli appunti',

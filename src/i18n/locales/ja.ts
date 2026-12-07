@@ -433,6 +433,7 @@ export const STRINGS_JA = {
         },
         copy: {
             title: 'コピー',
+            name: '名前',
             noteLink: 'ノートリンク',
             fileLink: 'ファイルリンク',
             noteLinkAsFootnote: '脚注としてノートリンク',
@@ -948,6 +949,7 @@ export const STRINGS_JA = {
             folderNoteConversionSuccess: '「{name}」内のフォルダノートにファイルを変換しました',
             folderMoved: 'フォルダ「{name}」を移動しました',
             deepLinkCopied: 'Obsidian URL をクリップボードにコピーしました',
+            nameCopied: '名前をクリップボードにコピーしました',
             pathCopied: 'パスをクリップボードにコピーしました',
             relativePathCopied: '相対パスをクリップボードにコピーしました',
             linkCopied: 'リンクをクリップボードにコピーしました',

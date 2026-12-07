@@ -138,7 +138,7 @@ export function buildFileMenu(params: FileMenuBuilderParams): void {
         services;
     const { selectionState } = state;
     const { selectionDispatch } = dispatchers;
-    const displayName = getNoteDisplayName(app, settings, file, extractMetadata(app, file, settings).fn);
+    const displayName = services.getFileDisplayName(file);
 
     // Show the name of the row on mobile
     if (isMobile) {
@@ -440,6 +440,7 @@ export function buildFileMenu(params: FileMenuBuilderParams): void {
         const fileSystemAdapter = adapter instanceof FileSystemAdapter ? adapter : null;
         const addedCopyMenu = addCopySubmenu({
             menu,
+            name: displayName,
             linkItems: {
                 getLinkText: () => getWikilinkTargetText(app, file),
                 isMarkdownFile: isMarkdown

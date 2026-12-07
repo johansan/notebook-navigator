@@ -32,6 +32,7 @@ import {
 import { useSettingsState } from '../context/SettingsContext';
 import { useUIDispatch } from '../context/UIStateContext';
 import { useShortcuts } from '../context/ShortcutsContext';
+import { useFileCache } from '../context/StorageContext';
 import { useUXPreferences } from '../context/UXPreferencesContext';
 import { ItemType } from '../types';
 import {
@@ -85,6 +86,7 @@ export function useContextMenu(elementRef: React.RefObject<HTMLElement | null>, 
     const propertyOperations = usePropertyOperations();
     const commandQueue = useCommandQueue();
     const shortcuts = useShortcuts();
+    const { getFileDisplayName } = useFileCache();
     const uxPreferences = useUXPreferences();
     const includeDescendantNotes = uxPreferences.includeDescendantNotes;
     const showHiddenItems = uxPreferences.showHiddenItems;
@@ -278,7 +280,8 @@ export function useContextMenu(elementRef: React.RefObject<HTMLElement | null>, 
                 commandQueue,
                 shortcuts,
                 visibility: { includeDescendantNotes, showHiddenItems },
-                searchActive
+                searchActive,
+                getFileDisplayName
             };
 
             const state: MenuState = {
@@ -350,7 +353,8 @@ export function useContextMenu(elementRef: React.RefObject<HTMLElement | null>, 
             commandQueue,
             shortcuts,
             includeDescendantNotes,
-            showHiddenItems
+            showHiddenItems,
+            getFileDisplayName
         ]
     );
 

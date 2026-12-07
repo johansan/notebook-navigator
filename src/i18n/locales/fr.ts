@@ -435,6 +435,7 @@ export const STRINGS_FR = {
         },
         copy: {
             title: 'Copier',
+            name: 'nom',
             noteLink: 'lien vers la note',
             fileLink: 'lien vers le fichier',
             noteLinkAsFootnote: 'lien vers la note en note de bas de page',
@@ -952,6 +953,7 @@ export const STRINGS_FR = {
             folderNoteConversionSuccess: 'Fichier converti en note de dossier dans « {name} »',
             folderMoved: 'Dossier « {name} » déplacé',
             deepLinkCopied: 'URL Obsidian copiée dans le presse-papiers',
+            nameCopied: 'Nom copié dans le presse-papiers',
             pathCopied: 'Chemin copié dans le presse-papiers',
             relativePathCopied: 'Chemin relatif copié dans le presse-papiers',
             linkCopied: 'Lien copié dans le presse-papiers',

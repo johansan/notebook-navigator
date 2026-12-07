@@ -432,6 +432,7 @@ export const STRINGS_RU = {
         },
         copy: {
             title: 'Копировать',
+            name: 'название',
             noteLink: 'ссылку на заметку',
             fileLink: 'ссылку на файл',
             noteLinkAsFootnote: 'ссылку на заметку как сноску',
@@ -945,6 +946,7 @@ export const STRINGS_RU = {
             folderNoteConversionSuccess: 'Файл конвертирован в заметку папки в «{name}»',
             folderMoved: 'Папка «{name}» перемещена',
             deepLinkCopied: 'URL Obsidian скопирован в буфер обмена',
+            nameCopied: 'Название скопировано в буфер обмена',
             pathCopied: 'Путь скопирован в буфер обмена',
             relativePathCopied: 'Относительный путь скопирован в буфер обмена',
             linkCopied: 'Ссылка скопирована в буфер обмена',

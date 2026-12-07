@@ -432,6 +432,7 @@ export const STRINGS_TR = {
         },
         copy: {
             title: 'Kopyala',
+            name: 'ad',
             noteLink: 'not bağlantısı',
             fileLink: 'dosya bağlantısı',
             noteLinkAsFootnote: 'dipnot olarak not bağlantısı',
@@ -945,6 +946,7 @@ export const STRINGS_TR = {
             folderNoteConversionSuccess: 'Dosya "{name}" içinde klasör notuna dönüştürüldü',
             folderMoved: '"{name}" klasörü taşındı',
             deepLinkCopied: 'Obsidian URL panoya kopyalandı',
+            nameCopied: 'Ad panoya kopyalandı',
             pathCopied: 'Yol panoya kopyalandı',
             relativePathCopied: 'Göreli yol panoya kopyalandı',
             linkCopied: 'Bağlantı panoya kopyalandı',

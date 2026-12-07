@@ -114,6 +114,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
             'Support for MarkdownPoint presentations. In the list pane, `slides.md` shows as a cover slide with the presentation name in its theme colors, and `presentation.mdpoint` shows the theme, number of slides and slide size.',
             '==Add periodic note== in the Shortcuts header menu adds a shortcut that opens the current daily, weekly, monthly, quarterly or yearly note, and creates the note when it does not exist yet [#1610](https://github.com/johansan/notebook-navigator/issues/1610).',
             'New settings ==Select tags on click== and ==Select properties on click== in File display: when disabled, clicking a tag or property pill no longer selects the tag or property in the navigation pane [#1599](https://github.com/johansan/notebook-navigator/issues/1599).',
+            'Added `Copy` > `name` to the file context menu in the list pane to easily copy the display name.',
             "Notebook Navigator now shows a small banner at the top of settings to announce MarkdownPoint. If you don't want it, just toggle the new setting Advanced > ==Show MarkdownPoint banner at the top of settings== that moves it below settings. You can even hide it completely with a [CSS snippet](https://github.com/johansan/notebook-navigator/wiki/Custom-CSS#hide-the-markdownpoint-banner-in-settings)."
         ],
         improved: [

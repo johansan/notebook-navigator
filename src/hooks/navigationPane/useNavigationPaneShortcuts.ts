@@ -98,7 +98,7 @@ export function useNavigationPaneShortcuts({
     const uxPreferences = useUXPreferences();
     const uiState = useUIState();
     const uiDispatch = useUIDispatch();
-    const { fileData } = useFileCache();
+    const { fileData, getFileDisplayName } = useFileCache();
     const shortcuts = useShortcuts();
     const {
         shortcuts: shortcutsList,
@@ -157,12 +157,14 @@ export function useNavigationPaneShortcuts({
             commandQueue,
             shortcuts,
             visibility: { includeDescendantNotes, showHiddenItems },
-            searchActive
+            searchActive,
+            getFileDisplayName
         }),
         [
             app,
             commandQueue,
             fileSystemOps,
+            getFileDisplayName,
             includeDescendantNotes,
             isMobile,
             metadataService,

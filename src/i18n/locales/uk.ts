@@ -433,6 +433,7 @@ export const STRINGS_UK = {
         },
         copy: {
             title: 'Копіювати',
+            name: 'назва',
             noteLink: 'посилання на нотатку',
             fileLink: 'посилання на файл',
             noteLinkAsFootnote: 'посилання на нотатку як виноску',
@@ -945,6 +946,7 @@ export const STRINGS_UK = {
             folderNoteConversionSuccess: 'Файл конвертовано в нотатку теки в «{name}»',
             folderMoved: 'Переміщено теку «{name}»',
             deepLinkCopied: 'URL Obsidian скопійовано в буфер обміну',
+            nameCopied: 'Назву скопійовано в буфер обміну',
             pathCopied: 'Шлях скопійовано в буфер обміну',
             relativePathCopied: 'Відносний шлях скопійовано в буфер обміну',
             linkCopied: 'Посилання скопійовано в буфер обміну',

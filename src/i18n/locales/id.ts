@@ -432,6 +432,7 @@ export const STRINGS_ID = {
         },
         copy: {
             title: 'Salin',
+            name: 'nama',
             noteLink: 'tautan catatan',
             fileLink: 'tautan file',
             noteLinkAsFootnote: 'tautan catatan sebagai catatan kaki',
@@ -947,6 +948,7 @@ export const STRINGS_ID = {
             folderNoteConversionSuccess: 'Mengonversi file ke catatan folder di "{name}"',
             folderMoved: 'Memindahkan folder "{name}"',
             deepLinkCopied: 'URL Obsidian disalin ke papan klip',
+            nameCopied: 'Nama disalin ke papan klip',
             pathCopied: 'Path disalin ke papan klip',
             relativePathCopied: 'Path relatif disalin ke papan klip',
             linkCopied: 'Tautan disalin ke papan klip',

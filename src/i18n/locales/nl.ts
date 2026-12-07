@@ -436,6 +436,7 @@ export const STRINGS_NL = {
         },
         copy: {
             title: 'Kopiëren',
+            name: 'naam',
             noteLink: 'notitielink',
             fileLink: 'bestandslink',
             noteLinkAsFootnote: 'notitielink als voetnoot',
@@ -951,6 +952,7 @@ export const STRINGS_NL = {
             folderNoteConversionSuccess: 'Bestand geconverteerd naar mapnotitie in "{name}"',
             folderMoved: 'Map "{name}" verplaatst',
             deepLinkCopied: 'Obsidian-URL gekopieerd naar klembord',
+            nameCopied: 'Naam gekopieerd naar klembord',
             pathCopied: 'Pad gekopieerd naar klembord',
             relativePathCopied: 'Relatief pad gekopieerd naar klembord',
             linkCopied: 'Link gekopieerd naar klembord',

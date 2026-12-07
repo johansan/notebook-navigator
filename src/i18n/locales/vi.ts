@@ -431,6 +431,7 @@ export const STRINGS_VI = {
         },
         copy: {
             title: 'Sao chép',
+            name: 'tên',
             noteLink: 'liên kết ghi chú',
             fileLink: 'liên kết tệp',
             noteLinkAsFootnote: 'liên kết ghi chú dạng chú thích cuối trang',
@@ -946,6 +947,7 @@ export const STRINGS_VI = {
             folderNoteConversionSuccess: 'Đã chuyển đổi tệp thành ghi chú thư mục trong "{name}"',
             folderMoved: 'Đã di chuyển thư mục "{name}"',
             deepLinkCopied: 'Đã sao chép URL Obsidian vào clipboard',
+            nameCopied: 'Đã sao chép tên vào clipboard',
             pathCopied: 'Đã sao chép đường dẫn vào clipboard',
             relativePathCopied: 'Đã sao chép đường dẫn tương đối vào clipboard',
             linkCopied: 'Đã sao chép liên kết vào clipboard',

@@ -82,6 +82,11 @@ export interface MenuServices {
     visibility: VisibilityPreferences;
     /** Whether a list pane search is active; moves during a search always deselect the moved files. */
     searchActive: boolean;
+    /**
+     * Returns the name a file's row shows. The file menu reads names through it, because the row can show a frontmatter
+     * name from Navigator's cache at startup while Obsidian's metadata cache has no entry for the file yet.
+     */
+    getFileDisplayName: (file: TFile) => string;
 }
 
 /**

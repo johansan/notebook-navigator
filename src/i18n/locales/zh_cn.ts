@@ -430,6 +430,7 @@ export const STRINGS_ZH_CN = {
         },
         copy: {
             title: '复制',
+            name: '名称',
             noteLink: '笔记链接',
             fileLink: '文件链接',
             noteLinkAsFootnote: '脚注形式的笔记链接',
@@ -938,6 +939,7 @@ export const STRINGS_ZH_CN = {
             folderNoteConversionSuccess: '已在“{name}”中将文件转换为文件夹笔记',
             folderMoved: '已移动文件夹“{name}”',
             deepLinkCopied: 'Obsidian URL 已复制到剪贴板',
+            nameCopied: '名称已复制到剪贴板',
             pathCopied: '路径已复制到剪贴板',
             relativePathCopied: '相对路径已复制到剪贴板',
             linkCopied: '链接已复制到剪贴板',
