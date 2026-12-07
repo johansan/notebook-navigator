@@ -21,6 +21,7 @@ const config = {
     plugins: ['stylelint-no-unsupported-browser-features'],
     rules: {
         'color-hex-length': 'long',
+        'declaration-block-no-duplicate-properties': true,
         'declaration-no-important': true,
         'no-duplicate-selectors': true,
         'plugin/no-unsupported-browser-features': [

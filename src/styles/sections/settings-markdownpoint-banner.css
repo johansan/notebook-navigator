@@ -210,11 +210,9 @@
    subtext of any language in the system interface fonts (20.0em and 24.3em in Segoe UI), so every line fits
    on one line. The line heights stay those of the full-size text, which keeps the height fixed. An
    interface font wider than the divisors allow, such as Verdana, wraps instead of running into the slide.
-   Each fixed size comes first for iOS 15, whose WebKit has no container units and drops the size that
-   uses them. */
+   The shrinking sizes are in the @supports block below, so iOS 15 keeps the fixed sizes. */
 .nn-markdownpoint-headline {
     font-size: 15px;
-    font-size: min(15px, (100cqi - 286px) / 20.5);
     font-weight: var(--font-bold);
     line-height: calc(15px * 1.2);
     letter-spacing: -0.015em;
@@ -230,7 +228,6 @@
     margin-top: 5px;
     color: var(--nn-markdownpoint-muted);
     font-size: 12px;
-    font-size: min(12px, (100cqi - 286px) / 24.7);
     line-height: calc(12px * 1.35);
     text-wrap: balance;
 }
@@ -251,15 +248,34 @@
 
 .is-mobile .nn-markdownpoint-headline {
     font-size: 18px;
-    font-size: min(18px, (100cqi - 286px) / 20.5);
     line-height: calc(18px * 1.2);
 }
 
 .is-mobile .nn-markdownpoint-subtext {
     margin-top: 4.5px;
     font-size: 14px;
-    font-size: min(14px, (100cqi - 286px) / 24.7);
     line-height: calc(14px * 1.35);
+}
+
+/* iOS 15's WebKit has no container units, so it skips this block and keeps the fixed sizes above. The block
+   comes after the fixed sizes so its own sizes win, and before the container queries so theirs win
+   in narrower panes. */
+@supports (width: 1cqi) {
+    .nn-markdownpoint-headline {
+        font-size: min(15px, (100cqi - 286px) / 20.5);
+    }
+
+    .nn-markdownpoint-subtext {
+        font-size: min(12px, (100cqi - 286px) / 24.7);
+    }
+
+    .is-mobile .nn-markdownpoint-headline {
+        font-size: min(18px, (100cqi - 286px) / 20.5);
+    }
+
+    .is-mobile .nn-markdownpoint-subtext {
+        font-size: min(14px, (100cqi - 286px) / 24.7);
+    }
 }
 
 /* Medium panes drop the file and keep the slide, which leaves the text 188px less than the banner's
