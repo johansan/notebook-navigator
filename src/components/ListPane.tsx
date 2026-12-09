@@ -971,16 +971,23 @@ export const ListPane = React.memo(
 
         const handleStartFileInlineRenameForFile = React.useCallback(
             (file: TFile): boolean => {
+                // Rename only files that have a row, in the dialog too: the selected file can sit in a
+                // collapsed group such as Pinned, where a rename shortcut would otherwise act on a hidden note.
                 const index = filePathToIndex.get(file.path);
                 if (index === undefined) {
                     return false;
+                }
+
+                if (!settings.enableInlineRename) {
+                    fileSystemOps.promptRenameFileDisplayName(file);
+                    return true;
                 }
 
                 setInlineRenameFilePath(file.path);
                 scrollToIndexSafely(index, 'auto');
                 return true;
             },
-            [filePathToIndex, scrollToIndexSafely]
+            [fileSystemOps, filePathToIndex, scrollToIndexSafely, settings.enableInlineRename]
         );
 
         const prevCalendarOverlayVisibleRef = useRef<boolean>(shouldRenderCalendarOverlay);

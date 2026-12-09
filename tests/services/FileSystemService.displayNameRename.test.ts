@@ -34,8 +34,31 @@ vi.mock('../../src/modals/FolderSuggestModal', () => ({
     FolderSuggestModal: class FolderSuggestModal {}
 }));
 
+interface RecordedInputModal {
+    title: string;
+    onSubmit: (value: string) => Promise<void>;
+    defaultValue: string;
+    options?: { closeOnSubmit?: boolean };
+    close: ReturnType<typeof vi.fn>;
+}
+
+const inputModals = vi.hoisted((): RecordedInputModal[] => []);
+
 vi.mock('../../src/modals/InputModal', () => ({
     InputModal: class InputModal {
+        readonly close = vi.fn();
+
+        constructor(
+            _app: unknown,
+            readonly title: string,
+            _placeholder: string,
+            readonly onSubmit: (value: string) => Promise<void>,
+            readonly defaultValue: string,
+            readonly options?: { closeOnSubmit?: boolean }
+        ) {
+            inputModals.push(this);
+        }
+
         open(): void {}
     }
 }));
@@ -209,5 +232,51 @@ describe('FileSystemOperations display-name rename', () => {
 
         expect(folderNote.frontmatter).toEqual({ title: 'Project display' });
         expect(processFrontMatter).toHaveBeenCalledWith(folderNote, expect.any(Function));
+    });
+
+    it('keeps the rename dialog open after a failed rename and closes it after a successful retry', async () => {
+        const app = new App();
+        const file = createFile('Note.md', {});
+        (file as TFile & { parent: TFolder }).parent = app.vault.getRoot();
+        const renameFile = vi.fn().mockRejectedValueOnce(new Error('Destination file already exists')).mockResolvedValueOnce(undefined);
+        app.fileManager.renameFile = renameFile;
+        const operations = createOperations(app, createSettings({ useFrontmatterMetadata: false }));
+
+        operations.promptRenameFileDisplayName(file);
+        const modal = inputModals[inputModals.length - 1];
+        expect(modal.title).toBe('Rename note');
+        expect(modal.defaultValue).toBe('Note');
+        expect(modal.options?.closeOnSubmit).toBe(false);
+
+        await modal.onSubmit('Taken');
+        expect(modal.close).not.toHaveBeenCalled();
+
+        await modal.onSubmit('Renamed');
+        expect(renameFile).toHaveBeenLastCalledWith(file, 'Renamed.md');
+        expect(modal.close).toHaveBeenCalledTimes(1);
+    });
+
+    it('opens the folder rename dialog on the folder-note frontmatter name', async () => {
+        const app = new App();
+        installFrontmatterMocks(app);
+        const { folder, folderNote } = createFolderWithFolderNote(app, 'Projects');
+        folderNote.frontmatter.title = 'Project display';
+        const operations = createOperations(
+            app,
+            createSettings({
+                enableFolderNotes: true,
+                useFrontmatterMetadata: true,
+                frontmatterNameField: 'title'
+            })
+        );
+
+        operations.promptRenameFolderDisplayName(folder);
+        const modal = inputModals[inputModals.length - 1];
+        expect(modal.title).toBe('Rename folder');
+        expect(modal.defaultValue).toBe('Project display');
+
+        await modal.onSubmit('Renamed display');
+        expect(folderNote.frontmatter).toEqual({ title: 'Renamed display' });
+        expect(modal.close).toHaveBeenCalledTimes(1);
     });
 });

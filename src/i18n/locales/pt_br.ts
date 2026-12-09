@@ -1620,6 +1620,10 @@ export const STRINGS_PT_BR = {
                 name: 'Abrir novas notas em nova aba',
                 desc: 'Quando ativado, o comando Criar nova nota abre as notas em uma nova aba. Quando desativado, as notas substituem a aba atual.'
             },
+            inlineRename: {
+                name: 'Renomeação em linha',
+                desc: 'Quando desativado, renomear arquivos, pastas, etiquetas ou chaves de propriedade abre uma caixa de diálogo.'
+            },
             autoRevealActiveNote: {
                 name: 'Revelar automaticamente a nota ativa',
                 desc: 'Revelar automaticamente notas quando abertas pela Navegação rápida, links ou pesquisa.'

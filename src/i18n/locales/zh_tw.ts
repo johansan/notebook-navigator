@@ -1604,6 +1604,10 @@ export const STRINGS_ZH_TW = {
                 name: '在新分頁中開啟新筆記',
                 desc: '啟用後，「建立新筆記」命令會在新分頁中開啟筆記。停用後，筆記將取代目前的分頁。'
             },
+            inlineRename: {
+                name: '行內重新命名',
+                desc: '停用後，重新命名檔案、資料夾、標籤或屬性鍵時會開啟對話方塊。'
+            },
             autoRevealActiveNote: {
                 name: '自動定位使用中的筆記',
                 desc: '從快速切換器、連結或搜尋開啟筆記時自動定位。'

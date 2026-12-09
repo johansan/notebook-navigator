@@ -1140,6 +1140,63 @@ export class FileSystemOperations {
         modal.open();
     }
 
+    /**
+     * Opens a dialog that makes the same edit as the inline rename input: the folder note's
+     * frontmatter name when one is configured, otherwise the folder name or the vault display name.
+     */
+    promptRenameFolderDisplayName(folder: TFolder, settings?: NotebookNavigatorSettings): void {
+        const isRootFolder = folder.path === '/';
+        const { initialValue, ...inputOptions } = this.getFolderDisplayNameRenameInput(folder);
+        this.openDisplayNameRenameModal(
+            isRootFolder ? strings.modals.fileSystem.renameVaultTitle : strings.modals.fileSystem.renameFolderTitle,
+            isRootFolder ? strings.modals.fileSystem.renameVaultPrompt : strings.modals.fileSystem.renamePrompt,
+            initialValue,
+            inputOptions,
+            value => this.renameFolderDisplayName(folder, value, settings)
+        );
+    }
+
+    /**
+     * Opens a dialog that makes the same edit as the inline rename input: the frontmatter name
+     * when one is configured, otherwise the file name.
+     */
+    promptRenameFileDisplayName(file: TFile): void {
+        const { initialValue, ...inputOptions } = this.getFileDisplayNameRenameInput(file);
+        this.openDisplayNameRenameModal(
+            file.extension === 'md' ? strings.contextMenu.file.renameNote : strings.contextMenu.file.renameFile,
+            strings.modals.fileSystem.renamePrompt,
+            initialValue,
+            inputOptions,
+            value => this.renameFileDisplayName(file, value)
+        );
+    }
+
+    /**
+     * Opens a rename dialog that stays open when the rename fails, so the typed name is kept for
+     * another try. The commit returns false only when a rename was attempted and failed.
+     */
+    private openDisplayNameRenameModal(
+        title: string,
+        placeholder: string,
+        initialValue: string,
+        inputOptions: Omit<DisplayNameRenameInputOptions, 'initialValue'>,
+        commit: (value: string) => Promise<boolean>
+    ): void {
+        const modal = new InputModal(
+            this.app,
+            title,
+            placeholder,
+            async value => {
+                if (await commit(value)) {
+                    modal.close();
+                }
+            },
+            initialValue,
+            { ...inputOptions, closeOnSubmit: false }
+        );
+        modal.open();
+    }
+
     async renameFolderDisplayName(folder: TFolder, value: string, settings?: NotebookNavigatorSettings): Promise<boolean> {
         const frontmatterTarget = this.resolveFolderFrontmatterDisplayNameTarget(folder);
         if (frontmatterTarget) {

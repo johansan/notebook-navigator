@@ -1614,6 +1614,10 @@ export const STRINGS_TR = {
                 name: 'Yeni notları yeni sekmede aç',
                 desc: 'Etkinleştirildiğinde, Yeni not oluştur komutu notları yeni bir sekmede açar. Devre dışı bırakıldığında, notlar mevcut sekmenin yerini alır.'
             },
+            inlineRename: {
+                name: 'Satır içi yeniden adlandırma',
+                desc: 'Devre dışı bırakıldığında, dosya, klasör, etiket veya özellik anahtarlarını yeniden adlandırmak bir iletişim kutusu açar.'
+            },
             autoRevealActiveNote: {
                 name: 'Aktif notu otomatik göster',
                 desc: 'Hızlı Geçiş, bağlantılar veya aramadan açıldığında notları otomatik olarak göster.'

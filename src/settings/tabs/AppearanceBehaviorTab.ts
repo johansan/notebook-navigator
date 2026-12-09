@@ -102,6 +102,10 @@ function createBehaviorDefinitionGroup(context: SettingsTabContext): SettingDefi
             name: strings.settings.items.openNewNotesInNewTab.name,
             desc: strings.settings.items.openNewNotesInNewTab.desc
         }),
+        createToggleDefinition('enableInlineRename', {
+            name: strings.settings.items.inlineRename.name,
+            desc: strings.settings.items.inlineRename.desc
+        }),
         createToggleDefinition('autoRevealActiveFile', {
             name: strings.settings.items.autoRevealActiveNote.name,
             desc: strings.settings.items.autoRevealActiveNote.desc

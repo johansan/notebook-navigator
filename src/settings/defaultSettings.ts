@@ -102,6 +102,7 @@ export const DEFAULT_SETTINGS: NotebookNavigatorSettings = {
 
     // General tab - Behavior
     createNewNotesInNewTab: false,
+    enableInlineRename: true,
     autoRevealActiveFile: true,
     autoRevealShortestPath: true,
     autoRevealIgnoreRightSidebar: true,

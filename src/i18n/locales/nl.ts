@@ -1621,6 +1621,10 @@ export const STRINGS_NL = {
                 name: 'Nieuwe notities in nieuw tabblad openen',
                 desc: 'Wanneer ingeschakeld opent de opdracht Nieuwe notitie maken notities in een nieuw tabblad. Wanneer uitgeschakeld vervangen notities het huidige tabblad.'
             },
+            inlineRename: {
+                name: 'Inline hernoemen',
+                desc: 'Wanneer uitgeschakeld opent het hernoemen van bestanden, mappen, tags of eigenschapssleutels een dialoog.'
+            },
             autoRevealActiveNote: {
                 name: 'Actieve notitie automatisch tonen',
                 desc: 'Notities automatisch tonen wanneer geopend vanuit Snel wisselen, links of zoeken.'

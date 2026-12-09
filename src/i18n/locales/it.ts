@@ -1614,6 +1614,10 @@ export const STRINGS_IT = {
                 name: 'Apri nuove note in una nuova scheda',
                 desc: 'Quando attivo, il comando Crea nuova nota apre le note in una nuova scheda. Quando disattivo, le note sostituiscono la scheda corrente.'
             },
+            inlineRename: {
+                name: 'Rinomina in linea',
+                desc: 'Quando disattivo, rinominare file, cartelle, etichette o chiavi proprietà apre una finestra di dialogo.'
+            },
             autoRevealActiveNote: {
                 name: 'Auto-mostra nota attiva',
                 desc: 'Mostra automaticamente le note quando aperte da Selettore rapido, link o ricerca.'

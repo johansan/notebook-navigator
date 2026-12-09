@@ -1621,6 +1621,10 @@ export const STRINGS_ES = {
                 name: 'Abrir notas nuevas en pestaña nueva',
                 desc: 'Cuando está activado, el comando Crear nueva nota abre las notas en una pestaña nueva. Cuando está desactivado, las notas reemplazan la pestaña actual.'
             },
+            inlineRename: {
+                name: 'Renombrado en línea',
+                desc: 'Cuando está desactivado, renombrar archivos, carpetas, etiquetas o claves de propiedad abre un diálogo.'
+            },
             autoRevealActiveNote: {
                 name: 'Mostrar automáticamente la nota activa',
                 desc: 'Muestra automáticamente las notas cuando se abren desde el Selector rápido, enlaces o búsqueda.'

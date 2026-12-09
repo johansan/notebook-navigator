@@ -732,6 +732,7 @@ export interface NotebookNavigatorSettings {
 
     // General tab - Behavior
     createNewNotesInNewTab: boolean;
+    enableInlineRename: boolean;
     autoRevealActiveFile: boolean;
     autoRevealShortestPath: boolean;
     autoRevealIgnoreRightSidebar: boolean;

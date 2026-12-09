@@ -1622,6 +1622,10 @@ export const STRINGS_FR = {
                 name: 'Ouvrir les nouvelles notes dans un nouvel onglet',
                 desc: "Lorsque activé, la commande Créer une nouvelle note ouvre les notes dans un nouvel onglet. Lorsque désactivé, les notes remplacent l'onglet actuel."
             },
+            inlineRename: {
+                name: 'Renommage sur place',
+                desc: 'Lorsque désactivé, renommer des fichiers, des dossiers, des mots-clés ou des clés de propriété ouvre une boîte de dialogue.'
+            },
             autoRevealActiveNote: {
                 name: 'Révéler automatiquement la note active',
                 desc: "Révéler automatiquement les notes lorsqu'elles sont ouvertes depuis le sélecteur rapide, les liens ou la recherche."

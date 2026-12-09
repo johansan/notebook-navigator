@@ -1609,6 +1609,10 @@ export const STRINGS_EN = {
                 name: 'Open new notes in new tab',
                 desc: 'When enabled, the Create new note command opens notes in a new tab. When disabled, notes replace the current tab.'
             },
+            inlineRename: {
+                name: 'Inline rename',
+                desc: 'When disabled, renaming files, folders, tags or property keys opens a dialog.'
+            },
             autoRevealActiveNote: {
                 name: 'Auto-reveal active note',
                 desc: 'Automatically reveal notes when opened from Quick Switcher, links, or search.'

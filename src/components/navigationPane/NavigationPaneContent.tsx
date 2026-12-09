@@ -61,6 +61,7 @@ import { Calendar } from '../calendar';
 import { NavigationBanner } from '../NavigationBanner';
 import { NavigationRootReorderPanel } from '../NavigationRootReorderPanel';
 import { NavigationToolbar } from '../NavigationToolbar';
+import { runAsyncAction } from '../../utils/async';
 import { localStorage } from '../../utils/localStorage';
 import { getSelectedPath } from '../../utils/selectionUtils';
 import {
@@ -872,17 +873,42 @@ export const NavigationPane = React.memo(
                 return false;
             }
 
+            if (!settings.enableInlineRename && item.type === NavigationPaneItemType.FOLDER) {
+                fileSystemOps.promptRenameFolderDisplayName(item.data, settings);
+                return true;
+            }
+
             const target = buildRenameTarget(item);
             if (!target) {
                 return false;
             }
 
+            if (!settings.enableInlineRename) {
+                // Tags and properties open the dialogs their context menus open. The tag dialog edits
+                // the full tag path, while the inline input edits only the last segment.
+                if (target.type === 'tag' && tagOperations) {
+                    runAsyncAction(() => tagOperations.promptRenameTag(target.id));
+                    return true;
+                }
+                if (target.type === 'property' && propertyOperations) {
+                    runAsyncAction(() => propertyOperations.promptRenamePropertyKey(target.normalizedKey));
+                    return true;
+                }
+                return false;
+            }
+
             setInlineRenameTarget(target);
             return true;
-        }, [buildRenameTarget, getSelectedRenderedItem]);
+        }, [buildRenameTarget, fileSystemOps, getSelectedRenderedItem, propertyOperations, settings, tagOperations]);
 
         const handleStartFolderInlineRename = useCallback(
             (folder: TFolder): boolean => {
+                // The dialog needs no rendered row, so it skips the row lookup the inline input needs.
+                if (!settings.enableInlineRename) {
+                    fileSystemOps.promptRenameFolderDisplayName(folder, settings);
+                    return true;
+                }
+
                 if (isRootReorderMode) {
                     return false;
                 }
@@ -906,7 +932,7 @@ export const NavigationPane = React.memo(
                 requestScroll(folder.path, { align: 'auto', itemType: ItemType.FOLDER });
                 return true;
             },
-            [buildRenameTarget, isRootReorderMode, items, pathToIndex, requestScroll]
+            [buildRenameTarget, fileSystemOps, isRootReorderMode, items, pathToIndex, requestScroll, settings]
         );
 
         const handleCancelInlineRename = useCallback(() => {

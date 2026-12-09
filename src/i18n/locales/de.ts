@@ -1620,6 +1620,10 @@ export const STRINGS_DE = {
                 name: 'Neue Notizen in neuem Tab öffnen',
                 desc: 'Wenn aktiviert, öffnet der Befehl „Neue Notiz erstellen“ Notizen in einem neuen Tab. Wenn deaktiviert, ersetzen Notizen den aktuellen Tab.'
             },
+            inlineRename: {
+                name: 'Inline-Umbenennung',
+                desc: 'Wenn deaktiviert, öffnet das Umbenennen von Dateien, Ordnern, Tags oder Eigenschaftsschlüsseln einen Dialog.'
+            },
             autoRevealActiveNote: {
                 name: 'Aktive Notiz automatisch anzeigen',
                 desc: 'Notizen automatisch anzeigen, wenn sie über Schnellauswahl, Links oder Suche geöffnet werden.'

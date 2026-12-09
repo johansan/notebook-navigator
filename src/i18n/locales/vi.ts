@@ -1614,6 +1614,10 @@ export const STRINGS_VI = {
                 name: 'Mở ghi chú mới trong tab mới',
                 desc: 'Khi bật, lệnh Tạo ghi chú mới sẽ mở ghi chú trong tab mới. Khi tắt, ghi chú sẽ thay thế tab hiện tại.'
             },
+            inlineRename: {
+                name: 'Đổi tên trực tiếp',
+                desc: 'Khi tắt, đổi tên tệp, thư mục, thẻ hoặc khóa thuộc tính sẽ mở hộp thoại.'
+            },
             autoRevealActiveNote: {
                 name: 'Tự động hiện ghi chú đang hoạt động',
                 desc: 'Tự động hiện ghi chú khi mở từ Quick Switcher, liên kết hoặc tìm kiếm.'

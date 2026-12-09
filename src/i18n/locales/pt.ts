@@ -1617,6 +1617,10 @@ export const STRINGS_PT = {
                 name: 'Abrir novas notas num novo separador',
                 desc: 'Quando ativado, o comando Criar nova nota abre as notas num novo separador. Quando desativado, as notas substituem o separador atual.'
             },
+            inlineRename: {
+                name: 'Renomeação em linha',
+                desc: 'Quando desativado, renomear ficheiros, pastas, etiquetas ou chaves de propriedade abre uma caixa de diálogo.'
+            },
             autoRevealActiveNote: {
                 name: 'Revelar nota ativa automaticamente',
                 desc: 'Revelar notas automaticamente quando abertas pelo Alternador Rápido, links ou pesquisa.'

@@ -1616,6 +1616,10 @@ export const STRINGS_ID = {
                 name: 'Buka catatan baru di tab baru',
                 desc: 'Jika diaktifkan, perintah Buat catatan baru membuka catatan di tab baru. Jika dinonaktifkan, catatan menggantikan tab saat ini.'
             },
+            inlineRename: {
+                name: 'Ubah nama langsung',
+                desc: 'Jika dinonaktifkan, mengubah nama file, folder, tag, atau kunci properti membuka dialog.'
+            },
             autoRevealActiveNote: {
                 name: 'Auto-tampilkan catatan aktif',
                 desc: 'Secara otomatis menampilkan catatan saat dibuka dari Quick Switcher, tautan, atau pencarian.'

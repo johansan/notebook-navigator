@@ -24,6 +24,7 @@ export type AppearanceBehaviorControlKey = AppearanceBehaviorToggleKey | Appeara
 
 export type AppearanceBehaviorToggleKey =
     | 'createNewNotesInNewTab'
+    | 'enableInlineRename'
     | 'autoRevealActiveFile'
     | 'autoRevealShortestPath'
     | 'autoRevealIgnoreRightSidebar'
@@ -46,6 +47,7 @@ export type AppearanceBehaviorDropdownKey =
 
 const CONTROL_KEYS: ReadonlySet<AppearanceBehaviorControlKey> = new Set([
     'createNewNotesInNewTab',
+    'enableInlineRename',
     'autoRevealActiveFile',
     'autoRevealShortestPath',
     'autoRevealIgnoreRightSidebar',
@@ -86,6 +88,7 @@ export function applyAppearanceBehaviorControlValue(
 ): boolean {
     switch (key) {
         case 'createNewNotesInNewTab':
+        case 'enableInlineRename':
         case 'autoRevealActiveFile':
         case 'autoRevealShortestPath':
         case 'autoRevealIgnoreRightSidebar':
