@@ -2744,7 +2744,7 @@ export const STRINGS_ZH_TW = {
                     { headline: '內建剛體物理。', subtext: '讓你的 3D 場景活起來。' },
                     { headline: '進階形狀運算。', subtext: '聯集、減去、交集或排除形狀。' },
                     { headline: '支援程式碼、LaTeX 和 Mermaid。', subtext: 'Markdown 編輯器該有的都有。' },
-                    { headline: '個人和商業用途都免費。', subtext: '提供 Mac 和 Windows 版。' }
+                    { headline: '個人和商業用途都免費。', subtext: '提供 Linux、Mac 和 Windows 版。' }
                 ]
             },
             checkForNewVersionOnStart: {

@@ -2744,7 +2744,7 @@ export const STRINGS_ZH_CN = {
                     { headline: '内置刚体物理。', subtext: '让你的 3D 场景活起来。' },
                     { headline: '高级形状操作。', subtext: '联合、减去、相交或排除形状。' },
                     { headline: '支持代码、LaTeX 和 Mermaid。', subtext: 'Markdown 编辑器该有的都有。' },
-                    { headline: '个人和商业用途都免费。', subtext: '有 Mac 版和 Windows 版。' }
+                    { headline: '个人和商业用途都免费。', subtext: '有 Linux、Mac 和 Windows 版。' }
                 ]
             },
             checkForNewVersionOnStart: {

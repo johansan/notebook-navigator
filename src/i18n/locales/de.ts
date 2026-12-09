@@ -2775,7 +2775,7 @@ export const STRINGS_DE = {
                     { headline: 'Eingebaute Starrkörperphysik.', subtext: 'Bring Leben in deine 3D-Szenen.' },
                     { headline: 'Erweiterte Formoperationen.', subtext: 'Verbinde, subtrahiere, überschneide, schließ aus.' },
                     { headline: 'Code, LaTeX und Mermaid unterstützt.', subtext: 'Alles, was du von einem Markdown-Editor erwartest.' },
-                    { headline: 'Privat und beruflich gratis.', subtext: 'Verfügbar für Mac oder Windows.' }
+                    { headline: 'Privat und beruflich gratis.', subtext: 'Verfügbar für Linux, Mac und Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

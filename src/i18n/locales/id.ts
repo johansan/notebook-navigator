@@ -2761,7 +2761,7 @@ export const STRINGS_ID = {
                     { headline: 'Fisika benda tegar bawaan.', subtext: 'Hidupkan adegan 3D Anda.' },
                     { headline: 'Operasi bentuk lanjutan.', subtext: 'Satukan, kurangi, iris, atau kecualikan bentuk.' },
                     { headline: 'Dukungan kode, LaTeX, dan Mermaid.', subtext: 'Semua yang Anda harapkan dari editor Markdown.' },
-                    { headline: 'Gratis untuk pribadi dan komersial.', subtext: 'Tersedia untuk Mac atau Windows.' }
+                    { headline: 'Gratis untuk pribadi dan komersial.', subtext: 'Tersedia untuk Linux, Mac, dan Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

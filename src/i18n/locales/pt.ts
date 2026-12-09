@@ -2769,7 +2769,7 @@ export const STRINGS_PT = {
                     { headline: 'Física de corpos rígidos integrada.', subtext: 'Dê vida às suas cenas 3D.' },
                     { headline: 'Operações avançadas com formas.', subtext: 'Una, subtraia, intersete ou exclua formas.' },
                     { headline: 'Suporte para código, LaTeX e Mermaid.', subtext: 'Tudo o que espera de um editor de Markdown.' },
-                    { headline: 'Gratuito para uso pessoal e comercial.', subtext: 'Disponível para Mac ou Windows.' }
+                    { headline: 'Gratuito para uso pessoal e comercial.', subtext: 'Disponível para Linux, Mac e Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

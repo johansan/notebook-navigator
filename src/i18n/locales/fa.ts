@@ -2766,7 +2766,7 @@ export const STRINGS_FA = {
                     { headline: 'فیزیک اجسام صلب در خود برنامه.', subtext: 'صحنه‌های سه‌بعدی‌تان را زنده کنید.' },
                     { headline: 'عملیات پیشرفته روی شکل‌ها.', subtext: 'ادغام، تفریق، اشتراک یا استثنای شکل‌ها.' },
                     { headline: 'پشتیبانی از کد، LaTeX و Mermaid.', subtext: 'هر آنچه از یک ویرایشگر Markdown انتظار دارید.' },
-                    { headline: 'رایگان برای استفادهٔ شخصی و تجاری.', subtext: 'برای Mac یا Windows موجود است.' }
+                    { headline: 'رایگان برای استفادهٔ شخصی و تجاری.', subtext: 'برای Linux و Mac و Windows موجود است.' }
                 ]
             },
             checkForNewVersionOnStart: {

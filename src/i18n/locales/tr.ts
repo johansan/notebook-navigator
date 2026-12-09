@@ -2759,7 +2759,7 @@ export const STRINGS_TR = {
                     { headline: 'Yerleşik katı cisim fiziği.', subtext: '3D sahnelerinize hayat verin.' },
                     { headline: 'Gelişmiş şekil işlemleri.', subtext: 'Birleştirin, çıkarın, kesiştirin veya hariç tutun.' },
                     { headline: 'Kod, LaTeX ve Mermaid desteği.', subtext: 'Bir Markdown editöründen beklediğiniz her şey.' },
-                    { headline: 'Kişisel ve ticari kullanım için ücretsiz.', subtext: 'Mac veya Windows için mevcut.' }
+                    { headline: 'Kişisel ve ticari kullanım için ücretsiz.', subtext: 'Linux, Mac ve Windows için mevcut.' }
                 ]
             },
             checkForNewVersionOnStart: {

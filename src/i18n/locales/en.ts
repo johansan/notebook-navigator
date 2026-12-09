@@ -2751,7 +2751,7 @@ export const STRINGS_EN = {
                     { headline: 'Rigid-body physics built-in.', subtext: 'Make your 3D scenes come alive.' },
                     { headline: 'Advanced shape operations.', subtext: 'Unite, subtract, intersect, or exclude shapes.' },
                     { headline: 'Code, LaTeX and Mermaid support.', subtext: 'Everything you expect from a Markdown editor.' },
-                    { headline: 'Free for personal and commercial use.', subtext: 'Available for Mac or Windows.' }
+                    { headline: 'Free for personal and commercial use.', subtext: 'Available for Linux, Mac and Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

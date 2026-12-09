@@ -2761,7 +2761,7 @@ export const STRINGS_UK = {
                     { headline: 'Вбудована фізика твердих тіл.', subtext: 'Оживіть свої 3D-сцени.' },
                     { headline: 'Просунуті операції з фігурами.', subtext: 'Об’єднання, віднімання, перетин, виключення.' },
                     { headline: 'Підтримка коду, LaTeX і Mermaid.', subtext: 'Усе, чого ви очікуєте від редактора Markdown.' },
-                    { headline: 'Безкоштовно для дому й роботи.', subtext: 'Доступно для Mac і Windows.' }
+                    { headline: 'Безкоштовно для дому й роботи.', subtext: 'Доступно для Linux, Mac і Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

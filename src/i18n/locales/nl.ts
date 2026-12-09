@@ -2772,7 +2772,7 @@ export const STRINGS_NL = {
                     { headline: 'Ingebouwde fysica voor starre lichamen.', subtext: 'Breng je 3D-scènes tot leven.' },
                     { headline: 'Geavanceerde vormbewerkingen.', subtext: 'Vormen verenigen, aftrekken, snijden of uitsluiten.' },
                     { headline: 'Code, LaTeX en Mermaid ondersteund.', subtext: 'Alles wat je van een Markdown-editor verwacht.' },
-                    { headline: 'Gratis voor privé en zakelijk gebruik.', subtext: 'Beschikbaar voor Mac of Windows.' }
+                    { headline: 'Gratis voor privé en zakelijk gebruik.', subtext: 'Beschikbaar voor Linux, Mac en Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

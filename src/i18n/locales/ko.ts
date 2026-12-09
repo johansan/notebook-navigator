@@ -2754,7 +2754,7 @@ export const STRINGS_KO = {
                     { headline: '강체 물리 내장.', subtext: '3D 장면이 살아 움직이게 하세요.' },
                     { headline: '고급 도형 연산.', subtext: '도형 합치기, 빼기, 교차 또는 제외.' },
                     { headline: '코드, LaTeX, Mermaid 지원.', subtext: 'Markdown 편집기에 기대하는 모든 것.' },
-                    { headline: '개인용과 상업용 모두 무료입니다.', subtext: 'Mac 또는 Windows에서 사용할 수 있습니다.' }
+                    { headline: '개인용과 상업용 모두 무료입니다.', subtext: 'Linux, Mac 및 Windows에서 사용할 수 있습니다.' }
                 ]
             },
             checkForNewVersionOnStart: {

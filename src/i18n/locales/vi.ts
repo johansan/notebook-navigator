@@ -2758,7 +2758,7 @@ export const STRINGS_VI = {
                     { headline: 'Vật lý vật rắn tích hợp sẵn.', subtext: 'Làm cảnh 3D của bạn sống động.' },
                     { headline: 'Phép toán hình nâng cao.', subtext: 'Hợp, trừ, giao hoặc loại trừ hình.' },
                     { headline: 'Hỗ trợ code, LaTeX và Mermaid.', subtext: 'Mọi thứ bạn mong đợi ở trình soạn thảo Markdown.' },
-                    { headline: 'Miễn phí cho cá nhân và thương mại.', subtext: 'Có bản cho Mac và Windows.' }
+                    { headline: 'Miễn phí cho cá nhân và thương mại.', subtext: 'Có bản cho Linux, Mac và Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

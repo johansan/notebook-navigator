@@ -2743,7 +2743,7 @@ export const STRINGS_TH = {
                     { headline: 'ฟิสิกส์วัตถุแข็งเกร็งในตัว', subtext: 'ทำให้ฉาก 3D ของคุณมีชีวิตชีวา' },
                     { headline: 'การดำเนินการขั้นสูงกับรูปทรง', subtext: 'รวม ลบ ตัดกัน หรือยกเว้นรูปทรง' },
                     { headline: 'รองรับโค้ด LaTeX และ Mermaid', subtext: 'ทุกอย่างที่คาดหวังจากตัวแก้ไข Markdown' },
-                    { headline: 'ฟรีทั้งใช้ส่วนตัวและเชิงพาณิชย์', subtext: 'มีให้ใช้บน Mac หรือ Windows' }
+                    { headline: 'ฟรีทั้งใช้ส่วนตัวและเชิงพาณิชย์', subtext: 'มีให้ใช้บน Linux, Mac และ Windows' }
                 ]
             },
             checkForNewVersionOnStart: {

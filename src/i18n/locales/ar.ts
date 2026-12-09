@@ -2755,7 +2755,7 @@ export const STRINGS_AR = {
                     { headline: 'فيزياء مدمجة للأجسام الصلبة.', subtext: 'اجعل مشاهدك ثلاثية الأبعاد تنبض بالحياة.' },
                     { headline: 'عمليات متقدمة على الأشكال.', subtext: 'وحّد أو اطرح أو قاطع أو استبعد الأشكال.' },
                     { headline: 'دعم الكود وLaTeX وMermaid.', subtext: 'كل ما تتوقعه من محرر Markdown.' },
-                    { headline: 'مجاني للاستخدام الشخصي والتجاري.', subtext: 'متاح لـ Mac أو Windows.' }
+                    { headline: 'مجاني للاستخدام الشخصي والتجاري.', subtext: 'متاح لـ Linux وMac وWindows.' }
                 ]
             },
             checkForNewVersionOnStart: {

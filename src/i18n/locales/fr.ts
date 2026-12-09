@@ -2778,7 +2778,7 @@ export const STRINGS_FR = {
                     { headline: 'Physique des corps rigides intégrée.', subtext: 'Donnez vie à vos scènes 3D.' },
                     { headline: 'Opérations avancées sur les figures.', subtext: 'Unir, soustraire, croiser ou exclure des figures.' },
                     { headline: 'Code, LaTeX et Mermaid pris en charge.', subtext: 'Tout ce que vous attendez d’un éditeur Markdown.' },
-                    { headline: 'Gratuit pour un usage perso et pro.', subtext: 'Disponible pour Mac ou Windows.' }
+                    { headline: 'Gratuit pour un usage perso et pro.', subtext: 'Disponible pour Linux, Mac et Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {

@@ -2762,7 +2762,7 @@ export const STRINGS_JA = {
                     { headline: '剛体物理演算を内蔵。', subtext: '3D シーンを生き生きと動かせます。' },
                     { headline: '高度な図形操作。', subtext: '図形を結合、減算、交差、除外できます。' },
                     { headline: 'コード、LaTeX、Mermaid に対応。', subtext: 'Markdown エディタに期待するものはすべて。' },
-                    { headline: '個人でも商用でも無料です。', subtext: 'Mac と Windows に対応。' }
+                    { headline: '個人でも商用でも無料です。', subtext: 'Linux、Mac、Windows に対応。' }
                 ]
             },
             checkForNewVersionOnStart: {

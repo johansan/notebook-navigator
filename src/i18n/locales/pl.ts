@@ -2768,7 +2768,7 @@ export const STRINGS_PL = {
                     { headline: 'Wbudowana fizyka brył sztywnych.', subtext: 'Ożyw swoje sceny 3D.' },
                     { headline: 'Zaawansowane operacje na kształtach.', subtext: 'Suma, różnica, część wspólna lub wykluczenie.' },
                     { headline: 'Obsługa kodu, LaTeX i Mermaid.', subtext: 'Wszystko, czego oczekujesz od edytora Markdown.' },
-                    { headline: 'Darmowy w domu i w pracy.', subtext: 'Dostępny na Mac lub Windows.' }
+                    { headline: 'Darmowy w domu i w pracy.', subtext: 'Dostępny na Linux, Mac i Windows.' }
                 ]
             },
             checkForNewVersionOnStart: {
