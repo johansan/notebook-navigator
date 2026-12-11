@@ -72,7 +72,7 @@ export interface PresentationSummary {
 }
 
 /** The app commit the readers in `src/readers` were bundled at, as their header names it */
-export const READERS_COMMIT = 'cf8df8b70d9ee7026ec3d7b21652aad4b291b214';
+export const READERS_COMMIT = 'd7d0c4e52ea6f4c90e59d41a3bdc869695dbd1c7';
 // Collapses the vault event burst of a save, move or sync into one read per folder
 const FOLDER_REFRESH_DELAY_MS = 100;
 // The names of a presentation's two files as one name in any case, the only files that decide whether a folder holds a pair
