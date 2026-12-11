@@ -20,6 +20,7 @@ import { TFile, TFolder } from 'obsidian';
 import type { App } from 'obsidian';
 import { isInSavedVersions, PresentationService, resolvePresentationCover } from '../../src/services/PresentationService';
 import type { PresentationReadingStore } from '../../src/services/PresentationService';
+import * as presentationReaders from '../../src/services/presentationReaders';
 import { getListPaneMeasurements, getPresentationRowHeight } from '../../src/utils/listPaneMeasurements';
 
 // The database's presentation store, by folder path
@@ -160,7 +161,11 @@ function fakeVault(contents: Record<string, string>) {
 const settle = () => new Promise(resolve => window.setTimeout(resolve, 250));
 
 async function started(app: App): Promise<PresentationService> {
-    const service = new PresentationService(app, async () => readingStore);
+    const service = new PresentationService(
+        app,
+        async () => readingStore,
+        () => presentationReaders
+    );
     service.start();
     await settle();
     return service;
@@ -276,6 +281,32 @@ describe('PresentationService', () => {
         expect(vault.reads.every(path => path.startsWith('Pitch/'))).toBe(true);
         third.dispose();
     });
+
+    it("loads MarkdownPoint's readers once, at the first presentation file, and not for notes or an edited slides.md with no presentation file beside it", async () => {
+        const vault = fakeVault({ 'Notes/first.md': 'One', 'Notes/slides.md': 'A note that is no presentation' });
+        let loads = 0;
+        const service = new PresentationService(
+            vault.app,
+            async () => readingStore,
+            () => {
+                loads += 1;
+                return presentationReaders;
+            }
+        );
+        service.start();
+        await settle();
+        vault.write('Notes/second.md', 'Two');
+        vault.write('Notes/slides.md', 'An edit');
+        vault.delete('Notes/first.md');
+        await settle();
+        expect(loads).toBe(0);
+
+        Object.entries(deck('Talk')).forEach(([path, content]) => vault.write(path, content));
+        await settle();
+        expect(service.getSummary('Talk')).not.toBeNull();
+        expect(loads).toBe(1);
+        service.dispose();
+    });
 });
 
 describe('resolvePresentationCover', () => {
@@ -294,22 +325,22 @@ describe('isInSavedVersions', () => {
     const holds = (folders: string[]) => (folderPath: string) => folders.includes(folderPath);
 
     it('places a pair in a folder named by a save time under versions/ in its presentation, whatever is around it', () => {
-        expect(isInSavedVersions('Talk/versions/2026-11-13T09.30.00Z-ab12', holds([]), false)).toBe(true);
-        expect(isInSavedVersions('versions/2026-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(false);
-        expect(isInSavedVersions('versions/2028-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(true);
+        expect(isInSavedVersions(presentationReaders, 'Talk/versions/2026-11-13T09.30.00Z-ab12', holds([]), false)).toBe(true);
+        expect(isInSavedVersions(presentationReaders, 'versions/2026-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(false);
+        expect(isInSavedVersions(presentationReaders, 'versions/2028-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(true);
     });
 
     it('places any folder under versions/ in its presentation when the folder around versions/ holds a presentation file', () => {
-        expect(isInSavedVersions('Talk/versions/copy', holds(['Talk']), false)).toBe(true);
-        expect(isInSavedVersions('Talk/versions', holds(['Talk']), false)).toBe(true);
-        expect(isInSavedVersions('versions/copy/inner', holds(['/']), false)).toBe(true);
-        expect(isInSavedVersions('Talk/versions/copy', holds([]), false)).toBe(false);
-        expect(isInSavedVersions('Talk/notes', holds(['Talk']), false)).toBe(false);
+        expect(isInSavedVersions(presentationReaders, 'Talk/versions/copy', holds(['Talk']), false)).toBe(true);
+        expect(isInSavedVersions(presentationReaders, 'Talk/versions', holds(['Talk']), false)).toBe(true);
+        expect(isInSavedVersions(presentationReaders, 'versions/copy/inner', holds(['/']), false)).toBe(true);
+        expect(isInSavedVersions(presentationReaders, 'Talk/versions/copy', holds([]), false)).toBe(false);
+        expect(isInSavedVersions(presentationReaders, 'Talk/notes', holds(['Talk']), false)).toBe(false);
     });
 
     it('reads Versions/ as versions/ only where the vault ignores case', () => {
-        expect(isInSavedVersions('Talk/Versions/copy', holds(['Talk']), true)).toBe(true);
-        expect(isInSavedVersions('Talk/Versions/copy', holds(['Talk']), false)).toBe(false);
+        expect(isInSavedVersions(presentationReaders, 'Talk/Versions/copy', holds(['Talk']), true)).toBe(true);
+        expect(isInSavedVersions(presentationReaders, 'Talk/Versions/copy', holds(['Talk']), false)).toBe(false);
     });
 });
 

@@ -18,17 +18,11 @@
 
 import { TFile, TFolder } from 'obsidian';
 import type { App, EventRef, TAbstractFile } from 'obsidian';
-import {
-    caselessKey,
-    findPresentationPair,
-    holdsPresentationPair,
-    readPresentationFile,
-    readPresentationMarkdown,
-    readPresentationTheme,
-    VERSION_ID,
-    VERSIONS_FOLDER
-} from '../readers/markdownpoint-readers';
 import type { FolderEntry, PresentationFacts, PresentationFileReading, SchemeColors, ThemeFacts } from '../readers/markdownpoint-readers';
+
+// The readers reach this module as types only, because importing a value from them here would run their top-level code,
+// most of what the plugin runs while it loads, in every vault. The service is given a loader for them instead.
+type PresentationReaders = typeof import('./presentationReaders');
 
 /**
  * A MarkdownPoint presentation is a folder holding `slides.md` (the writing) and `presentation.mdpoint`
@@ -75,8 +69,8 @@ export interface PresentationSummary {
 export const READERS_COMMIT = 'b42f1fa264c334cf3b7d659a375717af1760d05d';
 // Collapses the vault event burst of a save, move or sync into one read per folder
 const FOLDER_REFRESH_DELAY_MS = 100;
-// The names of a presentation's two files as one name in any case, the only files that decide whether a folder holds a pair
-const PAIR_NAMES = new Set(['slides.md', 'presentation.mdpoint'].map(caselessKey));
+// The names of a presentation's two files, the only files that decide whether a folder holds a pair
+const PAIR_NAMES = ['slides.md', 'presentation.mdpoint'];
 // Matches `<presentation folder>/themes/<theme key>/<file>.json`; group 1 is the presentation folder (absent at the vault root)
 const THEME_FILE_PATH_PATTERN = /^(?:(.*)\/)?themes\/[^/]+\/[^/]+\.json$/i;
 
@@ -121,7 +115,12 @@ function getPresentationMemberKind(name: string): 'markdown' | 'companion' | nul
  * at a path holds one. `ignoresCase` says the vault's volume finds a name in another case, so `Versions/` there is the
  * folder MarkdownPoint reads as `versions/`. Mirrors `inSavedVersions` in markdownpoint-obsidian `src/format/recognition.ts`.
  */
-export function isInSavedVersions(folderPath: string, holdsPresentation: (folderPath: string) => boolean, ignoresCase: boolean): boolean {
+export function isInSavedVersions(
+    { VERSION_ID, VERSIONS_FOLDER }: PresentationReaders,
+    folderPath: string,
+    holdsPresentation: (folderPath: string) => boolean,
+    ignoresCase: boolean
+): boolean {
     const folders = folderPath === '/' ? [] : folderPath.split('/');
     return folders.some(
         (name, at) =>
@@ -144,7 +143,7 @@ function getFolderEntries(folder: TFolder): FolderEntry[] {
 }
 
 /** Whether a folder above `folder` holds a whole presentation, which keeps every presentation inside it from opening. */
-function isInsidePresentation(folder: TFolder): boolean {
+function isInsidePresentation({ holdsPresentationPair }: PresentationReaders, folder: TFolder): boolean {
     for (let at = folder.parent; at; at = at.parent) {
         // A whole pair takes a presentation file, whose name ends in .mdpoint in any case, so a folder without one is
         // passed over before the caseless match of its every name
@@ -278,6 +277,8 @@ export class PresentationService {
     private readonly app: App;
     // Resolves to the store of readings once the database is ready, or null when it isn't available
     private readonly getStore: () => Promise<PresentationReadingStore | null>;
+    private readonly loadReaders: () => PresentationReaders;
+    private loadedReaders: PresentationReaders | null = null;
     private readonly summaries = new Map<string, PresentationSummary>();
     private readonly roles = new Map<string, PresentationFileRole>();
     private readonly summaryListeners = new Map<string, Set<() => void>>();
@@ -297,9 +298,11 @@ export class PresentationService {
     private disposed = false;
     private ignoresCase: Promise<boolean> | null = null;
 
-    constructor(app: App, getStore: () => Promise<PresentationReadingStore | null>) {
+    /** `loadReaders` gives MarkdownPoint's readers; it is called once, when a file that can belong to a presentation first needs them. */
+    constructor(app: App, getStore: () => Promise<PresentationReadingStore | null>, loadReaders: () => PresentationReaders) {
         this.app = app;
         this.getStore = getStore;
+        this.loadReaders = loadReaders;
     }
 
     /**
@@ -375,6 +378,15 @@ export class PresentationService {
         return () => {
             this.roleListeners.delete(listener);
         };
+    }
+
+    /**
+     * MarkdownPoint's readers, loaded at the first call. Every caller has a file at hand that can belong to a presentation,
+     * so a vault without one never loads them.
+     */
+    private readers(): PresentationReaders {
+        this.loadedReaders ??= this.loadReaders();
+        return this.loadedReaders;
     }
 
     private getCompanionFolders(): Set<string> {
@@ -471,11 +483,12 @@ export class PresentationService {
         if (kind !== null) {
             this.queueFolder(folderPath);
             const folder = placed ? this.app.vault.getAbstractFileByPath(folderPath) : null;
-            if (folder instanceof TFolder && PAIR_NAMES.has(caselessKey(name))) {
+            if (folder instanceof TFolder && this.isPairName(name)) {
                 // A pair's file coming or going decides whether the presentations inside its folder open
                 this.queueCompanionFoldersIn(folder);
             } else if (folder instanceof TFolder && kind === 'companion') {
                 // A presentation file coming or going decides whether the copies of saved versions beside it open
+                const { VERSIONS_FOLDER } = this.readers();
                 for (const child of folder.children) {
                     if (child instanceof TFolder && child.name.toLowerCase() === VERSIONS_FOLDER) {
                         this.queueCompanionFoldersIn(child);
@@ -490,6 +503,13 @@ export class PresentationService {
         if (themeOwnerPath !== null && holdsPresentationFile(this.app, themeOwnerPath)) {
             this.queueFolder(themeOwnerPath);
         }
+    }
+
+    /** Whether a name is one of a pair's two file names in any case, as MarkdownPoint's readers match names. */
+    private isPairName(name: string): boolean {
+        const { caselessKey } = this.readers();
+        const key = caselessKey(name);
+        return PAIR_NAMES.some(pairName => caselessKey(pairName) === key);
     }
 
     private queueCompanionFoldersIn(folder: TFolder): void {
@@ -547,7 +567,11 @@ export class PresentationService {
 
     /** Whether MarkdownPoint never opens a pair in the folder: one in a presentation's saved versions or inside another presentation. */
     private isExcluded(folder: TFolder, ignoresCase: boolean): boolean {
-        return isInSavedVersions(folder.path, path => holdsPresentationFile(this.app, path), ignoresCase) || isInsidePresentation(folder);
+        const readers = this.readers();
+        return (
+            isInSavedVersions(readers, folder.path, path => holdsPresentationFile(this.app, path), ignoresCase) ||
+            isInsidePresentation(readers, folder)
+        );
     }
 
     private async refreshFolder(folderPath: string): Promise<void> {
@@ -557,7 +581,8 @@ export class PresentationService {
             return;
         }
         // A folder without a presentation file, or one where MarkdownPoint never opens a pair, holds none and is not
-        // read; a reading stored for it goes at the next start once it holds no presentation file, unused until then
+        // read; a reading stored for it goes at the next start once it holds no presentation file, unused until then.
+        // The presentation file is looked for first, so a folder without one doesn't load the readers.
         if (!(folder instanceof TFolder) || !holdsPresentationFile(this.app, folderPath) || this.isExcluded(folder, ignoresCase)) {
             this.publish(folderPath, null);
             return;
@@ -606,6 +631,7 @@ export class PresentationService {
 
     /** The folder's pair through MarkdownPoint's readers: its file names and what it holds when it opens, else null. */
     private async readPair(folder: TFolder): Promise<Omit<PresentationReading, 'theme'> | null> {
+        const { findPresentationPair, readPresentationMarkdown } = this.readers();
         const pair = findPresentationPair(folder.path, getFolderEntries(folder));
         if (pair.kind !== 'pair') {
             return null;
@@ -632,7 +658,10 @@ export class PresentationService {
         // The time and size are taken before the read, so a file that changes during it is never taken as read
         const { mtime, size } = file.stat;
         const events = this.vaultEvents;
-        const reading = readPresentationFile(folderPath, { name: file.name, bytes: new Uint8Array(await this.app.vault.readBinary(file)) });
+        const reading = this.readers().readPresentationFile(folderPath, {
+            name: file.name,
+            bytes: new Uint8Array(await this.app.vault.readBinary(file))
+        });
         // An event during the read can name the file with its time and size unchanged, so only a quiet read is kept
         if (this.vaultEvents === events) {
             this.keptFile = { path: file.path, mtime, size, reading };
@@ -650,7 +679,7 @@ export class PresentationService {
             return null;
         }
         const contents = await Promise.all(files.map(file => this.app.vault.readBinary(file)));
-        const reading = readPresentationTheme(
+        const reading = this.readers().readPresentationTheme(
             themeKey,
             files.map((file, at) => ({ name: file.name, bytes: new Uint8Array(contents[at]) }))
         );

@@ -174,6 +174,9 @@ show progress.
    - `HomepageController.handleWorkspaceReady()` activates the view on first launch and opens the configured homepage target when it resolves.
    - `FolderNoteSidebarService.handleWorkspaceReady()` synchronizes the folder-note companion leaf when right-sidebar
      folder notes are active.
+   - `PresentationService.start()` registers vault listeners, restores valid cached presentation readings, and queues
+     folders that need a fresh read. MarkdownPoint's readers load when the service first checks a folder with a
+     `.mdpoint` candidate or handles the addition, move, or removal of a candidate file such as `slides.md`.
    - On first launch, the Welcome modal is opened after the workspace is ready.
    - Consumes the pending PDF-processing diagnostic and opens an Info modal if the previous session ended mid-thumbnail.
    - Triggers Style Settings parsing, version notice checks, and optional release polling.

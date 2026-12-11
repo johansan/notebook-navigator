@@ -791,7 +791,12 @@ export default class NotebookNavigatorPlugin extends Plugin implements ISettings
         this.omnisearchService = new OmnisearchService(this.app);
         // Registered before views mount so file visibility and row estimates read one role map from the start;
         // it begins indexing presentations when the workspace layout is ready
-        this.presentationService = new PresentationService(this.app, waitForDatabaseInitialization);
+        this.presentationService = new PresentationService(this.app, waitForDatabaseInitialization, () => {
+            // MarkdownPoint's readers stay out of the plugin's evaluation and load when a file that can belong to a
+            // presentation first needs them, which can be inside a vault event, so the load is synchronous.
+            // eslint-disable-next-line @typescript-eslint/no-require-imports -- loaded on first use
+            return require('./services/presentationReaders') as typeof import('./services/presentationReaders');
+        });
         setPresentationService(this.presentationService);
         this.api = new NotebookNavigatorAPI(this, this.app);
         this.metadataService.setFolderStyleChangeListener(folderPath => {
