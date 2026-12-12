@@ -38,6 +38,12 @@ updates:
       - dependency-name: "typescript"
         update-types:
           - "version-update:semver-major"
+      # The 1.16.0 typings deprecate instanceOf, and the build stops on that warning. instanceof matches across
+      # windows only from Obsidian 1.16.0, so the calls stay while minAppVersion is lower. When it reaches 1.16.0,
+      # replace them, remove this entry and unpin obsidian in package.json.
+      - dependency-name: "obsidian"
+        versions:
+          - ">=1.16.0"
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
