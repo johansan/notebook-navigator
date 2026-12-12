@@ -9650,15 +9650,20 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
 }
 
 .theme-dark .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
+    /* Mix toward white so the default glass reaches #444444 over the dark pane. This uses color-mix because Safari
+       before 18 treats relative color channels as percentages, so adding a number to one is invalid and the glass
+       would compute to transparent. */
     --nn-ios-toolbar-glass-bg: color-mix(
         in srgb,
-        color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 92%, #ffffff) 45%,
+        color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 68%, #ffffff) 45%,
         transparent
     );
-    --nn-ios-toolbar-glass-outline: rgba(255, 255, 255, 0.16);
-    --nn-ios-toolbar-glass-highlight: rgba(255, 255, 255, 0.1);
-    --nn-ios-toolbar-glass-rim: inset 0 0 4px 4.5px rgba(255, 255, 255, 0.04);
-    --nn-ios-toolbar-glass-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    --nn-ios-toolbar-glass-outline: rgba(0, 0, 0, 0.8);
+    --nn-ios-toolbar-glass-highlight: rgba(255, 255, 255, 0.12);
+    /* Subtract the edge width from 1px so only the first device pixel gets the extra highlight at both 2x and 3x. */
+    --nn-ios-toolbar-glass-rim:
+        inset 0 0 0 calc(1px - var(--nn-ios-toolbar-glass-edge)) rgba(255, 255, 255, 0.11), inset 0 0 10px rgba(255, 255, 255, 0.24);
+    --nn-ios-toolbar-glass-shadow: 0 6px 10px rgba(0, 0, 0, 0.025);
 }
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill,
@@ -9732,6 +9737,19 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
         inset 0 0 0 1px color-mix(in srgb, var(--nn-ios-toolbar-glass-highlight) 80%, transparent),
         var(--nn-ios-toolbar-glass-rim);
     mask-image: linear-gradient(#000000 10%, transparent 45% 55%, #000000 90%);
+}
+
+/* Fade the dark outline out completely at the top and bottom so the highlight meets the pane directly. */
+.theme-dark
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
+    :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before {
+    mask-image: linear-gradient(transparent 3%, #000000 40% 60%, transparent 97%);
+}
+
+.theme-dark
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars
+    :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::after {
+    mask-image: linear-gradient(#000000, rgba(0, 0, 0, 0.4) 7%, transparent 40% 60%, rgba(0, 0, 0, 0.4) 93%, #000000);
 }
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill > .nn-mobile-toolbar-button,
