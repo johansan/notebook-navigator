@@ -2752,37 +2752,13 @@ export const STRINGS_NL = {
                 coffeeButton: '☕️ Koop me een koffie'
             },
             markdownPointBanner: {
-                heading: 'Maak je presentaties?',
                 atTop: {
                     name: 'MarkdownPoint-banner bovenaan de instellingen tonen',
                     desc: 'Schakel uit om de banner onder de instellingen te tonen.'
                 },
-                messages: [
-                    { headline: 'Schrijf je slides in Obsidian.', subtext: 'Daarna opmaken en animeren in MarkdownPoint.' },
-                    { headline: 'Mooie presentaties, gratis.', subtext: 'Geen abonnement, geen reclame. Gewoon gratis.' },
-                    { headline: 'Elke presentatie is een lokale map.', subtext: 'Alles wat je maakt is van jou.' },
-                    { headline: 'Animeer zoals in Apple Motion.', subtext: 'Met keyframes, paden en morphs.' },
-                    { headline: 'Gebruik 3D-modellen in je slides.', subtext: 'Importeer GLB of glTF, of genereer met Meshy.' },
-                    { headline: 'Bewerk samen in Dropbox of OneDrive.', subtext: 'Realtime met cursors en reacties.' },
-                    { headline: 'Zie alle slidetekst op één plek.', subtext: 'Open View > Outline en bewerk de Markdown direct.' },
-                    { headline: 'Snapfunctie die gewoon werkt.', subtext: 'Uitlijnen op afstand, grootte en hoek.' },
-                    { headline: 'Exporteer presentaties als 4K-video’s.', subtext: 'Met animaties, geluiden en muziek.' },
-                    { headline: '3D-personages die lopen en rennen.', subtext: 'Animeer elk object met de ingebouwde Agent.' },
-                    { headline: 'Markeer met ==isgelijktekens==.', subtext: '**Vet** en *cursief* werken ook prima.' },
-                    {
-                        headline: 'Grafieken en tabellen geheel ondersteund.',
-                        subtext: 'Kolommen, staven, lijnen, cirkeldiagrammen en meer.'
-                    },
-                    { headline: 'Deel presentaties als webpagina’s.', subtext: 'Publiceer ze met een gratis account.' },
-                    { headline: 'Geavanceerd 3D-licht zoals in Blender.', subtext: 'Punt-, richtings-, spot- en vlaklicht.' },
-                    { headline: 'Beheer je presentaties in Git.', subtext: 'Een presentatie is een MD- en een JSON-bestand.' },
-                    { headline: 'Focus op de inhoud zonder afleiding.', subtext: 'Bewerken in Obsidian, opmaken in MarkdownPoint.' },
-                    { headline: 'Geavanceerde thema-ondersteuning.', subtext: 'Maak er zelf een of blader door de online galerij.' },
-                    { headline: 'Ingebouwde fysica voor starre lichamen.', subtext: 'Breng je 3D-scènes tot leven.' },
-                    { headline: 'Geavanceerde vormbewerkingen.', subtext: 'Vormen verenigen, aftrekken, snijden of uitsluiten.' },
-                    { headline: 'Code, LaTeX en Mermaid ondersteund.', subtext: 'Alles wat je van een Markdown-editor verwacht.' },
-                    { headline: 'Gratis voor privé en zakelijk gebruik.', subtext: 'Beschikbaar voor Linux, Mac en Windows.' }
-                ]
+                greeting: 'Hoi, ik ben Johan 👋',
+                notes: 'Ik maakte Notebook Navigator voor mijn notities.',
+                slides: 'Daarna maakte ik {app} voor mijn dia’s. Het is gratis.'
             },
             checkForNewVersionOnStart: {
                 name: 'Controleren op nieuwe versie bij opstarten',

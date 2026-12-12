@@ -2751,34 +2751,13 @@ export const STRINGS_PL = {
                 coffeeButton: '☕️ Postaw kawę'
             },
             markdownPointBanner: {
-                heading: 'Tworzysz prezentacje?',
                 atTop: {
                     name: 'Pokazuj baner MarkdownPoint na górze ustawień',
                     desc: 'Wyłącz, aby pokazywać baner pod ustawieniami.'
                 },
-                messages: [
-                    { headline: 'Pisz slajdy w Obsidian.', subtext: 'Potem układaj i animuj w MarkdownPoint.' },
-                    { headline: 'Piękne prezentacje za darmo.', subtext: 'Bez abonamentu, bez reklam. Po prostu za darmo.' },
-                    { headline: 'Każda prezentacja to lokalny folder.', subtext: 'Wszystko, co tworzysz, jest twoje.' },
-                    { headline: 'Animuj jak w Apple Motion.', subtext: 'Z klatkami kluczowymi, ścieżkami i morfingiem.' },
-                    { headline: 'Używaj modeli 3D na slajdach.', subtext: 'Importuj GLB lub glTF albo generuj w Meshy.' },
-                    { headline: 'Edytuj wspólnie w Dropbox lub OneDrive.', subtext: 'Na żywo z kursorami i komentarzami.' },
-                    { headline: 'Cały tekst slajdów w jednym miejscu.', subtext: 'W „View › Outline” edytuj Markdown bezpośrednio.' },
-                    { headline: 'Przyciąganie, które po prostu działa.', subtext: 'Wyrównuj według odstępów, rozmiaru i kąta.' },
-                    { headline: 'Eksportuj prezentacje jako wideo 4K.', subtext: 'Z animacjami, dźwiękami i muzyką.' },
-                    { headline: 'Postacie 3D, które chodzą i biegają.', subtext: 'Animuj dowolny obiekt z wbudowanym Agentem.' },
-                    { headline: 'Wyróżniaj słowa ==znakami równości==.', subtext: '**Pogrubienie** i *kursywa* też działają dobrze.' },
-                    { headline: 'Pełna obsługa wykresów i tabel.', subtext: 'Kolumny, słupki, linie, wykresy kołowe i inne.' },
-                    { headline: 'Udostępnij prezentacje jako strony WWW.', subtext: 'Opublikuj je z darmowym kontem.' },
-                    { headline: 'Zaawansowane światło 3D jak z Blendera.', subtext: 'Punktowe, kierunkowe, stożkowe i obszarowe.' },
-                    { headline: 'Śledź zmiany prezentacji w Git.', subtext: 'Prezentacja to plik MD i plik JSON.' },
-                    { headline: 'Skup się na treści bez rozpraszaczy.', subtext: 'Edytuj w Obsidian, układaj w MarkdownPoint.' },
-                    { headline: 'Zaawansowana obsługa motywów.', subtext: 'Stwórz własny albo przeglądaj galerię online.' },
-                    { headline: 'Wbudowana fizyka brył sztywnych.', subtext: 'Ożyw swoje sceny 3D.' },
-                    { headline: 'Zaawansowane operacje na kształtach.', subtext: 'Suma, różnica, część wspólna lub wykluczenie.' },
-                    { headline: 'Obsługa kodu, LaTeX i Mermaid.', subtext: 'Wszystko, czego oczekujesz od edytora Markdown.' },
-                    { headline: 'Darmowy w domu i w pracy.', subtext: 'Dostępny na Linux, Mac i Windows.' }
-                ]
+                greeting: 'Cześć, jestem Johan 👋',
+                notes: 'Do swoich notatek stworzyłem Notebook Navigator.',
+                slides: 'Potem stworzyłem {app} do slajdów. To darmowa aplikacja.'
             },
             checkForNewVersionOnStart: {
                 name: 'Sprawdź nową wersję podczas uruchamiania',

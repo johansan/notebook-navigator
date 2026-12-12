@@ -2737,34 +2737,13 @@ export const STRINGS_KO = {
                 coffeeButton: '☕️ 커피 한 잔 사주기'
             },
             markdownPointBanner: {
-                heading: '프레젠테이션을 만드시나요?',
                 atTop: {
                     name: 'MarkdownPoint 배너를 설정 맨 위에 표시',
                     desc: '배너를 설정 아래에 표시하려면 끄세요.'
                 },
-                messages: [
-                    { headline: '슬라이드를 Obsidian에서 쓰세요.', subtext: '그 후 MarkdownPoint에서 배치하고 애니메이션하세요.' },
-                    { headline: '아름다운 프레젠테이션을 무료로.', subtext: '구독도 광고도 없습니다. 그냥 무료입니다.' },
-                    { headline: '프레젠테이션은 컴퓨터 속 폴더 하나입니다.', subtext: '만든 것은 모두 본인의 것입니다.' },
-                    { headline: 'Apple Motion에서처럼 애니메이션하세요.', subtext: '키프레임, 패스, 모프로.' },
-                    { headline: '슬라이드에서 3D 모델을 사용하세요.', subtext: 'GLB나 glTF를 가져오거나 Meshy로 생성하세요.' },
-                    { headline: 'Dropbox나 OneDrive에서 함께 편집하세요.', subtext: '포인터와 주석이 보이는 실시간 편집.' },
-                    { headline: '모든 슬라이드의 글을 한곳에서 보세요.', subtext: '‘보기 › 개요’를 선택하고 Markdown을 직접 편집하세요.' },
-                    { headline: '제대로 작동하는 스냅.', subtext: '간격, 크기, 각도에 맞춰 정렬됩니다.' },
-                    { headline: '프레젠테이션을 4K 동영상으로 내보내세요.', subtext: '애니메이션, 사운드, 음악과 함께.' },
-                    { headline: '걷고 달릴 수 있는 3D 캐릭터.', subtext: '내장 에이전트로 어떤 대상체든 애니메이션하세요.' },
-                    { headline: '==등호==로 감싸면 하이라이트됩니다.', subtext: '**볼드체**와 *이탤릭체*도 잘 됩니다.' },
-                    { headline: '차트와 표 완벽 지원.', subtext: '세로형 막대, 가로형 막대, 선, 원형 차트 등.' },
-                    { headline: '프레젠테이션을 웹 페이지로 공유하세요.', subtext: '무료 계정으로 게시하세요.' },
-                    { headline: 'Blender 같은 고급 3D 조명.', subtext: '포인트, 디렉셔널, 스폿, 영역 조명.' },
-                    { headline: '프레젠테이션을 Git으로 관리하세요.', subtext: '프레젠테이션은 MD 파일과 JSON 파일입니다.' },
-                    { headline: '방해 없이 내용에 집중하세요.', subtext: '편집은 Obsidian에서, 배치는 MarkdownPoint에서.' },
-                    { headline: '고급 테마 지원.', subtext: '직접 만들거나 온라인 갤러리를 둘러보세요.' },
-                    { headline: '강체 물리 내장.', subtext: '3D 장면이 살아 움직이게 하세요.' },
-                    { headline: '고급 도형 연산.', subtext: '도형 합치기, 빼기, 교차 또는 제외.' },
-                    { headline: '코드, LaTeX, Mermaid 지원.', subtext: 'Markdown 편집기에 기대하는 모든 것.' },
-                    { headline: '개인용과 상업용 모두 무료입니다.', subtext: 'Linux, Mac 및 Windows에서 사용할 수 있습니다.' }
-                ]
+                greeting: '안녕하세요, Johan입니다 👋',
+                notes: '제 노트를 정리하려고 Notebook Navigator를 만들었어요.',
+                slides: '그다음엔 슬라이드용으로 {app}를 만들었어요. 무료예요.'
             },
             checkForNewVersionOnStart: {
                 name: '시작 시 새 버전 확인',

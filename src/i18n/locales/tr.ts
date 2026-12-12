@@ -2742,34 +2742,13 @@ export const STRINGS_TR = {
                 coffeeButton: '☕️ Bana bir kahve ısmarla'
             },
             markdownPointBanner: {
-                heading: 'Sunum mu hazırlıyorsunuz?',
                 atTop: {
                     name: 'MarkdownPoint afişini ayarların en üstünde göster',
                     desc: 'Afişi ayarların altında göstermek için kapatın.'
                 },
-                messages: [
-                    { headline: "Slaytlarınızı Obsidian'da yazın.", subtext: "Sonra MarkdownPoint'te yerleştirip canlandırın." },
-                    { headline: 'Güzel sunumlar, ücretsiz.', subtext: 'Abonelik yok, reklam yok. Tamamen ücretsiz.' },
-                    { headline: 'Her sunum bilgisayarınızda bir klasördür.', subtext: 'Oluşturduğunuz her şey sizindir.' },
-                    { headline: "Apple Motion'daki gibi canlandırın.", subtext: 'Anahtar kareler, yollar ve dönüşümlerle.' },
-                    { headline: 'Slaytlarınızda 3D modeller kullanın.', subtext: 'GLB veya glTF içe aktarın ya da Meshy ile oluşturun.' },
-                    { headline: "Dropbox veya OneDrive'da birlikte çalışın.", subtext: 'Gerçek zamanlı, işaretçiler ve yorumlarla.' },
-                    { headline: 'Tüm slaytların metnini tek yerde görün.', subtext: "View > Outline'da doğrudan Markdown düzenleyin." },
-                    { headline: 'Sorunsuz çalışan yaslama.', subtext: 'Aralık, boyut ve açıya göre hizalayın.' },
-                    { headline: 'Sunumları 4K video olarak dışa aktarın.', subtext: 'Animasyonlar, sesler ve müzikle.' },
-                    { headline: 'Yürüyüp koşabilen 3D karakterler.', subtext: 'Yerleşik Agent ile istediğiniz nesneyi canlandırın.' },
-                    { headline: '==Eşittir işaretleriyle== vurgulayın.', subtext: '**Kalın** ve *italik* de gayet iyi çalışır.' },
-                    { headline: 'Grafik ve tablolar için tam destek.', subtext: 'Sütun, çubuk, çizgi, pasta grafikler ve daha fazlası.' },
-                    { headline: 'Sunumları web sayfası olarak paylaşın.', subtext: 'Ücretsiz bir hesapla yayınlayın.' },
-                    { headline: 'Blender gibi gelişmiş 3D ışıklandırma.', subtext: 'Nokta, yönlü, spot ve alan ışıkları.' },
-                    { headline: "Sunumlarınızı Git'te takip edin.", subtext: 'Bir sunum, bir MD dosyası ve bir JSON dosyasıdır.' },
-                    { headline: 'Dikkatiniz dağılmadan içeriğe odaklanın.', subtext: "Obsidian'da yazın, MarkdownPoint'te yerleştirin." },
-                    { headline: 'Gelişmiş tema desteği.', subtext: 'Kendi temanızı yapın veya çevrimiçi galeriye göz atın.' },
-                    { headline: 'Yerleşik katı cisim fiziği.', subtext: '3D sahnelerinize hayat verin.' },
-                    { headline: 'Gelişmiş şekil işlemleri.', subtext: 'Birleştirin, çıkarın, kesiştirin veya hariç tutun.' },
-                    { headline: 'Kod, LaTeX ve Mermaid desteği.', subtext: 'Bir Markdown editöründen beklediğiniz her şey.' },
-                    { headline: 'Kişisel ve ticari kullanım için ücretsiz.', subtext: 'Linux, Mac ve Windows için mevcut.' }
-                ]
+                greeting: 'Merhaba, ben Johan 👋',
+                notes: 'Notlarım için Notebook Navigator’ı yaptım.',
+                slides: 'Sonra slaytlarım için {app}’i yaptım. Ücretsiz.'
             },
             checkForNewVersionOnStart: {
                 name: 'Başlangıçta yeni sürüm kontrolü',

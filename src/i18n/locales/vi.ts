@@ -2741,34 +2741,13 @@ export const STRINGS_VI = {
                 coffeeButton: '☕️ Mua cho tôi một ly cà phê'
             },
             markdownPointBanner: {
-                heading: 'Bạn có làm bài thuyết trình không?',
                 atTop: {
                     name: 'Hiện banner MarkdownPoint ở đầu phần cài đặt',
                     desc: 'Tắt để hiện banner bên dưới phần cài đặt.'
                 },
-                messages: [
-                    { headline: 'Viết slide trong Obsidian.', subtext: 'Rồi dàn trang và tạo chuyển động ở MarkdownPoint.' },
-                    { headline: 'Bài thuyết trình đẹp, miễn phí.', subtext: 'Không thuê bao, không quảng cáo. Miễn phí thôi.' },
-                    { headline: 'Mỗi bài thuyết trình là thư mục trên máy.', subtext: 'Mọi thứ bạn tạo ra đều thuộc về bạn.' },
-                    { headline: 'Tạo chuyển động như trong Apple Motion.', subtext: 'Với keyframe, path và morph.' },
-                    { headline: 'Dùng mô hình 3D trong slide.', subtext: 'Nhập GLB hoặc glTF, hoặc tạo bằng Meshy.' },
-                    { headline: 'Cùng sửa trong Dropbox hoặc OneDrive.', subtext: 'Thời gian thực, kèm con trỏ và bình luận.' },
-                    { headline: 'Xem chữ của mọi slide ở một chỗ.', subtext: 'Chọn “View › Outline” và sửa Markdown trực tiếp.' },
-                    { headline: 'Bắt dính hoạt động trơn tru.', subtext: 'Căn theo khoảng cách, kích thước và góc.' },
-                    { headline: 'Xuất bài thuyết trình thành video 4K.', subtext: 'Kèm chuyển động, âm thanh và nhạc.' },
-                    { headline: 'Nhân vật 3D biết đi và chạy.', subtext: 'Agent có sẵn tạo chuyển động cho mọi đối tượng.' },
-                    { headline: 'Tô sáng chữ bằng ==dấu bằng==.', subtext: '**Đậm** và *nghiêng* cũng dùng tốt.' },
-                    { headline: 'Hỗ trợ đầy đủ biểu đồ và bảng.', subtext: 'Cột, thanh, đường, biểu đồ tròn và nhiều loại khác.' },
-                    { headline: 'Chia sẻ bài thuyết trình thành trang web.', subtext: 'Đăng bằng tài khoản miễn phí.' },
-                    { headline: 'Ánh sáng 3D nâng cao như trong Blender.', subtext: 'Đèn điểm, định hướng, spot và vùng.' },
-                    { headline: 'Theo dõi bài thuyết trình trong Git.', subtext: 'Bài thuyết trình là một tệp MD và một tệp JSON.' },
-                    { headline: 'Tập trung vào nội dung, không phân tâm.', subtext: 'Sửa trong Obsidian, sắp xếp trong MarkdownPoint.' },
-                    { headline: 'Hỗ trợ chủ đề nâng cao.', subtext: 'Tự tạo chủ đề hoặc duyệt thư viện trực tuyến.' },
-                    { headline: 'Vật lý vật rắn tích hợp sẵn.', subtext: 'Làm cảnh 3D của bạn sống động.' },
-                    { headline: 'Phép toán hình nâng cao.', subtext: 'Hợp, trừ, giao hoặc loại trừ hình.' },
-                    { headline: 'Hỗ trợ code, LaTeX và Mermaid.', subtext: 'Mọi thứ bạn mong đợi ở trình soạn thảo Markdown.' },
-                    { headline: 'Miễn phí cho cá nhân và thương mại.', subtext: 'Có bản cho Linux, Mac và Windows.' }
-                ]
+                greeting: 'Chào bạn, mình là Johan 👋',
+                notes: 'Mình tạo Notebook Navigator để ghi chép.',
+                slides: 'Sau đó mình tạo {app} để làm slide. Ứng dụng này miễn phí.'
             },
             checkForNewVersionOnStart: {
                 name: 'Kiểm tra phiên bản mới khi khởi động',

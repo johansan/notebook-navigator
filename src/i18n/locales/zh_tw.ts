@@ -2727,34 +2727,13 @@ export const STRINGS_ZH_TW = {
                 coffeeButton: '☕️ 請我喝咖啡'
             },
             markdownPointBanner: {
-                heading: '您在做簡報嗎？',
                 atTop: {
                     name: '在設定頂端顯示 MarkdownPoint 橫幅',
                     desc: '關閉後，橫幅會顯示在設定下方。'
                 },
-                messages: [
-                    { headline: '在 Obsidian 裡寫投影片。', subtext: '再到 MarkdownPoint 排版和做動畫。' },
-                    { headline: '免費做出漂亮的簡報。', subtext: '沒有訂閱，沒有廣告。就是免費。' },
-                    { headline: '每份簡報都是一個本機資料夾。', subtext: '你建立的一切都屬於你。' },
-                    { headline: '像在 Apple Motion 裡一樣做動畫。', subtext: '用關鍵影格、路徑和變形。' },
-                    { headline: '在投影片裡使用 3D 模型。', subtext: '匯入 GLB 或 glTF，或用 Meshy 產生。' },
-                    { headline: '在 Dropbox 或 OneDrive 裡一起編輯。', subtext: '即時看到指標和留言。' },
-                    { headline: '在同一處檢視每張投影片的文字。', subtext: '選擇「View › Outline」，直接編輯 Markdown。' },
-                    { headline: '就是好用的貼齊功能。', subtext: '依間距、尺寸和角度對齊。' },
-                    { headline: '把簡報匯出成 4K 影片。', subtext: '包含動畫、音效和音樂。' },
-                    { headline: '會走路、會跑步的 3D 角色。', subtext: '用內建的 Agent 為任何物件加上動畫。' },
-                    { headline: '用 ==等號== 包住文字就能醒目提示。', subtext: '**粗體** 和 *斜體* 也沒問題。' },
-                    { headline: '完整支援圖表和表格。', subtext: '直條圖、橫條圖、折線圖、圓形圖等等。' },
-                    { headline: '把簡報分享成網頁。', subtext: '用免費帳號發布。' },
-                    { headline: '像 Blender 一樣的進階 3D 打光。', subtext: '點光、平行光、聚光和面光。' },
-                    { headline: '用 Git 管理你的簡報。', subtext: '簡報就是一個 MD 檔和一個 JSON 檔。' },
-                    { headline: '專注於內容，不受干擾。', subtext: '在 Obsidian 編輯，到 MarkdownPoint 編排。' },
-                    { headline: '進階主題支援。', subtext: '自己製作，或瀏覽線上藝廊。' },
-                    { headline: '內建剛體物理。', subtext: '讓你的 3D 場景活起來。' },
-                    { headline: '進階形狀運算。', subtext: '聯集、減去、交集或排除形狀。' },
-                    { headline: '支援程式碼、LaTeX 和 Mermaid。', subtext: 'Markdown 編輯器該有的都有。' },
-                    { headline: '個人和商業用途都免費。', subtext: '提供 Linux、Mac 和 Windows 版。' }
-                ]
+                greeting: '嗨，我是 Johan 👋',
+                notes: '我為自己的筆記做了 Notebook Navigator。',
+                slides: '後來又為了做投影片開發了 {app}。它是免費的。'
             },
             checkForNewVersionOnStart: {
                 name: '啟動時檢查新版本',

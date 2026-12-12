@@ -2755,40 +2755,13 @@ export const STRINGS_FR = {
                 coffeeButton: '☕️ Offrez-moi un café'
             },
             markdownPointBanner: {
-                heading: 'Vous créez des présentations ?',
                 atTop: {
                     name: 'Afficher la bannière MarkdownPoint en haut des paramètres',
                     desc: 'Désactivez pour afficher la bannière sous les paramètres.'
                 },
-                messages: [
-                    { headline: 'Écrivez vos diapos dans Obsidian.', subtext: 'Puis mettez en page et animez dans MarkdownPoint.' },
-                    { headline: 'De belles présentations, gratuitement.', subtext: 'Ni abonnement ni pub. Tout simplement gratuit.' },
-                    { headline: 'Chaque présentation est un dossier local.', subtext: 'Tout ce que vous créez vous appartient.' },
-                    { headline: 'Animez comme dans Apple Motion.', subtext: 'Avec images clés, tracés et morphs.' },
-                    { headline: 'Utilisez des modèles 3D dans vos diapos.', subtext: 'Importez un GLB ou glTF, ou générez avec Meshy.' },
-                    { headline: 'Collaborez dans Dropbox ou OneDrive.', subtext: 'En temps réel, avec pointeurs et commentaires.' },
-                    {
-                        headline: 'Voyez tout le texte en un seul endroit.',
-                        subtext: 'Dans la structure, modifiez directement le Markdown.'
-                    },
-                    { headline: 'Un magnétisme qui marche tout seul.', subtext: 'Alignez par espacement, taille et angle.' },
-                    { headline: 'Exportez vos présentations en vidéo 4K.', subtext: 'Avec animations, sons et musique.' },
-                    { headline: 'Personnages 3D qui marchent et courent.', subtext: 'Animez tout objet avec Agent, intégré à l’app.' },
-                    { headline: 'Surlignez avec des ==signes égal==.', subtext: '**Gras** et *italique* fonctionnent aussi.' },
-                    {
-                        headline: 'Graphiques et tableaux entièrement gérés.',
-                        subtext: 'Colonnes, barres, courbes, secteurs et plus encore.'
-                    },
-                    { headline: 'Partagez vos présentations en pages web.', subtext: 'Publiez-les avec un compte gratuit.' },
-                    { headline: 'Éclairage 3D avancé comme dans Blender.', subtext: 'Lumières point, directionnelle, spot et surface.' },
-                    { headline: 'Versionnez vos présentations avec Git.', subtext: 'Une présentation est un fichier MD et un JSON.' },
-                    { headline: 'Restez concentré sur le contenu.', subtext: 'Obsidian pour écrire, MarkdownPoint pour agencer.' },
-                    { headline: 'Prise en charge avancée des thèmes.', subtext: 'Créez le vôtre ou parcourez la galerie en ligne.' },
-                    { headline: 'Physique des corps rigides intégrée.', subtext: 'Donnez vie à vos scènes 3D.' },
-                    { headline: 'Opérations avancées sur les figures.', subtext: 'Unir, soustraire, croiser ou exclure des figures.' },
-                    { headline: 'Code, LaTeX et Mermaid pris en charge.', subtext: 'Tout ce que vous attendez d’un éditeur Markdown.' },
-                    { headline: 'Gratuit pour un usage perso et pro.', subtext: 'Disponible pour Linux, Mac et Windows.' }
-                ]
+                greeting: 'Salut, moi c’est Johan 👋',
+                notes: 'J’ai créé Notebook Navigator pour mes notes.',
+                slides: 'Puis j’ai créé {app} pour mes diapos. C’est gratuit.'
             },
             checkForNewVersionOnStart: {
                 name: 'Vérifier les nouvelles versions au démarrage',

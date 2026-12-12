@@ -22,7 +22,7 @@ import type NotebookNavigatorPlugin from './main';
 import { TIMEOUTS } from './types/obsidian-extended';
 import type { DebouncedTextAreaSettingOptions, SettingsTabContext, SettingDescription } from './settings/tabs/SettingsTabContext';
 import { createStartResourcesSettingDefinitions } from './settings/tabs/StartResourcesSection';
-import { advanceMarkdownPointBanner, createMarkdownPointBannerDefinitions } from './settings/markdownPointBanner';
+import { createMarkdownPointBannerDefinitions } from './settings/markdownPointBanner';
 import { createVaultSetupSettingDefinitions } from './settings/tabs/VaultSetupSection';
 import { runAsyncAction } from './utils/async';
 import { NOTEBOOK_NAVIGATOR_ICON_ID } from './constants/notebookNavigatorIcon';
@@ -62,8 +62,6 @@ export class NotebookNavigatorSettingTab extends PluginSettingTab {
     private readonly diagnosticsController: SettingsDiagnosticsController;
     private settingsRenderContainerEl: HTMLElement | null = null;
     private settingsRenderCleanupCallbacks: (() => void)[] = [];
-    // MarkdownPoint banner position for this settings open; hide() clears it so the next open moves on
-    private markdownPointBannerPosition: number | null = null;
     // Registered settings tab that Obsidian renders native setting definitions on.
     // Obsidian stores rendered definition state on that tab, so DOM-state refreshes must run on it.
     private nativeSettingsHost: PluginSettingTab | null = null;
@@ -244,16 +242,15 @@ export class NotebookNavigatorSettingTab extends PluginSettingTab {
         // Native settings index: the MarkdownPoint banner at the top, vault controls, page links, the banner further
         // down when the Advanced setting moves it there, then informational resources.
         const isBannerAtTop = () => this.plugin.settings.showMarkdownPointBannerAtTop;
-        const getBannerPosition = () => this.getMarkdownPointBannerPosition();
         const items: SettingDefinitionItem[] = [
-            ...createMarkdownPointBannerDefinitions('top', isBannerAtTop, getBannerPosition),
+            ...createMarkdownPointBannerDefinitions('top', isBannerAtTop),
             ...createVaultSetupSettingDefinitions(context),
             ...SETTINGS_PAGE_GROUP_DEFINITIONS.map(group => ({
                 type: 'group' as const,
                 heading: group.getHeading(),
                 items: group.items.map(tabId => this.createNativeSettingsPageDefinition(tabId))
             })),
-            ...createMarkdownPointBannerDefinitions('below', isBannerAtTop, getBannerPosition),
+            ...createMarkdownPointBannerDefinitions('below', isBannerAtTop),
             ...createStartResourcesSettingDefinitions(context)
         ];
 
@@ -379,12 +376,6 @@ export class NotebookNavigatorSettingTab extends PluginSettingTab {
         this.resetRenderedSettingsState();
     }
 
-    /** Re-renders within one settings open keep the banner the same; it moves on once per open. */
-    private getMarkdownPointBannerPosition(): number {
-        this.markdownPointBannerPosition ??= advanceMarkdownPointBanner();
-        return this.markdownPointBannerPosition;
-    }
-
     private prepareNativeSettingsIndexRender(): void {
         this.ensureSettingsUpdateListener();
         this.settingsRenderContainerEl = this.containerEl;
@@ -479,7 +470,6 @@ export class NotebookNavigatorSettingTab extends PluginSettingTab {
 
         // Clear references and state
         this.tabSettingsUpdateListeners.clear();
-        this.markdownPointBannerPosition = null;
         this.settingsRenderContainerEl?.removeClass('nn-settings-tab-root');
         this.settingsRenderContainerEl = null;
         this.containerEl.removeClass('nn-settings-tab-root');

@@ -4,7 +4,7 @@
    MarkdownPoint banner at the top of the settings start page
    ======================================================================== */
 
-/* Both settings pages render the banner as the only row of its own group, without the group's frame */
+/* The banner is the only row in its group and draws its own frame. */
 .setting-group.nn-markdownpoint-group > .setting-items {
     padding: 0;
     border: none;
@@ -26,324 +26,174 @@
     display: none;
 }
 
-/* The design's own colors are set inline (canvas, surface, text, muted, accent), so the banner
-   looks the same in light and dark themes. Mandarin is MarkdownPoint's brand color. */
 .nn-markdownpoint-banner {
-    --nn-markdownpoint-mandarin-500: #fa7b26;
-    --nn-markdownpoint-mandarin-600: #f2641f;
-    --nn-markdownpoint-point: var(--nn-markdownpoint-mandarin-600);
+    --nn-markdownpoint-paper: linear-gradient(112deg, #f1ebff, #fffbfb 43%, #fff5eb);
+    --nn-markdownpoint-heading: #221c2a;
+    --nn-markdownpoint-text: #554b5d;
+    --nn-markdownpoint-brand: #aa370b;
     --nn-markdownpoint-edge: rgba(0, 0, 0, 0.08);
-    --nn-markdownpoint-drop: rgba(40, 30, 20, 0.28);
     container-type: inline-size;
 }
 
-/* The row holds a light and a dark banner with the same message; only the one for Obsidian's current
-   theme shows, so switching between light and dark swaps the design while settings are open.
-   display: none also takes the other banner out of the tab order and the accessibility tree. */
-.theme-dark .nn-markdownpoint-banner:not(.nn-markdownpoint-banner-dark),
-.theme-light .nn-markdownpoint-banner-dark {
-    display: none;
-}
-
-.nn-markdownpoint-banner-dark {
-    --nn-markdownpoint-point: var(--nn-markdownpoint-mandarin-500);
+.theme-dark .nn-markdownpoint-banner {
+    --nn-markdownpoint-paper: linear-gradient(113deg, #332947, #292631 46%, #332a27);
+    --nn-markdownpoint-heading: #faf6ff;
+    --nn-markdownpoint-text: #e0d9e7;
+    --nn-markdownpoint-brand: #ffa36f;
     --nn-markdownpoint-edge: rgba(255, 255, 255, 0.1);
-    --nn-markdownpoint-drop: rgba(0, 0, 0, 0.55);
 }
 
-/* A shade off the slide's canvas, so the slide reads as an object lying on it. The corners follow
-   Obsidian's settings cards, which are rounder on mobile and drawn as a superellipse on macOS. The file,
-   the slide and the text sit together as one group, centered with equal space on both sides. */
-.nn-markdownpoint-strip {
+a.nn-markdownpoint-strip {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 28px;
-    min-height: 80px;
-    padding-inline: 16px;
-    overflow: hidden;
+    gap: 23px;
+    min-height: 96px;
+    padding: 13px 22px 14px;
+    padding-inline-end: 39px;
     border-radius: var(--setting-items-radius);
     corner-shape: var(--corner-shape);
-    background: color-mix(in srgb, var(--nn-markdownpoint-canvas) 93%, var(--nn-markdownpoint-text));
+    background: var(--nn-markdownpoint-paper);
     box-shadow: inset 0 0 0 1px var(--nn-markdownpoint-edge);
     color: var(--nn-markdownpoint-text);
     font-family: var(--font-interface);
+    line-height: 1.45;
+    text-decoration: none;
     cursor: pointer;
 }
 
-/* Tinted under a mouse pointer only, so a tap on a touch screen leaves no tint behind */
-@media (hover: hover) {
-    .nn-markdownpoint-strip:hover {
-        background: color-mix(in srgb, var(--nn-markdownpoint-canvas) 89%, var(--nn-markdownpoint-text));
-    }
+a.nn-markdownpoint-strip:hover {
+    color: var(--nn-markdownpoint-text);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 2px rgba(166, 138, 210, 0.6);
 }
 
 .nn-markdownpoint-strip:focus-visible {
     outline: 2px solid var(--interactive-accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
 }
 
-/* The Markdown file, tucked behind the slide it makes */
 .nn-markdownpoint-visual {
     position: relative;
     flex: none;
-    align-self: stretch;
-    width: 226px;
-}
-
-.nn-markdownpoint-file {
-    position: absolute;
-    inset-inline-start: 0;
-    top: 9px;
-    width: 150px;
+    width: 109px;
     height: 66px;
-    padding: 6px 8px 0;
-    overflow: hidden;
-    border-radius: 5px;
-    background: var(--nn-markdownpoint-surface);
-    box-shadow:
-        0 0 0 1px var(--nn-markdownpoint-edge),
-        0 4px 12px -6px var(--nn-markdownpoint-drop);
-    color: var(--nn-markdownpoint-muted);
-    transform: rotate(-2deg);
 }
 
-.nn-markdownpoint-file-name {
-    margin-bottom: 3px;
-    font-size: 8px;
-    font-weight: var(--font-semibold);
-    letter-spacing: 0.02em;
-    opacity: 0.7;
+.nn-markdownpoint-visual img {
+    position: absolute;
+    filter: drop-shadow(0 3px 4px rgba(34, 18, 73, 0.15));
 }
 
-/* Lines wrap where the slide starts to cover the card */
-.nn-markdownpoint-file-text {
-    width: 90px;
-    font-family: var(--font-monospace);
-    font-size: 8px;
-    line-height: 1.45;
-    white-space: pre-wrap;
+.nn-markdownpoint-notebook {
+    top: 0;
+    left: 1px;
+    width: 60px;
+    transform: rotate(-11deg);
+}
+
+.nn-markdownpoint-app {
+    right: 4px;
+    bottom: -1px;
+    width: 58px;
+    transform: rotate(9deg);
+}
+
+.nn-markdownpoint-visual::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 21px;
+    height: 21px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23eb752f' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M3 9 5 2M8 13l7-7m-2 12 8-2'/%3E%3C/svg%3E")
+        no-repeat;
+}
+
+.nn-markdownpoint-copy {
+    min-width: 0;
+    font-size: 14px;
+    letter-spacing: -0.01em;
     overflow-wrap: anywhere;
 }
 
-/* Markdown marks at reduced strength, as MarkdownPoint draws them */
-.nn-markdownpoint-mark {
-    color: var(--nn-markdownpoint-mandarin-500);
-    opacity: 0.45;
+.nn-markdownpoint-greeting {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 16px;
+    font-weight: var(--font-bold);
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+    color: var(--nn-markdownpoint-heading);
 }
 
-.nn-markdownpoint-highlight {
-    color: var(--nn-markdownpoint-accent);
+.nn-markdownpoint-notes {
+    display: block;
+}
+
+.nn-markdownpoint-name {
+    position: relative;
+    display: inline-block;
+    color: var(--nn-markdownpoint-brand);
     font-weight: var(--font-bold);
 }
 
-.nn-markdownpoint-slide {
+.nn-markdownpoint-name::after {
+    content: '';
     position: absolute;
-    inset-inline-end: 0;
-    top: 50%;
-    display: block;
-    width: 128px;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 4px;
-    box-shadow:
-        0 0 0 1px var(--nn-markdownpoint-edge),
-        0 8px 18px -6px var(--nn-markdownpoint-drop);
-    transform: translateY(-50%);
+    left: -2%;
+    bottom: -3px;
+    width: 104%;
+    height: 7px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 111 7' preserveAspectRatio='none' stroke='%23f67a2d' fill='none' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5Q48 0 109 3.5Q85 3.6 68 6'/%3E%3C/svg%3E")
+        center / 100% 100% no-repeat;
 }
 
-/* Dark designs dim the file and the slide, which would otherwise stand out brighter than the
-   banner's own text */
-.nn-markdownpoint-banner-dark .nn-markdownpoint-file,
-.nn-markdownpoint-banner-dark .nn-markdownpoint-slide {
-    filter: brightness(0.65);
-}
-
-/* The three lines are centered on each other, and the column is only as wide as its widest line, so the
-   group centers as a whole. Their spacing is set per line rather than
-   with a gap, so the space from each line's baseline to the next line's capitals comes out equal (the
-   wordmark line is read by its text, not by the bird that reaches below it), and the padding puts as much
-   space above the wordmark as below the subtext's baseline. */
-.nn-markdownpoint-copy {
-    display: flex;
-    flex: 0 1 auto;
-    flex-direction: column;
-    align-items: center;
-    min-width: 0;
-    padding-block: 14px 10px;
-    text-align: center;
-}
-
-/* The wordmark and the link icon, always on one line so the banner keeps its height */
-.nn-markdownpoint-brand {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    max-width: 100%;
-    margin-bottom: 3px;
-}
-
-/* The wordmark keeps its own width instead of stretching across the column */
-.nn-markdownpoint-wordmark {
-    display: block;
-    flex: none;
-    width: auto;
-    height: 17px;
-}
-
-/* Obsidian sizes the icon's SVG from --icon-size and mirrors it in right-to-left languages */
 .nn-markdownpoint-link-icon {
-    --icon-size: 11px;
-    --icon-stroke: 2px;
+    --icon-size: 16px;
+    --icon-stroke: 1.75px;
+    position: absolute;
+    top: 15px;
+    inset-inline-end: 15px;
     display: flex;
-    flex: none;
-    margin-inline-start: 5px;
-    color: var(--nn-markdownpoint-muted);
+    opacity: 0.75;
 }
 
-/* Beside the file and slide, the headline and subtext shrink with the room they have instead of wrapping
-   onto a second line, which would make the banner taller. 286px is the strip's inline padding (32px), its
-   gap (28px) and the visual (226px). The divisors, 20.5em and 24.7em, are just over the widest headline and
-   subtext of any language in the system interface fonts (20.0em and 24.3em in Segoe UI), so every line fits
-   on one line. The line heights stay those of the full-size text, which keeps the height fixed. An
-   interface font wider than the divisors allow, such as Verdana, wraps instead of running into the slide.
-   The shrinking sizes are in the @supports block below, so iOS 15 keeps the fixed sizes. */
-.nn-markdownpoint-headline {
-    font-size: 15px;
-    font-weight: var(--font-bold);
-    line-height: calc(15px * 1.2);
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-}
-
-/* The point at the end of a headline is MarkdownPoint's signature mandarin */
-.nn-markdownpoint-point {
-    color: var(--nn-markdownpoint-point);
-}
-
-.nn-markdownpoint-subtext {
-    margin-top: 5px;
-    color: var(--nn-markdownpoint-muted);
-    font-size: 12px;
-    line-height: calc(12px * 1.35);
-    text-wrap: balance;
-}
-
-/* Obsidian's mobile apps set larger text throughout, so the banner's text grows with it. The spacing
-   below keeps the three lines evenly spaced at these sizes. */
-.is-mobile .nn-markdownpoint-brand {
-    margin-bottom: 4px;
-}
-
-.is-mobile .nn-markdownpoint-wordmark {
-    height: 20px;
-}
-
-.is-mobile .nn-markdownpoint-link-icon {
-    --icon-size: 13px;
-}
-
-.is-mobile .nn-markdownpoint-headline {
-    font-size: 18px;
-    line-height: calc(18px * 1.2);
-}
-
-.is-mobile .nn-markdownpoint-subtext {
-    margin-top: 4.5px;
-    font-size: 14px;
-    line-height: calc(14px * 1.35);
-}
-
-/* iOS 15's WebKit has no container units, so it skips this block and keeps the fixed sizes above. The block
-   comes after the fixed sizes so its own sizes win, and before the container queries so theirs win
-   in narrower panes. */
-@supports (width: 1cqi) {
-    .nn-markdownpoint-headline {
-        font-size: min(15px, (100cqi - 286px) / 20.5);
+/* Beside shorter lines the icons share the greeting row, leaving the full width for the two sentences. */
+@container (max-width: 530px) {
+    a.nn-markdownpoint-strip {
+        display: block;
+        padding: 14px 15px 16px;
     }
 
-    .nn-markdownpoint-subtext {
-        font-size: min(12px, (100cqi - 286px) / 24.7);
-    }
-
-    .is-mobile .nn-markdownpoint-headline {
-        font-size: min(18px, (100cqi - 286px) / 20.5);
-    }
-
-    .is-mobile .nn-markdownpoint-subtext {
-        font-size: min(14px, (100cqi - 286px) / 24.7);
-    }
-}
-
-/* Medium panes drop the file and keep the slide, which leaves the text 188px less than the banner's
-   width: the strip's inline padding, its gap and the slide (128px) */
-@container (max-width: 580px) {
     .nn-markdownpoint-visual {
-        width: 128px;
+        position: absolute;
+        top: 11px;
+        inset-inline-end: 13px;
+        transform: scale(0.48);
+        transform-origin: top right;
     }
 
-    .nn-markdownpoint-file {
+    .mod-rtl .nn-markdownpoint-visual {
+        transform-origin: top left;
+    }
+
+    .nn-markdownpoint-greeting {
+        padding-inline-end: 55px;
+        min-height: 22px;
+        margin-bottom: 12px;
+    }
+
+    .nn-markdownpoint-copy {
+        text-wrap: balance;
+    }
+
+    .nn-markdownpoint-notes {
+        display: inline;
+    }
+
+    .nn-markdownpoint-link-icon {
         display: none;
-    }
-
-    .nn-markdownpoint-headline {
-        font-size: min(15px, (100cqi - 188px) / 20.5);
-    }
-
-    .nn-markdownpoint-subtext {
-        font-size: min(12px, (100cqi - 188px) / 24.7);
-    }
-}
-
-/* Mobile text is larger, so tablets drop the file sooner */
-@container (max-width: 640px) {
-    .is-mobile .nn-markdownpoint-visual {
-        width: 128px;
-    }
-
-    .is-mobile .nn-markdownpoint-file {
-        display: none;
-    }
-
-    .is-mobile .nn-markdownpoint-headline {
-        font-size: min(18px, (100cqi - 188px) / 20.5);
-    }
-
-    .is-mobile .nn-markdownpoint-subtext {
-        font-size: min(14px, (100cqi - 188px) / 24.7);
-    }
-}
-
-/* Narrow panes, such as phones, drop the slide too and show only the three lines, each kept on one line,
-   so the banner has the same height as beside the slide at every width */
-@container (max-width: 480px) {
-    .nn-markdownpoint-visual {
-        display: none;
-    }
-
-    /* The text shrinks with the same divisors as beside the slide, with the whole banner but the strip's
-       inline padding (32px) as its room, and never wraps, since a second line would change the height */
-    .nn-markdownpoint-headline,
-    .nn-markdownpoint-subtext {
-        white-space: nowrap;
-    }
-
-    .nn-markdownpoint-headline {
-        font-size: min(15px, (100cqi - 32px) / 20.5);
-    }
-
-    .nn-markdownpoint-subtext {
-        font-size: min(12px, (100cqi - 32px) / 24.7);
-    }
-
-    .is-mobile .nn-markdownpoint-headline {
-        font-size: min(18px, (100cqi - 32px) / 20.5);
-    }
-
-    .is-mobile .nn-markdownpoint-subtext {
-        font-size: min(14px, (100cqi - 32px) / 24.7);
     }
 }

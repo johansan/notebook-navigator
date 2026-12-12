@@ -2752,40 +2752,13 @@ export const STRINGS_DE = {
                 coffeeButton: '☕️ Spendiere mir einen Kaffee'
             },
             markdownPointBanner: {
-                heading: 'Erstellst du Präsentationen?',
                 atTop: {
                     name: 'MarkdownPoint-Banner oben in den Einstellungen anzeigen',
                     desc: 'Deaktivieren, um das Banner unter den Einstellungen anzuzeigen.'
                 },
-                messages: [
-                    { headline: 'Schreib deine Folien in Obsidian.', subtext: 'Dann gestalte und animiere sie in MarkdownPoint.' },
-                    { headline: 'Schöne Präsentationen gratis.', subtext: 'Kein Abo, keine Werbung. Einfach gratis.' },
-                    { headline: 'Jede Präsentation ist ein lokaler Ordner.', subtext: 'Alles, was du erstellst, gehört dir.' },
-                    { headline: 'Animiere wie in Apple Motion.', subtext: 'Mit Keyframes, Pfaden und Morphs.' },
-                    { headline: 'Nutze 3D-Modelle auf deinen Folien.', subtext: 'Importiere GLB oder glTF, oder generiere mit Meshy.' },
-                    { headline: 'Bearbeite live in Dropbox oder OneDrive.', subtext: 'Mit Zeigern und Kommentaren der anderen.' },
-                    { headline: 'Sieh alle Folientexte an einem Ort.', subtext: 'Öffne die Gliederung, bearbeite Markdown direkt.' },
-                    { headline: 'Einrasten, das einfach funktioniert.', subtext: 'Ausrichten nach Abstand, Größe und Winkel.' },
-                    { headline: 'Exportiere Präsentationen als 4K-Videos.', subtext: 'Mit Animationen, Tönen und Musik.' },
-                    { headline: '3D-Figuren, die gehen und laufen können.', subtext: 'Animiere jedes Objekt mit dem eingebauten Agent.' },
-                    { headline: 'Markieren mit ==Gleichheitszeichen==.', subtext: '**Fett** und *kursiv* gehen auch.' },
-                    { headline: 'Diagramme und Tabellen voll unterstützt.', subtext: 'Säulen, Balken, Linien, Kreisdiagramme und mehr.' },
-                    { headline: 'Teile Präsentationen als Webseiten.', subtext: 'Veröffentliche sie mit einem Gratis-Account.' },
-                    {
-                        headline: 'Erweiterte 3D-Beleuchtung wie in Blender.',
-                        subtext: 'Punktlicht, gerichtetes Licht, Spot- und Flächenlicht.'
-                    },
-                    { headline: 'Verwalte deine Präsentationen in Git.', subtext: 'Eine Präsentation ist eine MD- und eine JSON-Datei.' },
-                    {
-                        headline: 'Konzentrier dich ungestört auf den Inhalt.',
-                        subtext: 'In Obsidian bearbeiten, in MarkdownPoint anordnen.'
-                    },
-                    { headline: 'Erweiterte Unterstützung für Themen.', subtext: 'Erstelle eigene oder durchsuche die Online-Galerie.' },
-                    { headline: 'Eingebaute Starrkörperphysik.', subtext: 'Bring Leben in deine 3D-Szenen.' },
-                    { headline: 'Erweiterte Formoperationen.', subtext: 'Verbinde, subtrahiere, überschneide, schließ aus.' },
-                    { headline: 'Code, LaTeX und Mermaid unterstützt.', subtext: 'Alles, was du von einem Markdown-Editor erwartest.' },
-                    { headline: 'Privat und beruflich gratis.', subtext: 'Verfügbar für Linux, Mac und Windows.' }
-                ]
+                greeting: 'Hallo, ich bin Johan 👋',
+                notes: 'Für meine Notizen habe ich Notebook Navigator entwickelt.',
+                slides: 'Dann habe ich {app} für meine Folien entwickelt. Die App ist kostenlos.'
             },
             checkForNewVersionOnStart: {
                 name: 'Beim Start nach neuer Version suchen',

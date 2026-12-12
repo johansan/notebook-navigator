@@ -641,7 +641,7 @@ Notebook Navigator runs locally, but some features make HTTP requests from Obsid
 
 - **Where:** The top of the Notebook Navigator settings page shows a static banner for [MarkdownPoint](https://markdownpoint.com), a free presentation app made by the author of Notebook Navigator.
 - **Setting:** "Show MarkdownPoint banner at the top of settings" under Advanced. Turning it off moves the banner further down the settings page.
-- **Content:** The banner's images and text are bundled with the plugin. It loads nothing from the network and sends no data. Each time settings open, it shows its next design and message. Which one it showed last is stored in Obsidian local storage on the device.
+- **Content:** The banner's images and text are bundled with the plugin. It loads nothing from the network and sends no data.
 - **Link:** Clicking the banner opens `https://markdownpoint.com` in your browser.
 
 ### 11.7 Property links (Optional)

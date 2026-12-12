@@ -2745,34 +2745,13 @@ export const STRINGS_JA = {
                 coffeeButton: '☕️ コーヒーをおごる'
             },
             markdownPointBanner: {
-                heading: 'プレゼンを作っていますか？',
                 atTop: {
                     name: 'MarkdownPoint のバナーを設定の上部に表示',
                     desc: 'オフにすると、バナーは設定の下に表示されます。'
                 },
-                messages: [
-                    { headline: 'スライドは Obsidian で書けます。', subtext: 'あとは MarkdownPoint で配置して動かします。' },
-                    { headline: '美しいプレゼンを無料で。', subtext: 'サブスクも広告もなし。シンプルに無料です。' },
-                    { headline: 'プレゼンはパソコン上のフォルダです。', subtext: '作ったものはすべてあなたのものです。' },
-                    { headline: 'Apple Motion のように動かせます。', subtext: 'キーフレーム、パス、モーフで。' },
-                    { headline: 'スライドで 3D モデルを使えます。', subtext: 'GLB や glTF を読み込むか、Meshy で生成します。' },
-                    { headline: 'Dropbox か OneDrive で共同編集できます。', subtext: 'リアルタイムで、ポインタとコメント付き。' },
-                    { headline: '全スライドのテキストを一覧できます。', subtext: '“表示 › アウトライン”で Markdown を直接編集。' },
-                    { headline: 'ちゃんと効くスナップ。', subtext: '間隔、サイズ、角度で揃います。' },
-                    { headline: 'プレゼンを 4K ムービーで書き出せます。', subtext: 'アニメーション、オーディオ、音楽付きで。' },
-                    { headline: '歩けて走れる 3D キャラクター。', subtext: '内蔵エージェントで何でも動かせます。' },
-                    { headline: '==等号== でハイライトできます。', subtext: '**ボールド** と *イタリック* も使えます。' },
-                    { headline: 'グラフと表に完全対応。', subtext: '縦棒、横棒、折れ線、円グラフなど。' },
-                    { headline: 'プレゼンをウェブページで共有できます。', subtext: '無料アカウントで公開できます。' },
-                    { headline: 'Blender のような高度な 3D 照明。', subtext: 'ポイント、指向性、スポット、エリアライト。' },
-                    { headline: 'プレゼンを Git で管理できます。', subtext: 'プレゼンは MD ファイルと JSON ファイルです。' },
-                    { headline: '気が散らずに内容に集中できます。', subtext: 'Obsidian で編集、MarkdownPoint で配置。' },
-                    { headline: '高度なテーマ機能。', subtext: '自作するか、オンラインギャラリーをブラウズ。' },
-                    { headline: '剛体物理演算を内蔵。', subtext: '3D シーンを生き生きと動かせます。' },
-                    { headline: '高度な図形操作。', subtext: '図形を結合、減算、交差、除外できます。' },
-                    { headline: 'コード、LaTeX、Mermaid に対応。', subtext: 'Markdown エディタに期待するものはすべて。' },
-                    { headline: '個人でも商用でも無料です。', subtext: 'Linux、Mac、Windows に対応。' }
-                ]
+                greeting: 'こんにちは、Johan です 👋',
+                notes: '自分のノート用に Notebook Navigator を作りました。',
+                slides: '次にスライド用に {app} を作りました。無料で使えます。'
             },
             checkForNewVersionOnStart: {
                 name: '起動時に新しいバージョンを確認',
