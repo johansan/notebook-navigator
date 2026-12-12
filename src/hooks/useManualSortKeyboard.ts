@@ -224,7 +224,7 @@ export function useManualSortKeyboard({
                 selectedFile: targetFile,
                 lastMovementDirection: selectionChanged ? null : selectionState.lastMovementDirection
             });
-            if (!settings.enterToOpenFiles) {
+            if (settings.openFilesOnMultiSelect && !settings.enterToOpenFiles) {
                 openFileInWorkspace(targetFile);
             }
             scrollKeyboardTargetIntoView(targetFile.path);
@@ -237,7 +237,8 @@ export function useManualSortKeyboard({
             selectionState.selectedFile,
             selectionState.selectedFiles,
             selectionState.lastMovementDirection,
-            settings.enterToOpenFiles
+            settings.enterToOpenFiles,
+            settings.openFilesOnMultiSelect
         ]
     );
 
@@ -335,7 +336,7 @@ export function useManualSortKeyboard({
                         openFile:
                             nativeEvent.key === 'ArrowDown' && onScheduleKeyboardOpenForFile ? onScheduleKeyboardOpenForFile : undefined
                     });
-                    if (finalIndex === -1 && nativeEvent.key === 'ArrowDown') {
+                    if (finalIndex === -1 && nativeEvent.key === 'ArrowDown' && settings.openFilesOnMultiSelect) {
                         onScheduleKeyboardOpen?.();
                     }
                     if (finalIndex >= 0) {
@@ -354,7 +355,7 @@ export function useManualSortKeyboard({
                     const finalIndex = handleShiftArrowSelection('up', currentIndex, files, {
                         openFile: nativeEvent.key === 'ArrowUp' && onScheduleKeyboardOpenForFile ? onScheduleKeyboardOpenForFile : undefined
                     });
-                    if (finalIndex === -1 && nativeEvent.key === 'ArrowUp') {
+                    if (finalIndex === -1 && nativeEvent.key === 'ArrowUp' && settings.openFilesOnMultiSelect) {
                         onScheduleKeyboardOpen?.();
                     }
                     if (finalIndex >= 0) {

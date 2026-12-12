@@ -1155,6 +1155,7 @@ export const STRINGS_JA = {
                 groups: {
                     startup: '起動',
                     keyboardNavigation: 'キーボード操作',
+                    multiSelection: '複数選択',
                     mouseButtons: 'マウスボタン',
                     dualPane: 'デュアルペイン',
                     desktopAppearance: 'デスクトップの外観',
@@ -1995,6 +1996,10 @@ export const STRINGS_JA = {
                     cmdCtrl: 'Cmd/Ctrl クリック',
                     optionAlt: 'Option/Alt クリック'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: '複数選択時にファイルを開く',
+                desc: '無効にすると、複数のファイルを選択してもファイルは開きません。'
             },
             enterToOpenFiles: {
                 name: 'Enterキーでファイルを開く',

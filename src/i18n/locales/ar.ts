@@ -1150,6 +1150,7 @@ export const STRINGS_AR = {
                 groups: {
                     startup: 'بدء التشغيل',
                     keyboardNavigation: 'التنقل بلوحة المفاتيح',
+                    multiSelection: 'التحديد المتعدد',
                     mouseButtons: 'أزرار الفأرة',
                     dualPane: 'اللوحتان',
                     desktopAppearance: 'مظهر سطح المكتب',
@@ -1988,6 +1989,10 @@ export const STRINGS_AR = {
                     cmdCtrl: 'النقر مع Cmd/Ctrl',
                     optionAlt: 'النقر مع Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'فتح الملفات عند التحديد المتعدد',
+                desc: 'عند التعطيل، لا تُفتح الملفات عند تحديد عدة ملفات.'
             },
             enterToOpenFiles: {
                 name: 'اضغط Enter لفتح الملفات',

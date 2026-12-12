@@ -1151,6 +1151,7 @@ export const STRINGS_KO = {
                 groups: {
                     startup: '시작',
                     keyboardNavigation: '키보드 탐색',
+                    multiSelection: '다중 선택',
                     mouseButtons: '마우스 버튼',
                     dualPane: '이중 창',
                     desktopAppearance: '데스크톱 모양',
@@ -1988,6 +1989,10 @@ export const STRINGS_KO = {
                     cmdCtrl: 'Cmd/Ctrl 클릭',
                     optionAlt: 'Option/Alt 클릭'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: '다중 선택 시 파일 열기',
+                desc: '비활성화하면 여러 파일을 선택해도 파일이 열리지 않습니다.'
             },
             enterToOpenFiles: {
                 name: 'Enter 키로 파일 열기',

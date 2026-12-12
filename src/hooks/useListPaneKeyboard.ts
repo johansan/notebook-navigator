@@ -183,7 +183,7 @@ export function useListPaneKeyboard({
             });
 
             // Open the file without changing focus
-            if (!settings.enterToOpenFiles) {
+            if (settings.openFilesOnMultiSelect && !settings.enterToOpenFiles) {
                 openFileInWorkspace(targetFile);
             }
 
@@ -197,7 +197,16 @@ export function useListPaneKeyboard({
                 scrollToIndexSafely(targetListIndex, 'auto');
             }
         },
-        [orderedFiles, selectionDispatch, settings.enterToOpenFiles, openFileInWorkspace, virtualizer, pathToIndex, scrollToIndexSafely]
+        [
+            orderedFiles,
+            selectionDispatch,
+            settings.enterToOpenFiles,
+            settings.openFilesOnMultiSelect,
+            openFileInWorkspace,
+            virtualizer,
+            pathToIndex,
+            scrollToIndexSafely
+        ]
     );
 
     /**
@@ -351,7 +360,7 @@ export function useListPaneKeyboard({
                         const finalFileIndex = handleShiftArrowSelection('down', currentFileIndex, orderedFiles, {
                             openFile: file => openFileFromShiftSelection(file, shouldDebounceOpen)
                         });
-                        if (finalFileIndex === -1 && shouldDebounceOpen) {
+                        if (finalFileIndex === -1 && shouldDebounceOpen && settings.openFilesOnMultiSelect) {
                             // No movement possible (end of list). Keep the pending debounced open aligned with the current selection.
                             onScheduleKeyboardOpen?.();
                         }
@@ -377,7 +386,7 @@ export function useListPaneKeyboard({
                         const finalFileIndex = handleShiftArrowSelection('up', currentFileIndex, orderedFiles, {
                             openFile: file => openFileFromShiftSelection(file, shouldDebounceOpen)
                         });
-                        if (finalFileIndex === -1 && shouldDebounceOpen) {
+                        if (finalFileIndex === -1 && shouldDebounceOpen && settings.openFilesOnMultiSelect) {
                             // No movement possible (top of list). Keep the pending debounced open aligned with the current selection.
                             onScheduleKeyboardOpen?.();
                         }

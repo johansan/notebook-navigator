@@ -77,6 +77,7 @@ export function createAppearanceBehaviorSettingDefinitions(context: SettingsTabC
     if (!Platform.isMobile) {
         groups.push(
             createKeyboardNavigationDefinitionGroup(context),
+            createMultiSelectionDefinitionGroup(),
             createMouseButtonsDefinitionGroup(),
             createDualPaneDefinitionGroup(context),
             createDesktopAppearanceDefinitionGroup(context)
@@ -84,7 +85,11 @@ export function createAppearanceBehaviorSettingDefinitions(context: SettingsTabC
     } else if (Platform.isTablet) {
         // Tablets support hardware keyboards and the dual pane layout. They get no mobile appearance
         // group because its only setting, floating toolbars, renders with the phone chrome.
-        groups.push(createKeyboardNavigationDefinitionGroup(context), createDualPaneDefinitionGroup(context));
+        groups.push(
+            createKeyboardNavigationDefinitionGroup(context),
+            createMultiSelectionDefinitionGroup(),
+            createDualPaneDefinitionGroup(context)
+        );
     } else {
         groups.push(createMobileAppearanceDefinitionGroup(context));
     }
@@ -181,15 +186,6 @@ function createKeyboardNavigationDefinitionGroup(context: SettingsTabContext): S
     const cmdCtrlStrings = Platform.isMacOS ? strings.settings.items.cmdEnterAction : strings.settings.items.ctrlEnterAction;
 
     return createGroupDefinition(strings.settings.pages.appearanceAndBehavior.groups.keyboardNavigation, [
-        createDropdownDefinition('multiSelectModifier', {
-            name: strings.settings.items.multiSelectModifier.name,
-            desc: strings.settings.items.multiSelectModifier.desc,
-            aliases: optionAliases(strings.settings.items.multiSelectModifier.options),
-            options: {
-                cmdCtrl: strings.settings.items.multiSelectModifier.options.cmdCtrl,
-                optionAlt: strings.settings.items.multiSelectModifier.options.optionAlt
-            }
-        }),
         createToggleDefinition('enterToOpenFiles', {
             name: strings.settings.items.enterToOpenFiles.name,
             desc: strings.settings.items.enterToOpenFiles.desc
@@ -207,6 +203,24 @@ function createKeyboardNavigationDefinitionGroup(context: SettingsTabContext): S
             aliases: optionAliases(openContextOptions),
             options: openContextOptions,
             visible: () => plugin.settings.enterToOpenFiles
+        })
+    ]);
+}
+
+function createMultiSelectionDefinitionGroup(): SettingDefinitionGroup {
+    return createGroupDefinition(strings.settings.pages.appearanceAndBehavior.groups.multiSelection, [
+        createDropdownDefinition('multiSelectModifier', {
+            name: strings.settings.items.multiSelectModifier.name,
+            desc: strings.settings.items.multiSelectModifier.desc,
+            aliases: optionAliases(strings.settings.items.multiSelectModifier.options),
+            options: {
+                cmdCtrl: strings.settings.items.multiSelectModifier.options.cmdCtrl,
+                optionAlt: strings.settings.items.multiSelectModifier.options.optionAlt
+            }
+        }),
+        createToggleDefinition('openFilesOnMultiSelect', {
+            name: strings.settings.items.openFilesOnMultiSelect.name,
+            desc: strings.settings.items.openFilesOnMultiSelect.desc
         })
     ]);
 }

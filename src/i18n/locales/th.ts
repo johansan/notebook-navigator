@@ -1145,6 +1145,7 @@ export const STRINGS_TH = {
                 groups: {
                     startup: 'การเริ่มต้น',
                     keyboardNavigation: 'การนำทางด้วยแป้นพิมพ์',
+                    multiSelection: 'การเลือกหลายรายการ',
                     mouseButtons: 'ปุ่มเมาส์',
                     dualPane: 'แผงคู่',
                     desktopAppearance: 'ลักษณะเดสก์ท็อป',
@@ -1977,6 +1978,10 @@ export const STRINGS_TH = {
                     cmdCtrl: 'คลิก Cmd/Ctrl',
                     optionAlt: 'คลิก Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'เปิดไฟล์เมื่อเลือกหลายรายการ',
+                desc: 'เมื่อปิดใช้งาน การเลือกหลายไฟล์จะไม่เปิดไฟล์เหล่านั้น'
             },
             enterToOpenFiles: {
                 name: 'กด Enter เพื่อเปิดไฟล์',

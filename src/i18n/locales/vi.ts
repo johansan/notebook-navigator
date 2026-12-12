@@ -1153,6 +1153,7 @@ export const STRINGS_VI = {
                 groups: {
                     startup: 'Khởi động',
                     keyboardNavigation: 'Điều hướng bằng bàn phím',
+                    multiSelection: 'Chọn nhiều',
                     mouseButtons: 'Nút chuột',
                     dualPane: 'Hai ngăn',
                     desktopAppearance: 'Giao diện máy tính',
@@ -1991,6 +1992,10 @@ export const STRINGS_VI = {
                     cmdCtrl: 'Nhấn Cmd/Ctrl',
                     optionAlt: 'Nhấn Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Mở tệp khi chọn nhiều',
+                desc: 'Khi tắt, chọn nhiều tệp sẽ không mở chúng.'
             },
             enterToOpenFiles: {
                 name: 'Nhấn Enter để mở tệp',

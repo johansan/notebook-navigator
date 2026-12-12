@@ -1145,6 +1145,7 @@ export const STRINGS_ZH_CN = {
                 groups: {
                     startup: '启动',
                     keyboardNavigation: '键盘导航',
+                    multiSelection: '多选',
                     mouseButtons: '鼠标按钮',
                     dualPane: '双窗格',
                     desktopAppearance: '桌面外观',
@@ -1978,6 +1979,10 @@ export const STRINGS_ZH_CN = {
                     cmdCtrl: 'Cmd/Ctrl 点击',
                     optionAlt: 'Option/Alt 点击'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: '多选时打开文件',
+                desc: '禁用后，选择多个文件时不会打开文件。'
             },
             enterToOpenFiles: {
                 name: '按 Enter 键打开文件',

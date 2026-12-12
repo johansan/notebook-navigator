@@ -35,6 +35,11 @@ interface ShiftArrowSelectionOptions {
 /**
  * Hook for managing multi-selection operations in file lists
  * Provides clean API for selection operations like Shift+Click, Cmd+Click, etc.
+ *
+ * The click and Shift+Arrow handlers open the cursor file after changing the selection only while
+ * `settings.openFilesOnMultiSelect` is on. With it off the selection still changes and the active tab keeps
+ * its file. `useListPaneKeyboard` and `useManualSortKeyboard` apply the same check to their own Shift+Home/End
+ * and list-boundary opens, because those do not pass through this hook.
  */
 export function useMultiSelection() {
     const fileSelection = useFileSelection();
@@ -77,12 +82,14 @@ export function useMultiSelection() {
                         // Move cursor to the first selected file in the list
                         selectionDispatch({ type: 'UPDATE_CURRENT_FILE', file: firstSelectedFile });
                         // Open that file in editor
-                        openFileInWorkspace(firstSelectedFile);
+                        if (settings.openFilesOnMultiSelect) {
+                            openFileInWorkspace(firstSelectedFile);
+                        }
                     }
                 }
                 // If we're deselecting a file that's open in editor but cursor is elsewhere,
                 // open the file where the cursor is
-                else if (activeFile && activeFile.path === file.path && selectionState.selectedFile) {
+                else if (settings.openFilesOnMultiSelect && activeFile && activeFile.path === file.path && selectionState.selectedFile) {
                     openFileInWorkspace(selectionState.selectedFile);
                 }
             } else {
@@ -94,10 +101,12 @@ export function useMultiSelection() {
                 selectionDispatch({ type: 'APPLY_FILE_SELECTION', selectedFiles, selectedFile: file, anchorIndex: fileIndex });
 
                 // Open the file without changing focus
-                openFileInWorkspace(file);
+                if (settings.openFilesOnMultiSelect) {
+                    openFileInWorkspace(file);
+                }
             }
         },
-        [selectionDispatch, openFileInWorkspace, workspace]
+        [selectionDispatch, openFileInWorkspace, settings.openFilesOnMultiSelect, workspace]
     );
 
     /**
@@ -130,9 +139,11 @@ export function useMultiSelection() {
             });
 
             // Open the file without changing focus
-            openFileInWorkspace(file);
+            if (settings.openFilesOnMultiSelect) {
+                openFileInWorkspace(file);
+            }
         },
-        [selectionDispatch, openFileInWorkspace]
+        [selectionDispatch, openFileInWorkspace, settings.openFilesOnMultiSelect]
     );
 
     /**
@@ -217,14 +228,18 @@ export function useMultiSelection() {
 
             // Open the file at cursor without changing focus
             // Always open if we deselected the active file, or if cursor moved to a different file
-            if (!settings.enterToOpenFiles && (deselectedActiveFile || !activeFile || activeFile.path !== finalFile.path)) {
+            if (
+                settings.openFilesOnMultiSelect &&
+                !settings.enterToOpenFiles &&
+                (deselectedActiveFile || !activeFile || activeFile.path !== finalFile.path)
+            ) {
                 (options?.openFile ?? openFileInWorkspace)(finalFile);
             }
 
             // Return the final index for the caller to handle scrolling
             return finalIndex;
         },
-        [selectionDispatch, openFileInWorkspace, settings.enterToOpenFiles, workspace]
+        [selectionDispatch, openFileInWorkspace, settings.enterToOpenFiles, settings.openFilesOnMultiSelect, workspace]
     );
 
     /**

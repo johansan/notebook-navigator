@@ -110,10 +110,13 @@ export const DEFAULT_SETTINGS: NotebookNavigatorSettings = {
     paneTransitionDuration: 150,
 
     // General tab - Keyboard navigation
-    multiSelectModifier: 'cmdCtrl',
     enterToOpenFiles: false,
     shiftEnterOpenContext: 'tab',
     cmdCtrlEnterOpenContext: 'split',
+
+    // General tab - Multi-selection
+    multiSelectModifier: 'cmdCtrl',
+    openFilesOnMultiSelect: true,
 
     // General tab - Mouse buttons
     mouseBackForwardAction: 'history',

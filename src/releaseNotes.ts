@@ -108,7 +108,10 @@ const RELEASE_NOTES: ReleaseNote[] = [
         date: '2026-12-09',
         showOnUpdate: true,
         banner: '3.6.2.mp4',
-        new: ['New setting ==Inline rename==. Turn it off to show a dialog when renaming files, folders, tags and property keys.'],
+        new: [
+            'New setting ==Inline rename==. Turn it off to show a dialog when renaming files, folders, tags and property keys.',
+            'New setting ==Open files when multi-selecting==. Turn it off to select several files without opening them.'
+        ],
         fixed: [
             'Notebook Navigator now loads its MarkdownPoint presentation reader only when it encounters a possible presentation file [#1623](https://github.com/johansan/notebook-navigator/issues/1623).'
         ]

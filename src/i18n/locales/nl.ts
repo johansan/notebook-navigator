@@ -1158,6 +1158,7 @@ export const STRINGS_NL = {
                 groups: {
                     startup: 'Opstarten',
                     keyboardNavigation: 'Toetsenbordnavigatie',
+                    multiSelection: 'Meervoudige selectie',
                     mouseButtons: 'Muisknoppen',
                     dualPane: 'Dubbel paneel',
                     desktopAppearance: 'Desktop-uiterlijk',
@@ -2002,6 +2003,10 @@ export const STRINGS_NL = {
                     cmdCtrl: 'Cmd/Ctrl klik',
                     optionAlt: 'Option/Alt klik'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Bestanden openen bij meervoudige selectie',
+                desc: 'Wanneer uitgeschakeld opent het selecteren van meerdere bestanden ze niet.'
             },
             enterToOpenFiles: {
                 name: 'Druk op Enter om bestanden te openen',

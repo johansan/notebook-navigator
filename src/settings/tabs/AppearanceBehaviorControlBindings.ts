@@ -30,6 +30,7 @@ export type AppearanceBehaviorToggleKey =
     | 'autoRevealIgnoreRightSidebar'
     | 'autoRevealIgnoreOtherWindows'
     | 'enterToOpenFiles'
+    | 'openFilesOnMultiSelect'
     | 'showTooltips'
     | 'showTooltipPath'
     | 'showTooltipTags'
@@ -52,10 +53,11 @@ const CONTROL_KEYS: ReadonlySet<AppearanceBehaviorControlKey> = new Set([
     'autoRevealShortestPath',
     'autoRevealIgnoreRightSidebar',
     'autoRevealIgnoreOtherWindows',
-    'multiSelectModifier',
     'enterToOpenFiles',
     'shiftEnterOpenContext',
     'cmdCtrlEnterOpenContext',
+    'multiSelectModifier',
+    'openFilesOnMultiSelect',
     'mouseBackForwardAction',
     'desktopBackground',
     'showTooltips',
@@ -94,6 +96,7 @@ export function applyAppearanceBehaviorControlValue(
         case 'autoRevealIgnoreRightSidebar':
         case 'autoRevealIgnoreOtherWindows':
         case 'enterToOpenFiles':
+        case 'openFilesOnMultiSelect':
         case 'showTooltips':
         case 'showTooltipPath':
         case 'showTooltipTags':

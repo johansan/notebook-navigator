@@ -1148,6 +1148,7 @@ export const STRINGS_EN = {
                 groups: {
                     startup: 'Startup',
                     keyboardNavigation: 'Keyboard navigation',
+                    multiSelection: 'Multi-selection',
                     mouseButtons: 'Mouse buttons',
                     dualPane: 'Dual pane',
                     desktopAppearance: 'Desktop appearance',
@@ -1985,6 +1986,10 @@ export const STRINGS_EN = {
                     cmdCtrl: 'Cmd/Ctrl click',
                     optionAlt: 'Option/Alt click'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Open files when multi-selecting',
+                desc: 'When disabled, selecting multiple files does not open them.'
             },
             enterToOpenFiles: {
                 name: 'Press Enter to open files',

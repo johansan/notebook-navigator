@@ -1151,6 +1151,7 @@ export const STRINGS_IT = {
                 groups: {
                     startup: 'Avvio',
                     keyboardNavigation: 'Navigazione da tastiera',
+                    multiSelection: 'Selezione multipla',
                     mouseButtons: 'Pulsanti del mouse',
                     dualPane: 'Doppio pannello',
                     desktopAppearance: 'Aspetto desktop',
@@ -1996,6 +1997,10 @@ export const STRINGS_IT = {
                     cmdCtrl: 'Clic con Cmd/Ctrl',
                     optionAlt: 'Clic con Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Apri i file durante la selezione multipla',
+                desc: 'Quando disattivo, selezionare più file non li apre.'
             },
             enterToOpenFiles: {
                 name: 'Premi Invio per aprire i file',

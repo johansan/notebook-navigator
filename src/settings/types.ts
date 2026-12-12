@@ -740,10 +740,13 @@ export interface NotebookNavigatorSettings {
     paneTransitionDuration: number;
 
     // General tab - Keyboard navigation
-    multiSelectModifier: MultiSelectModifier;
     enterToOpenFiles: boolean;
     shiftEnterOpenContext: EnterKeyAction;
     cmdCtrlEnterOpenContext: EnterKeyAction;
+
+    // General tab - Multi-selection
+    multiSelectModifier: MultiSelectModifier;
+    openFilesOnMultiSelect: boolean;
 
     // General tab - Mouse buttons
     mouseBackForwardAction: MouseBackForwardAction;

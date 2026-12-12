@@ -1152,6 +1152,7 @@ export const STRINGS_UK = {
                 groups: {
                     startup: 'Запуск',
                     keyboardNavigation: 'Навігація з клавіатури',
+                    multiSelection: 'Множинний вибір',
                     mouseButtons: 'Кнопки миші',
                     dualPane: 'Подвійна панель',
                     desktopAppearance: "Вигляд на комп'ютері",
@@ -1994,6 +1995,10 @@ export const STRINGS_UK = {
                     cmdCtrl: 'Натискання Cmd/Ctrl',
                     optionAlt: 'Натискання Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Відкривати файли під час множинного вибору',
+                desc: 'Якщо вимкнено, вибір кількох файлів не відкриває їх.'
             },
             enterToOpenFiles: {
                 name: 'Натисніть Enter для відкриття файлів',

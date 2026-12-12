@@ -1158,6 +1158,7 @@ export const STRINGS_PL = {
                 groups: {
                     startup: 'Uruchamianie',
                     keyboardNavigation: 'Nawigacja klawiaturą',
+                    multiSelection: 'Wielokrotne zaznaczanie',
                     mouseButtons: 'Przyciski myszy',
                     dualPane: 'Podwójny panel',
                     desktopAppearance: 'Wygląd na komputerze',
@@ -2000,6 +2001,10 @@ export const STRINGS_PL = {
                     cmdCtrl: 'kliknięcie z Cmd/Ctrl',
                     optionAlt: 'kliknięcie z Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Otwieraj pliki podczas zaznaczania wielu elementów',
+                desc: 'Gdy wyłączone, zaznaczanie wielu plików nie otwiera ich.'
             },
             enterToOpenFiles: {
                 name: 'Naciśnij Enter, aby otworzyć pliki',

@@ -1154,6 +1154,7 @@ export const STRINGS_FA = {
                 groups: {
                     startup: 'راه‌اندازی',
                     keyboardNavigation: 'پیمایش با صفحه‌کلید',
+                    multiSelection: 'انتخاب چندگانه',
                     mouseButtons: 'دکمه‌های ماوس',
                     dualPane: 'پنل دوگانه',
                     desktopAppearance: 'ظاهر دسکتاپ',
@@ -1993,6 +1994,10 @@ export const STRINGS_FA = {
                     cmdCtrl: 'کلیک Cmd/Ctrl',
                     optionAlt: 'کلیک Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'باز کردن فایل‌ها هنگام انتخاب چندگانه',
+                desc: 'وقتی غیرفعال باشد، انتخاب چند فایل آن‌ها را باز نمی‌کند.'
             },
             enterToOpenFiles: {
                 name: 'فشار Enter برای باز کردن فایل‌ها',

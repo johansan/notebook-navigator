@@ -1152,6 +1152,7 @@ export const STRINGS_RU = {
                 groups: {
                     startup: 'Запуск',
                     keyboardNavigation: 'Навигация с клавиатуры',
+                    multiSelection: 'Множественный выбор',
                     mouseButtons: 'Кнопки мыши',
                     dualPane: 'Двухпанельный режим',
                     desktopAppearance: 'Оформление на компьютере',
@@ -1993,6 +1994,10 @@ export const STRINGS_RU = {
                     cmdCtrl: 'Клик с Cmd/Ctrl',
                     optionAlt: 'Клик с Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Открывать файлы при множественном выборе',
+                desc: 'Если выключено, выбор нескольких файлов не открывает их.'
             },
             enterToOpenFiles: {
                 name: 'Нажать Enter для открытия файлов',

@@ -1152,6 +1152,7 @@ export const STRINGS_TR = {
                 groups: {
                     startup: 'Başlangıç',
                     keyboardNavigation: 'Klavye ile gezinme',
+                    multiSelection: 'Çoklu seçim',
                     mouseButtons: 'Fare düğmeleri',
                     dualPane: 'Çift bölme',
                     desktopAppearance: 'Masaüstü görünümü',
@@ -1992,6 +1993,10 @@ export const STRINGS_TR = {
                     cmdCtrl: 'Cmd/Ctrl tıkla',
                     optionAlt: 'Option/Alt tıkla'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Çoklu seçimde dosyaları aç',
+                desc: 'Devre dışı bırakıldığında, birden fazla dosya seçmek dosyaları açmaz.'
             },
             enterToOpenFiles: {
                 name: "Dosyaları açmak için Enter'a basın",

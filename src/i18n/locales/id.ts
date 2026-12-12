@@ -1154,6 +1154,7 @@ export const STRINGS_ID = {
                 groups: {
                     startup: 'Startup',
                     keyboardNavigation: 'Navigasi keyboard',
+                    multiSelection: 'Multi-pilih',
                     mouseButtons: 'Tombol mouse',
                     dualPane: 'Panel ganda',
                     desktopAppearance: 'Tampilan desktop',
@@ -1994,6 +1995,10 @@ export const STRINGS_ID = {
                     cmdCtrl: 'Klik Cmd/Ctrl',
                     optionAlt: 'Klik Option/Alt'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Buka file saat multi-pilih',
+                desc: 'Jika dinonaktifkan, memilih beberapa file tidak membukanya.'
             },
             enterToOpenFiles: {
                 name: 'Tekan Enter untuk membuka file',

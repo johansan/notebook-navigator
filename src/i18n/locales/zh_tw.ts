@@ -1146,6 +1146,7 @@ export const STRINGS_ZH_TW = {
                 groups: {
                     startup: '啟動',
                     keyboardNavigation: '鍵盤導覽',
+                    multiSelection: '多選',
                     mouseButtons: '滑鼠按鈕',
                     dualPane: '雙窗格',
                     desktopAppearance: '桌面外觀',
@@ -1979,6 +1980,10 @@ export const STRINGS_ZH_TW = {
                     cmdCtrl: 'Cmd/Ctrl 點按',
                     optionAlt: 'Option/Alt 點按'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: '多選時開啟檔案',
+                desc: '停用後，選取多個檔案時不會開啟檔案。'
             },
             enterToOpenFiles: {
                 name: '按 Enter 鍵開啟檔案',

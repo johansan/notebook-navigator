@@ -1158,6 +1158,7 @@ export const STRINGS_DE = {
                 groups: {
                     startup: 'Start',
                     keyboardNavigation: 'Tastaturnavigation',
+                    multiSelection: 'Mehrfachauswahl',
                     mouseButtons: 'Maustasten',
                     dualPane: 'Doppelbereich',
                     desktopAppearance: 'Desktop-Darstellung',
@@ -2002,6 +2003,10 @@ export const STRINGS_DE = {
                     cmdCtrl: 'Cmd/Strg-Klick',
                     optionAlt: 'Option/Alt-Klick'
                 }
+            },
+            openFilesOnMultiSelect: {
+                name: 'Dateien bei Mehrfachauswahl öffnen',
+                desc: 'Wenn deaktiviert, werden Dateien bei der Mehrfachauswahl nicht geöffnet.'
             },
             enterToOpenFiles: {
                 name: 'Enter drücken zum Öffnen',
