@@ -65,12 +65,10 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
     align-items: flex-start;
     background-color: transparent;
     border-top: none;
-    /* 2px for border effect + 2px to match Obsidian view selector dropdown */
     padding-left: calc(var(--nn-scroller-padding) + 4px); /* 4px horizontal spacer for glass pill */
     padding-right: calc(var(--nn-scroller-padding) + 4px); /* 4px horizontal spacer for glass pill */
     padding-bottom: 0; /* No extra bottom padding in iOS */
-    /* The glass outline is painted via box-shadow and extends outside the pill/circle box. Add a small top spacer so
-       auto-revealed rows are not positioned behind the outline. */
+    /* The outline sits outside the pill, so leave space above it when scrolling a row into view. */
     padding-top: var(--nn-ios-toolbar-glass-visual-overlap-top);
     /* Adds an invisible spacer under the glass pills to create the visual bottom gap without shifting sticky positioning. */
     height: calc(
@@ -90,16 +88,28 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
     --nn-theme-mobile-toolbar-button-icon-color: var(--nn-theme-foreground);
-    --nn-ios-toolbar-glass-bg: color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 45%, transparent);
-    --nn-ios-toolbar-glass-outline: rgba(255, 255, 255, 0.6);
-    --nn-ios-toolbar-glass-shadow: 0 0 0 2px var(--nn-ios-toolbar-glass-outline), 0 16px 32px rgba(0, 0, 0, 0.09);
+    /* Tint before reducing opacity so the glass stays visible on a pane of the same color. */
+    --nn-ios-toolbar-glass-bg: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 98.5%, #000000) 45%,
+        transparent
+    );
+    --nn-ios-toolbar-glass-outline: rgba(0, 0, 0, 0.31);
+    /* Brighten the theme color so the highlight stays tinted and inherits the glass color's alpha. */
+    --nn-ios-toolbar-glass-highlight: rgb(from var(--nn-theme-mobile-toolbar-glass-bg) calc(r * 1.08) calc(g * 1.08) calc(b * 1.08));
+    /* Keep the soft rim translucent so a selected row shows through just inside the bright hairline. */
+    --nn-ios-toolbar-glass-rim: inset 0 0 3px 1.5px color-mix(in srgb, var(--nn-ios-toolbar-glass-highlight) 50%, transparent);
+    /* The drop shadow must fade within the bottom offset (12px) and split container padding (8px) because the
+       container clips anything beyond that, leaving a visible line. The inset shades the glass under the top rim. */
+    --nn-ios-toolbar-glass-shadow: 0 6px 10px rgba(0, 0, 0, 0.015), inset 0 8px 10px 7px rgba(0, 0, 0, 0.02);
+    --nn-ios-toolbar-glass-edge: 0.5px;
     --nn-ios-toolbar-glass-filter: blur(3px) saturate(160%);
     --nn-theme-mobile-toolbar-button-active-bg: transparent;
-    /* Visual overflow above the pills caused by the glass outline (box-shadow spread). */
+    /* Keep the total overlay height in sync with IOS_FLOATING_TOOLBAR_HEIGHT_PX. */
     --nn-ios-toolbar-glass-visual-overlap-top: 2px;
     /* Visual bottom gap between the glass pills and the view edge (implemented via toolbar height + fade, not sticky offset). */
     --nn-ios-toolbar-bottom-offset: 12px;
-    --nn-ios-toolbar-height: 44px; /* 38px button + (1px padding + 2px border) * 2 */
+    --nn-ios-toolbar-height: 44px; /* 38px button + 3px padding on each side */
     --nn-ios-pane-bottom-fade-height: 64px; /* Fade height behind the toolbar */
     --nn-ios-pane-bottom-fade-opacity: 0.8; /* Fade opacity behind the toolbar */
     --nn-ios-pane-bottom-overlay-height: calc(
@@ -108,8 +118,15 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
 }
 
 .theme-dark .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
-    --nn-ios-toolbar-glass-outline: rgba(255, 255, 255, 0.1);
-    --nn-ios-toolbar-glass-shadow: 0 0 0 2px var(--nn-ios-toolbar-glass-outline), 0 16px 32px rgba(0, 0, 0, 0.3);
+    --nn-ios-toolbar-glass-bg: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--nn-theme-mobile-toolbar-glass-bg) 92%, #ffffff) 45%,
+        transparent
+    );
+    --nn-ios-toolbar-glass-outline: rgba(255, 255, 255, 0.16);
+    --nn-ios-toolbar-glass-highlight: rgba(255, 255, 255, 0.1);
+    --nn-ios-toolbar-glass-rim: inset 0 0 4px 4.5px rgba(255, 255, 255, 0.04);
+    --nn-ios-toolbar-glass-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
 }
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill,
@@ -119,11 +136,9 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
     z-index: 0;
     border-radius: 999px;
     background: var(--nn-ios-toolbar-glass-bg);
-    border: 2px solid transparent; /* Glass outline thickness */
     -webkit-backdrop-filter: var(--nn-ios-toolbar-glass-filter);
     backdrop-filter: var(--nn-ios-toolbar-glass-filter);
     box-shadow: var(--nn-ios-toolbar-glass-shadow);
-    overflow: hidden;
 
     /*
      * Warped glass (disabled)
@@ -137,21 +152,60 @@ body.is-phone .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .
      */
 }
 
+/* Keep the insets in padding. A border here would push the highlight away from the outline, and overflow
+   clipping would cut off the outline outside the pill. */
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill {
+    width: auto;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 3px 12px;
+}
+
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-circle {
+    padding: 3px;
+}
+
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before,
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* The outline is strongest at the sides, where the inner highlight fades out. */
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before {
+    inset: calc(-1 * var(--nn-ios-toolbar-glass-edge));
+    border: var(--nn-ios-toolbar-glass-edge) solid var(--nn-ios-toolbar-glass-outline);
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.32) 3%, #000000 45% 55%, rgba(0, 0, 0, 0.32) 97%);
+}
+
+/* At 3x WebKit rounds a half-pixel stroke unevenly. Paint one device pixel at full strength and the
+   outer one at half strength so opposite edges have the same weight. */
+@media (min-resolution: 3dppx) {
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars {
+        --nn-ios-toolbar-glass-edge: calc(2px / 3);
+    }
+
+    .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::before {
+        border: calc(1px / 3) solid color-mix(in srgb, var(--nn-ios-toolbar-glass-outline) 50%, transparent);
+        box-shadow: inset 0 0 0 calc(1px / 3) var(--nn-ios-toolbar-glass-outline);
+    }
+}
+
+.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars :is(.nn-mobile-toolbar-pill, .nn-mobile-toolbar-circle)::after {
+    inset: 0;
+    box-shadow:
+        inset 0 0 0 var(--nn-ios-toolbar-glass-edge) var(--nn-ios-toolbar-glass-highlight),
+        inset 0 0 0 1px color-mix(in srgb, var(--nn-ios-toolbar-glass-highlight) 80%, transparent),
+        var(--nn-ios-toolbar-glass-rim);
+    mask-image: linear-gradient(#000000 10%, transparent 45% 55%, #000000 90%);
+}
+
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill > .nn-mobile-toolbar-button,
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-circle > .nn-mobile-toolbar-button {
     position: relative;
     z-index: 1;
-}
-
-.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-pill {
-    width: auto;
-    justify-content: flex-start;
-    gap: 6px; /* Spacing between buttons inside the pill */
-    padding: 1px 10px; /* 1px vertical + 10px horizontal pill inset */
-}
-
-.notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-circle {
-    padding: 1px; /* 1px inset around the circular button */
 }
 
 .notebook-navigator-ios.notebook-navigator-ios-floating-toolbars .nn-mobile-toolbar-button {
