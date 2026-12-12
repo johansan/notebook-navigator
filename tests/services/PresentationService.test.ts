@@ -20,7 +20,6 @@ import { TFile, TFolder } from 'obsidian';
 import type { App } from 'obsidian';
 import { isInSavedVersions, PresentationService, resolvePresentationCover } from '../../src/services/PresentationService';
 import type { PresentationReadingStore } from '../../src/services/PresentationService';
-import * as presentationReaders from '../../src/services/presentationReaders';
 import { getListPaneMeasurements, getPresentationRowHeight } from '../../src/utils/listPaneMeasurements';
 
 // The database's presentation store, by folder path
@@ -55,6 +54,12 @@ const MASTER = {
         dark: { appearance: 'dark', colors: schemeColors('#000000', '#F5F5F7', '#A1A1A6') },
         spotlight: { appearance: 'dark', colors: schemeColors('#1C1C3A', '#FFFFFF', '#C7C7FF') }
     }
+};
+// A master whose light background is one of its brand colors, as the themes MarkdownPoint ships write it
+const BRANDED_MASTER = {
+    ...MASTER,
+    brand: { colors: { paper: '#FBF7F0' } },
+    schemes: { ...MASTER.schemes, light: { appearance: 'light', colors: schemeColors('{brand.colors.paper}', '#1E1A17', '#6B625A') } }
 };
 const TITLE_FRAME = { x: 80, y: 300, width: 1120, height: 120 };
 const TITLE_LAYOUT = {
@@ -93,12 +98,12 @@ function getParentPath(path: string): string {
     return path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '/';
 }
 
-/** A vault of files by path with their bytes, the reads the service makes and the events it listens to */
+/** A vault of files by path with their text, the reads the service makes and the events it listens to */
 function fakeVault(contents: Record<string, string>) {
     const root = Object.assign(new TFolder('/'), { name: '', parent: null });
     const folders = new Map<string, TFolder>([['/', root]]);
     const files = new Map<string, TFile>();
-    const bytes = new Map<string, Uint8Array>();
+    const texts = new Map<string, string>();
     const listeners = new Map<string, (file: TFile | TFolder) => void>();
     const reads: string[] = [];
     let clock = 1;
@@ -113,15 +118,14 @@ function fakeVault(contents: Record<string, string>) {
         return folder;
     };
     const write = (path: string, content: string): { file: TFile; created: boolean } => {
-        const data = new TextEncoder().encode(content);
         const existing = files.get(path);
         const file = existing ?? new TFile(path);
         if (!existing) {
             files.set(path, file);
             folderAt(getParentPath(path)).children.push(file);
         }
-        bytes.set(path, data);
-        Object.assign(file, { stat: { mtime: clock++, ctime: 0, size: data.byteLength } });
+        texts.set(path, content);
+        Object.assign(file, { stat: { mtime: clock++, ctime: 0, size: new TextEncoder().encode(content).byteLength } });
         return { file, created: !existing };
     };
     Object.entries(contents).forEach(([path, content]) => write(path, content));
@@ -133,9 +137,9 @@ function fakeVault(contents: Record<string, string>) {
             offref: () => {},
             getFiles: () => [...files.values()],
             getAbstractFileByPath: (path: string) => files.get(path) ?? folders.get(path) ?? null,
-            readBinary: async (file: TFile) => {
+            cachedRead: async (file: TFile) => {
                 reads.push(file.path);
-                return bytes.get(file.path)!.slice().buffer;
+                return texts.get(file.path)!;
             }
         }
     } as unknown as App;
@@ -149,7 +153,7 @@ function fakeVault(contents: Record<string, string>) {
         delete: (path: string) => {
             const file = files.get(path)!;
             files.delete(path);
-            bytes.delete(path);
+            texts.delete(path);
             const siblings = folderAt(getParentPath(path)).children;
             siblings.splice(siblings.indexOf(file), 1);
             listeners.get('delete')?.(file);
@@ -161,11 +165,7 @@ function fakeVault(contents: Record<string, string>) {
 const settle = () => new Promise(resolve => window.setTimeout(resolve, 250));
 
 async function started(app: App): Promise<PresentationService> {
-    const service = new PresentationService(
-        app,
-        async () => readingStore,
-        () => presentationReaders
-    );
+    const service = new PresentationService(app, async () => readingStore);
     service.start();
     await settle();
     return service;
@@ -180,12 +180,15 @@ describe('PresentationService', () => {
         storedReadings.clear();
     });
 
-    it('shows a folder as a presentation exactly where MarkdownPoint opens its pair', async () => {
+    it('shows a folder as a presentation where its two files are one presentation of format 1, with no copy of either beside them', async () => {
         const otherId = JSON.stringify({ ...COMPANION, id: '7b0c5f8e-1d2a-4c3b-9e8f-0a1b2c3d4e5f' });
         const vault = fakeVault({
             ...deck('Talk'),
             ...deck('Marked', { companion: BYTE_ORDER_MARK + JSON.stringify(COMPANION) }),
+            ...deck('Own'),
+            'Own/slidesöversikt.md': 'A note of the author',
             ...deck('Copied', { companion: otherId }),
+            ...deck('Later', { companion: JSON.stringify({ ...COMPANION, markdownpoint: '2.0' }) }),
             ...deck('Synced'),
             'Synced/slides 2.md': SLIDES
         });
@@ -203,9 +206,20 @@ describe('PresentationService', () => {
         expect(service.getRole('Talk/slides.md')).toBe('slides');
         expect(service.getRole('Talk/presentation.mdpoint')).toBe('companion');
         expect(service.getSummary('Marked')).not.toBeNull();
+        expect(service.getSummary('Own')).not.toBeNull();
         expect(service.getSummary('Copied')).toBeNull();
+        expect(service.getSummary('Later')).toBeNull();
         expect(service.getSummary('Synced')).toBeNull();
         expect(service.getRole('Synced/slides.md')).toBeNull();
+        service.dispose();
+    });
+
+    it('counts the slides the presentation file holds, and shows the presentation though slides.md marks other slides', async () => {
+        const vault = fakeVault(
+            deck('Talk', { companion: JSON.stringify({ ...COMPANION, slides: { ...COMPANION.slides, encore: { layout: 'blank' } } }) })
+        );
+        const service = await started(vault.app);
+        expect(service.getSummary('Talk')?.slideCount).toBe(3);
         service.dispose();
     });
 
@@ -230,7 +244,7 @@ describe('PresentationService', () => {
         service.dispose();
     });
 
-    it('draws the cover from the Title layout, and names a theme MarkdownPoint does not read by its key with no size or cover', async () => {
+    it('draws the cover from the Title layout, and names a theme whose master is of another format or missing by its key with no size or cover', async () => {
         const plainTitle = {
             ...TITLE_LAYOUT,
             scheme: undefined,
@@ -282,42 +296,40 @@ describe('PresentationService', () => {
         third.dispose();
     });
 
-    it("loads MarkdownPoint's readers once, at the first presentation file, and not for notes or an edited slides.md with no presentation file beside it", async () => {
-        const vault = fakeVault({ 'Notes/first.md': 'One', 'Notes/slides.md': 'A note that is no presentation' });
-        let loads = 0;
-        const service = new PresentationService(
-            vault.app,
-            async () => readingStore,
-            () => {
-                loads += 1;
-                return presentationReaders;
-            }
-        );
-        service.start();
-        await settle();
-        vault.write('Notes/second.md', 'Two');
-        vault.write('Notes/slides.md', 'An edit');
-        vault.delete('Notes/first.md');
-        await settle();
-        expect(loads).toBe(0);
+    it('reads a folder again when its stored reading is of another version', async () => {
+        const vault = fakeVault(deck('Talk'));
+        const first = await started(vault.app);
+        const summary = first.getSummary('Talk');
+        first.dispose();
 
-        Object.entries(deck('Talk')).forEach(([path, content]) => vault.write(path, content));
-        await settle();
-        expect(service.getSummary('Talk')).not.toBeNull();
-        expect(loads).toBe(1);
-        service.dispose();
+        // The same reading under the stamp of another version, with its files as they were
+        const stored = storedReadings.get('Talk') as { stamp: string; reading: unknown };
+        const [version, ...rest] = JSON.parse(stored.stamp) as [number, ...unknown[]];
+        storedReadings.set('Talk', { stamp: JSON.stringify([version - 1, ...rest]), reading: stored.reading });
+        vault.reads.length = 0;
+        const second = await started(vault.app);
+        expect(second.getSummary('Talk')).toEqual(summary);
+        expect(vault.reads).toContain('Talk/presentation.mdpoint');
+        second.dispose();
     });
 });
 
 describe('resolvePresentationCover', () => {
-    it('follows the light and dark schemes when the Title layout names a scheme the theme lacks', () => {
-        const theme = {
-            name: 'Studio',
-            size: { width: 1920, height: 1080 },
-            schemes: { light: { appearance: 'light' as const, ...LIGHT }, dark: { appearance: 'dark' as const, ...DARK } },
-            layouts: [{ key: 'title', name: 'Title', reads: true, scheme: 'missing', titleAlign: 'center' as const }]
-        };
-        expect(resolvePresentationCover(theme)).toEqual({ align: 'center', light: LIGHT, dark: DARK });
+    it('follows the light and dark schemes when the Title layout names a scheme the master lacks', () => {
+        expect(resolvePresentationCover(MASTER, { ...TITLE_LAYOUT, scheme: 'missing' })).toEqual({
+            align: 'center',
+            light: LIGHT,
+            dark: DARK
+        });
+    });
+
+    it('reads a scheme color that names a brand color as that color, and gives no cover where it names none the master has', () => {
+        expect(resolvePresentationCover(BRANDED_MASTER, null)).toEqual({
+            align: 'start',
+            light: { background: '#FBF7F0', text: '#1E1A17', muted: '#6B625A' },
+            dark: DARK
+        });
+        expect(resolvePresentationCover({ ...BRANDED_MASTER, brand: { colors: {} } }, null)).toBeNull();
     });
 });
 
@@ -325,22 +337,21 @@ describe('isInSavedVersions', () => {
     const holds = (folders: string[]) => (folderPath: string) => folders.includes(folderPath);
 
     it('places a pair in a folder named by a save time under versions/ in its presentation, whatever is around it', () => {
-        expect(isInSavedVersions(presentationReaders, 'Talk/versions/2026-11-13T09.30.00Z-ab12', holds([]), false)).toBe(true);
-        expect(isInSavedVersions(presentationReaders, 'versions/2026-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(false);
-        expect(isInSavedVersions(presentationReaders, 'versions/2028-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(true);
+        expect(isInSavedVersions('Talk/versions/2026-11-13T09.30.00Z-ab12', holds([]), false)).toBe(true);
+        expect(isInSavedVersions('versions/2028-02-29T23.59.59Z-z9z9', holds([]), false)).toBe(true);
     });
 
     it('places any folder under versions/ in its presentation when the folder around versions/ holds a presentation file', () => {
-        expect(isInSavedVersions(presentationReaders, 'Talk/versions/copy', holds(['Talk']), false)).toBe(true);
-        expect(isInSavedVersions(presentationReaders, 'Talk/versions', holds(['Talk']), false)).toBe(true);
-        expect(isInSavedVersions(presentationReaders, 'versions/copy/inner', holds(['/']), false)).toBe(true);
-        expect(isInSavedVersions(presentationReaders, 'Talk/versions/copy', holds([]), false)).toBe(false);
-        expect(isInSavedVersions(presentationReaders, 'Talk/notes', holds(['Talk']), false)).toBe(false);
+        expect(isInSavedVersions('Talk/versions/copy', holds(['Talk']), false)).toBe(true);
+        expect(isInSavedVersions('Talk/versions', holds(['Talk']), false)).toBe(true);
+        expect(isInSavedVersions('versions/copy/inner', holds(['/']), false)).toBe(true);
+        expect(isInSavedVersions('Talk/versions/copy', holds([]), false)).toBe(false);
+        expect(isInSavedVersions('Talk/notes', holds(['Talk']), false)).toBe(false);
     });
 
     it('reads Versions/ as versions/ only where the vault ignores case', () => {
-        expect(isInSavedVersions(presentationReaders, 'Talk/Versions/copy', holds(['Talk']), true)).toBe(true);
-        expect(isInSavedVersions(presentationReaders, 'Talk/Versions/copy', holds(['Talk']), false)).toBe(false);
+        expect(isInSavedVersions('Talk/Versions/copy', holds(['Talk']), true)).toBe(true);
+        expect(isInSavedVersions('Talk/Versions/copy', holds(['Talk']), false)).toBe(false);
     });
 });
 

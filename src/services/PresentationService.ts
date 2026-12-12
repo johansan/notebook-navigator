@@ -16,20 +16,16 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { TFile, TFolder } from 'obsidian';
+import { getFrontMatterInfo, parseYaml, TFile, TFolder } from 'obsidian';
 import type { App, EventRef, TAbstractFile } from 'obsidian';
-import type { FolderEntry, PresentationFacts, PresentationFileReading, SchemeColors, ThemeFacts } from '../readers/markdownpoint-readers';
-
-// The readers reach this module as types only, because importing a value from them here would run their top-level code,
-// most of what the plugin runs while it loads, in every vault. The service is given a loader for them instead.
-type PresentationReaders = typeof import('./presentationReaders');
 
 /**
  * A MarkdownPoint presentation is a folder holding `slides.md` (the writing) and `presentation.mdpoint`
- * (the presentation data), plus the embedded theme under `themes/<key>/`. MarkdownPoint's own readers, bundled
- * in `src/readers` at one app commit, decide which folders hold a presentation that opens, what it holds and how
- * its theme reads, so Navigator lists exactly the presentations MarkdownPoint opens. What a row shows of them,
- * the slide count, the theme's name, the slide size and the cover, is Navigator's.
+ * (the presentation data), plus the embedded theme under `themes/<key>/`. Navigator reads from these files only
+ * what a row shows: the slide count, the theme's name, the slide size and the cover's colors and alignment. It
+ * does not validate them as MarkdownPoint does when it opens a presentation, because that takes MarkdownPoint's
+ * whole format. So a pair MarkdownPoint refuses for a reason inside its files, such as a slide one file holds and
+ * the other lacks, is still listed as a presentation.
  */
 
 /** Which file of a recognized presentation pair a path is. */
@@ -57,22 +53,41 @@ export interface PresentationSummary {
     slidesPath: string;
     companionPath: string;
     slideCount: number;
-    /** The theme's name, or its key humanized when MarkdownPoint doesn't read the theme */
+    /** The name the theme's master states, or the theme's key humanized when it states none or isn't read */
     themeName: string;
-    /** Slide size in canvas units, or null when MarkdownPoint doesn't read the theme */
+    /** Slide size in canvas units, or null when the theme's master isn't read or its size isn't a width and a height */
     size: { width: number; height: number } | null;
-    /** Null when MarkdownPoint doesn't read the theme; the cover then uses Obsidian colors */
+    /** Null when the theme's master isn't read or its schemes give no colors; the cover then uses Obsidian colors */
     cover: PresentationCover | null;
 }
 
-/** The app commit the readers in `src/readers` were bundled at, as their header names it */
-export const READERS_COMMIT = 'b42f1fa264c334cf3b7d659a375717af1760d05d';
+const SLIDES_FILE_NAME = 'slides.md';
+// What the name of `slides.md` and of each copy a sync service makes of it begins with
+const SLIDES_FILE_STEM = 'slides';
+const COMPANION_FILE_NAME = 'presentation.mdpoint';
+// The folder beside a presentation's two files that holds its saved versions
+const VERSIONS_FOLDER = 'versions';
+// A saved version's folder name: its save time in UTC to the second, then four characters
+const VERSION_ID_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}\.\d{2}\.\d{2}Z-[a-z0-9]{4}$/;
+// Format major 1 with any minor, such as "1.0" or "1.10". A later minor only adds what a reader may pass over, while
+// another major can change the keys read here, so its files are left as ordinary files.
+const FORMAT_VERSION_PATTERN = /^1\.\d+$/;
+// The theme's two files a row is drawn from
+const MASTER_FILE_NAME = 'master.json';
+const TITLE_LAYOUT_FILE_NAME = 'title.json';
+// Matches `<presentation folder>/themes/<theme key>/master.json` and `title.json`; group 1 is the presentation folder
+// (absent at the vault root)
+const THEME_FILE_PATH_PATTERN = /^(?:(.*)\/)?themes\/[^/]+\/(?:master|title)\.json$/i;
+// The slide size of a master that states none
+const DEFAULT_SLIDE_SIZE = { width: 1920, height: 1080 };
+// A hex color as the format writes one: three, four, six or eight digits
+const HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+// A scheme color taken from the theme's brand colors, written as its path in the master: `{brand.colors.<name>}`
+const BRAND_COLOR_REFERENCE_PATTERN = /^\{brand\.colors\.([^{}]+)\}$/;
+// A letter in any script, or a mark that accents the letter before it, as a name stored decomposed holds one
+const WORD_CONTINUES_PATTERN = /^[\p{L}\p{M}]/u;
 // Collapses the vault event burst of a save, move or sync into one read per folder
 const FOLDER_REFRESH_DELAY_MS = 100;
-// The names of a presentation's two files, the only files that decide whether a folder holds a pair
-const PAIR_NAMES = ['slides.md', 'presentation.mdpoint'];
-// Matches `<presentation folder>/themes/<theme key>/<file>.json`; group 1 is the presentation folder (absent at the vault root)
-const THEME_FILE_PATH_PATTERN = /^(?:(.*)\/)?themes\/[^/]+\/[^/]+\.json$/i;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -96,16 +111,44 @@ function isPathInFolder(path: string, folderPath: string): boolean {
 }
 
 /**
- * Classifies a file name as a candidate member of a presentation pair, which decides the folders to read. Candidates
- * include sync conflict copies (`slides 2.md`, `presentation (1).mdpoint`), whose arrival can keep a folder from
- * holding a pair. AppleDouble files (`._*`) are ignored.
+ * Classifies a file name as a candidate member of a presentation pair, which decides the folders to read and
+ * whether a folder holds one pair. Candidates include sync conflict copies (`slides 2.md`,
+ * `presentation (1).mdpoint`), because MarkdownPoint opens no pair with a copy of either file beside it. A name
+ * where a letter follows `slides`, such as `slideshow.md` or `slidesöversikt.md`, is the author's own file and no
+ * candidate. AppleDouble files (`._*`) are ignored.
  */
 function getPresentationMemberKind(name: string): 'markdown' | 'companion' | null {
     const lower = name.toLowerCase();
     if (!name.startsWith('._') && name.length > 8 && lower.endsWith('.mdpoint')) {
         return 'companion';
     }
-    return /^slides(?![a-z])/i.test(name) && lower.endsWith('.md') ? 'markdown' : null;
+    const isSlidesName =
+        lower.startsWith(SLIDES_FILE_STEM) && lower.endsWith('.md') && !WORD_CONTINUES_PATTERN.test(lower.slice(SLIDES_FILE_STEM.length));
+    return isSlidesName ? 'markdown' : null;
+}
+
+/**
+ * The folder's pair: its one `slides.md` and its one `presentation.mdpoint`, each named so in any case. Null where
+ * either is missing or named otherwise, and where a second candidate of either kind stands beside them.
+ */
+function findPresentationPair(folder: TFolder): { slides: TFile; companion: TFile } | null {
+    const files = folder.children.filter((entry): entry is TFile => entry instanceof TFile);
+    const markdown = files.filter(file => getPresentationMemberKind(file.name) === 'markdown');
+    const companions = files.filter(file => getPresentationMemberKind(file.name) === 'companion');
+    if (markdown.length !== 1 || companions.length !== 1) {
+        return null;
+    }
+    const [slides] = markdown;
+    const [companion] = companions;
+    return slides.name.toLowerCase() === SLIDES_FILE_NAME && companion.name.toLowerCase() === COMPANION_FILE_NAME
+        ? { slides, companion }
+        : null;
+}
+
+/** Whether a name is one of a pair's two file names in any case. */
+function isPairName(name: string): boolean {
+    const lower = name.toLowerCase();
+    return lower === SLIDES_FILE_NAME || lower === COMPANION_FILE_NAME;
 }
 
 /**
@@ -115,17 +158,12 @@ function getPresentationMemberKind(name: string): 'markdown' | 'companion' | nul
  * at a path holds one. `ignoresCase` says the vault's volume finds a name in another case, so `Versions/` there is the
  * folder MarkdownPoint reads as `versions/`. Mirrors `inSavedVersions` in markdownpoint-obsidian `src/format/recognition.ts`.
  */
-export function isInSavedVersions(
-    { VERSION_ID, VERSIONS_FOLDER }: PresentationReaders,
-    folderPath: string,
-    holdsPresentation: (folderPath: string) => boolean,
-    ignoresCase: boolean
-): boolean {
+export function isInSavedVersions(folderPath: string, holdsPresentation: (folderPath: string) => boolean, ignoresCase: boolean): boolean {
     const folders = folderPath === '/' ? [] : folderPath.split('/');
     return folders.some(
         (name, at) =>
             (name === VERSIONS_FOLDER || (ignoresCase && name.toLowerCase() === VERSIONS_FOLDER)) &&
-            (VERSION_ID.test(folders[at + 1] ?? '') || holdsPresentation(folders.slice(0, at).join('/') || '/'))
+            (VERSION_ID_PATTERN.test(folders[at + 1] ?? '') || holdsPresentation(folders.slice(0, at).join('/') || '/'))
     );
 }
 
@@ -137,72 +175,195 @@ function holdsPresentationFile(app: App, folderPath: string): boolean {
     );
 }
 
-/** A folder's entries as MarkdownPoint's readers take them. */
-function getFolderEntries(folder: TFolder): FolderEntry[] {
-    return folder.children.map(entry => ({ name: entry.name, directory: !(entry instanceof TFile) }));
-}
-
-/** Whether a folder above `folder` holds a whole presentation, which keeps every presentation inside it from opening. */
-function isInsidePresentation({ holdsPresentationPair }: PresentationReaders, folder: TFolder): boolean {
+/** Whether a folder above `folder` holds both of a pair's files, which keeps every presentation inside it from opening. */
+function isInsidePresentation(folder: TFolder): boolean {
     for (let at = folder.parent; at; at = at.parent) {
-        // A whole pair takes a presentation file, whose name ends in .mdpoint in any case, so a folder without one is
-        // passed over before the caseless match of its every name
-        const holdsCompanion = at.children.some(child => child instanceof TFile && getPresentationMemberKind(child.name) === 'companion');
-        if (holdsCompanion && holdsPresentationPair(getFolderEntries(at))) {
+        const names = at.children.filter(child => child instanceof TFile).map(child => child.name.toLowerCase());
+        if (names.includes(SLIDES_FILE_NAME) && names.includes(COMPANION_FILE_NAME)) {
             return true;
         }
     }
     return false;
 }
 
-/** The key with separators as spaces and a capital first letter, for a theme MarkdownPoint doesn't read. */
-function getPresentationThemeName(themeKey: string): string {
+/** The text without the byte order mark a file may start with, which the format allows and `JSON.parse` refuses. */
+function withoutByteOrderMark(text: string): string {
+    return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
+
+/** The JSON record a file's text holds, or null for text that is no JSON, such as a file half synced, or no record. */
+function parseJsonRecord(text: string): Record<string, unknown> | null {
+    try {
+        const value: unknown = JSON.parse(withoutByteOrderMark(text));
+        return isRecord(value) ? value : null;
+    } catch {
+        return null;
+    }
+}
+
+/** The type check comes first because a number written without quotes, such as 1.1, would pass the pattern as text. */
+function isReadableFormatVersion(value: unknown): boolean {
+    return typeof value === 'string' && FORMAT_VERSION_PATTERN.test(value);
+}
+
+/** What Navigator reads of a presentation file. */
+interface CompanionFacts {
+    id: string;
+    themeKey: string;
+    slideCount: number;
+}
+
+/**
+ * The id, theme key and slide count a presentation file of format major 1 states, or null for any other text. The
+ * slides are counted by their records here, without reading `slides.md` for their markers.
+ */
+function readCompanionFacts(text: string): CompanionFacts | null {
+    const companion = parseJsonRecord(text);
+    if (!companion || !isReadableFormatVersion(companion.markdownpoint) || companion.type !== 'presentation') {
+        return null;
+    }
+    const { id, theme, slides } = companion;
+    return typeof id === 'string' && typeof theme === 'string' && isRecord(slides)
+        ? { id, themeKey: theme, slideCount: Object.keys(slides).length }
+        : null;
+}
+
+/** The presentation id a `slides.md` of format major 1 states in its frontmatter, or null where it states none. */
+function readSlidesId(text: string): string | null {
+    const { exists, frontmatter } = getFrontMatterInfo(withoutByteOrderMark(text));
+    if (!exists) {
+        return null;
+    }
+    let values: unknown;
+    try {
+        values = parseYaml(frontmatter);
+    } catch {
+        return null;
+    }
+    return isRecord(values) && isReadableFormatVersion(values.markdownpoint) && typeof values.id === 'string' ? values.id : null;
+}
+
+/** The name the master states, otherwise the key with separators as spaces and a capital first letter. */
+function getPresentationThemeName(themeKey: string, master: Record<string, unknown> | null): string {
+    const name = typeof master?.name === 'string' ? master.name.trim() : '';
+    if (name) {
+        return name;
+    }
     const words = themeKey.replace(/[-_]+/g, ' ');
     return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-function getCoverColors({ background, text, muted }: SchemeColors): PresentationCoverColors {
-    return { background, text, muted };
+function getSlideSize(master: Record<string, unknown>): { width: number; height: number } | null {
+    const size = master.size;
+    if (size === undefined) {
+        return { ...DEFAULT_SLIDE_SIZE };
+    }
+    return isRecord(size) && typeof size.width === 'number' && typeof size.height === 'number'
+        ? { width: size.width, height: size.height }
+        : null;
+}
+
+/** A scheme color as a hex color: its own, or the brand color it names. */
+function resolveThemeColor(value: unknown, brandColors: Record<string, unknown>): string | null {
+    if (typeof value !== 'string') {
+        return null;
+    }
+    if (HEX_COLOR_PATTERN.test(value)) {
+        return value;
+    }
+    const reference = BRAND_COLOR_REFERENCE_PATTERN.exec(value);
+    const brandColor = reference && Object.prototype.hasOwnProperty.call(brandColors, reference[1]) ? brandColors[reference[1]] : undefined;
+    return typeof brandColor === 'string' && HEX_COLOR_PATTERN.test(brandColor) ? brandColor : null;
+}
+
+function resolveCoverColors(scheme: unknown, brandColors: Record<string, unknown>): PresentationCoverColors | null {
+    if (!isRecord(scheme) || !isRecord(scheme.colors)) {
+        return null;
+    }
+    const background = resolveThemeColor(scheme.colors.background, brandColors);
+    const text = resolveThemeColor(scheme.colors.text, brandColors);
+    if (!background || !text) {
+        return null;
+    }
+    return { background, text, muted: resolveThemeColor(scheme.colors.muted, brandColors) ?? text };
 }
 
 /**
- * Resolves the cover from the theme's schemes and its Title layout. The Title layout's scheme applies in both light
- * and dark mode; without one, the cover follows the theme's `light` and `dark` schemes. The title text's alignment
- * decides between a centered and a start-aligned cover.
+ * Resolves the cover from the theme's master and its Title layout, null where the master's schemes give no light
+ * colors. The Title layout's scheme applies in both light and dark mode; without one, or with one the master lacks,
+ * the cover follows the master's `light` and `dark` schemes. The `align` of the layout's title text decides between
+ * a centered and a start-aligned cover.
  */
-export function resolvePresentationCover(theme: ThemeFacts): PresentationCover {
-    const titleLayout = theme.layouts.find(layout => layout.key === 'title');
+export function resolvePresentationCover(
+    master: Record<string, unknown>,
+    titleLayout: Record<string, unknown> | null
+): PresentationCover | null {
+    if (!isRecord(master.schemes)) {
+        return null;
+    }
+    const schemes = master.schemes;
+    const brandColors = isRecord(master.brand) && isRecord(master.brand.colors) ? master.brand.colors : {};
     const layoutScheme =
-        titleLayout?.scheme !== undefined && Object.prototype.hasOwnProperty.call(theme.schemes, titleLayout.scheme)
+        typeof titleLayout?.scheme === 'string' && Object.prototype.hasOwnProperty.call(schemes, titleLayout.scheme)
             ? titleLayout.scheme
             : null;
+    const light = resolveCoverColors(schemes[layoutScheme ?? 'light'], brandColors);
+    if (!light) {
+        return null;
+    }
+    const objects: unknown[] = Array.isArray(titleLayout?.objects) ? titleLayout.objects : [];
+    const title = objects.find(object => isRecord(object) && object.id === 'title');
     return {
-        align: titleLayout?.titleAlign === 'center' ? 'center' : 'start',
-        light: getCoverColors(theme.schemes[layoutScheme ?? 'light']),
-        dark: layoutScheme ? null : getCoverColors(theme.schemes.dark)
+        align: isRecord(title) && title.align === 'center' ? 'center' : 'start',
+        light,
+        dark: layoutScheme ? null : resolveCoverColors(schemes.dark, brandColors)
     };
 }
 
-/**
- * What MarkdownPoint's readers say of a folder holding a presentation that opens: its pair's file names, what the
- * presentation holds, and its theme where MarkdownPoint reads it. Navigator's summary is made from it each time it is
- * shown, so a stored reading never keeps an earlier version's summary.
- */
-interface PresentationReading {
-    markdown: string;
-    json: string;
-    presentation: PresentationFacts;
-    theme: ThemeFacts | null;
+/** What a row shows of a presentation's theme. */
+interface ThemeFacts {
+    themeName: string;
+    size: { width: number; height: number } | null;
+    cover: PresentationCover | null;
 }
 
-/** A folder's reading as the database keeps it, null where the folder holds no presentation that opens. */
+/**
+ * What a row shows of a theme, from the records its `master.json` and `title.json` hold, each null where the file
+ * is missing or holds no record. A master of another format major or another type isn't read: the theme is then
+ * named by its key, with no size and no cover.
+ */
+function getThemeFacts(themeKey: string, master: Record<string, unknown> | null, titleLayout: Record<string, unknown> | null): ThemeFacts {
+    const readMaster = master && isReadableFormatVersion(master.markdownpoint) && master.type === 'master' ? master : null;
+    return {
+        themeName: getPresentationThemeName(themeKey, readMaster),
+        size: readMaster ? getSlideSize(readMaster) : null,
+        cover: readMaster ? resolvePresentationCover(readMaster, titleLayout) : null
+    };
+}
+
+/** What a folder's two files say of the presentation they hold: their names as the folder spells them, and their facts. */
+interface PairFacts {
+    markdown: string;
+    json: string;
+    themeKey: string;
+    slideCount: number;
+}
+
+/** What Navigator read of a folder holding a presentation, which its summary is made from. */
+type PresentationReading = PairFacts & ThemeFacts;
+
+/** A folder's reading as the database keeps it, null where the folder holds no presentation. */
 interface StoredPresentationReading {
     stamp: string;
     reading: PresentationReading | null;
 }
 
-/** The shape of a stored reading, which a stamp names so a record of another shape is read again; change it with that shape */
-const STORED_READING_VERSION = 1;
+/**
+ * The version of a stored reading, which a stamp names so a record of another version is read again. Raise it when a
+ * reading's shape changes or its files are read another way, because a stored reading is shown as it is for as long
+ * as its folder's files stay as they were.
+ */
+const STORED_READING_VERSION = 2;
 
 /** The database's store of readings, by folder path; a record read back can come from an earlier version. */
 export interface PresentationReadingStore {
@@ -210,15 +371,15 @@ export interface PresentationReadingStore {
     setPresentationReading(folderPath: string, reading: unknown): Promise<void>;
 }
 
-function getPresentationSummary(folderPath: string, { markdown, json, presentation, theme }: PresentationReading): PresentationSummary {
+function getPresentationSummary(folderPath: string, reading: PresentationReading): PresentationSummary {
     return {
         folderPath,
-        slidesPath: joinPath(folderPath, markdown),
-        companionPath: joinPath(folderPath, json),
-        slideCount: presentation.slides.length,
-        themeName: theme ? theme.name : getPresentationThemeName(presentation.theme),
-        size: theme ? { width: theme.size.width, height: theme.size.height } : null,
-        cover: theme ? resolvePresentationCover(theme) : null
+        slidesPath: joinPath(folderPath, reading.markdown),
+        companionPath: joinPath(folderPath, reading.json),
+        slideCount: reading.slideCount,
+        themeName: reading.themeName,
+        size: reading.size,
+        cover: reading.cover
     };
 }
 
@@ -239,8 +400,12 @@ function getThemeFolder(app: App, folderPath: string, themeKey: string): TFolder
     return folder instanceof TFolder ? folder : null;
 }
 
+/** The theme's `master.json` and `title.json`, each named so in any case, where the folder holds them. */
 function getThemeFiles(folder: TFolder | null): TFile[] {
-    return (folder?.children ?? []).filter((entry): entry is TFile => entry instanceof TFile && entry.name.toLowerCase().endsWith('.json'));
+    return (folder?.children ?? []).filter((entry): entry is TFile => {
+        const name = entry.name.toLowerCase();
+        return entry instanceof TFile && (name === MASTER_FILE_NAME || name === TITLE_LAYOUT_FILE_NAME);
+    });
 }
 
 function getThemeStamp(folder: TFolder | null): unknown[] | null {
@@ -252,11 +417,11 @@ function getThemeStamp(folder: TFolder | null): unknown[] | null {
 }
 
 /**
- * What a folder's reading rests on: the stored shape, the readers' commit, the folder's entries and the theme's JSON
- * files, each file by its time and size.
+ * What a folder's reading rests on: the stored reading's version, the folder's entries and the theme's two files,
+ * each file by its time and size.
  */
 function getStamp(folderStamp: unknown[], themeKey: string | null, themeStamp: unknown[] | null): string {
-    return JSON.stringify([STORED_READING_VERSION, READERS_COMMIT, folderStamp, themeKey, themeStamp]);
+    return JSON.stringify([STORED_READING_VERSION, folderStamp, themeKey, themeStamp]);
 }
 
 function isSameSummary(previous: PresentationSummary | null, next: PresentationSummary | null): boolean {
@@ -266,8 +431,8 @@ function isSameSummary(previous: PresentationSummary | null, next: PresentationS
 /**
  * Keeps an in-memory index of the vault's MarkdownPoint presentations.
  *
- * Roles (which paths are `slides.md` and `presentation.mdpoint` of a presentation that opens) are published together
- * with the presentation data. Row rendering, row height estimates and file visibility all read the same role map
+ * Roles (which paths are `slides.md` and `presentation.mdpoint` of a presentation) are published together with the
+ * presentation data. Row rendering, row height estimates and file visibility all read the same role map
  * synchronously, so they always agree: a pair that has not been read yet renders, measures and filters as ordinary files.
  *
  * Each folder's reading is stored in the database with the stamp of the files it was read from, so a folder whose files
@@ -277,8 +442,6 @@ export class PresentationService {
     private readonly app: App;
     // Resolves to the store of readings once the database is ready, or null when it isn't available
     private readonly getStore: () => Promise<PresentationReadingStore | null>;
-    private readonly loadReaders: () => PresentationReaders;
-    private loadedReaders: PresentationReaders | null = null;
     private readonly summaries = new Map<string, PresentationSummary>();
     private readonly roles = new Map<string, PresentationFileRole>();
     private readonly summaryListeners = new Map<string, Set<() => void>>();
@@ -288,8 +451,8 @@ export class PresentationService {
     // Folders found at start whose stored reading has not been checked yet; an event reads the folder instead
     private unrestoredFolders: Set<string> | null = null;
     // The presentation file read last, kept until its time or size changes or an event names it, so a save of slides.md
-    // doesn't read it again
-    private keptFile: { path: string; mtime: number; size: number; reading: PresentationFileReading } | null = null;
+    // doesn't read and parse it again
+    private keptFile: { path: string; mtime: number; size: number; facts: CompanionFacts | null } | null = null;
     private refreshTimer: number | null = null;
     // The reads of each quiet interval's folders, one after another
     private reads: Promise<void> = Promise.resolve();
@@ -298,11 +461,9 @@ export class PresentationService {
     private disposed = false;
     private ignoresCase: Promise<boolean> | null = null;
 
-    /** `loadReaders` gives MarkdownPoint's readers; it is called once, when a file that can belong to a presentation first needs them. */
-    constructor(app: App, getStore: () => Promise<PresentationReadingStore | null>, loadReaders: () => PresentationReaders) {
+    constructor(app: App, getStore: () => Promise<PresentationReadingStore | null>) {
         this.app = app;
         this.getStore = getStore;
-        this.loadReaders = loadReaders;
     }
 
     /**
@@ -380,15 +541,6 @@ export class PresentationService {
         };
     }
 
-    /**
-     * MarkdownPoint's readers, loaded at the first call. Every caller has a file at hand that can belong to a presentation,
-     * so a vault without one never loads them.
-     */
-    private readers(): PresentationReaders {
-        this.loadedReaders ??= this.loadReaders();
-        return this.loadedReaders;
-    }
-
     private getCompanionFolders(): Set<string> {
         const folderPaths = new Set<string>();
         for (const file of this.app.vault.getFiles()) {
@@ -443,7 +595,7 @@ export class PresentationService {
         try {
             // A stamp that matches names this version's stored shape, which the reading then has
             const { stamp, reading } = value as unknown as StoredPresentationReading;
-            const themeKey = reading?.presentation.theme ?? null;
+            const themeKey = reading?.themeKey ?? null;
             const themeStamp = themeKey === null ? null : getThemeStamp(getThemeFolder(this.app, folderPath, themeKey));
             if (stamp !== getStamp(getFolderStamp(folder), themeKey, themeStamp)) {
                 return undefined;
@@ -483,12 +635,11 @@ export class PresentationService {
         if (kind !== null) {
             this.queueFolder(folderPath);
             const folder = placed ? this.app.vault.getAbstractFileByPath(folderPath) : null;
-            if (folder instanceof TFolder && this.isPairName(name)) {
+            if (folder instanceof TFolder && isPairName(name)) {
                 // A pair's file coming or going decides whether the presentations inside its folder open
                 this.queueCompanionFoldersIn(folder);
             } else if (folder instanceof TFolder && kind === 'companion') {
                 // A presentation file coming or going decides whether the copies of saved versions beside it open
-                const { VERSIONS_FOLDER } = this.readers();
                 for (const child of folder.children) {
                     if (child instanceof TFolder && child.name.toLowerCase() === VERSIONS_FOLDER) {
                         this.queueCompanionFoldersIn(child);
@@ -497,19 +648,13 @@ export class PresentationService {
             }
             return;
         }
-        // Theme edits change the cover and details of the presentation around them, one still being read among them
+        // Edits to the theme's two files change the cover and details of the presentation around them, one still being
+        // read among them
         const themeMatch = THEME_FILE_PATH_PATTERN.exec(path);
         const themeOwnerPath = themeMatch ? (themeMatch[1] ?? '/') : null;
         if (themeOwnerPath !== null && holdsPresentationFile(this.app, themeOwnerPath)) {
             this.queueFolder(themeOwnerPath);
         }
-    }
-
-    /** Whether a name is one of a pair's two file names in any case, as MarkdownPoint's readers match names. */
-    private isPairName(name: string): boolean {
-        const { caselessKey } = this.readers();
-        const key = caselessKey(name);
-        return PAIR_NAMES.some(pairName => caselessKey(pairName) === key);
     }
 
     private queueCompanionFoldersIn(folder: TFolder): void {
@@ -567,11 +712,7 @@ export class PresentationService {
 
     /** Whether MarkdownPoint never opens a pair in the folder: one in a presentation's saved versions or inside another presentation. */
     private isExcluded(folder: TFolder, ignoresCase: boolean): boolean {
-        const readers = this.readers();
-        return (
-            isInSavedVersions(readers, folder.path, path => holdsPresentationFile(this.app, path), ignoresCase) ||
-            isInsidePresentation(readers, folder)
-        );
+        return isInSavedVersions(folder.path, path => holdsPresentationFile(this.app, path), ignoresCase) || isInsidePresentation(folder);
     }
 
     private async refreshFolder(folderPath: string): Promise<void> {
@@ -581,15 +722,14 @@ export class PresentationService {
             return;
         }
         // A folder without a presentation file, or one where MarkdownPoint never opens a pair, holds none and is not
-        // read; a reading stored for it goes at the next start once it holds no presentation file, unused until then.
-        // The presentation file is looked for first, so a folder without one doesn't load the readers.
+        // read; a reading stored for it goes at the next start once it holds no presentation file, unused until then
         if (!(folder instanceof TFolder) || !holdsPresentationFile(this.app, folderPath) || this.isExcluded(folder, ignoresCase)) {
             this.publish(folderPath, null);
             return;
         }
         // Each stamp is taken before its files are read, so a file that changes during the read is read again at the next start
         const folderStamp = getFolderStamp(folder);
-        let pair: Omit<PresentationReading, 'theme'> | null;
+        let pair: PairFacts | null;
         try {
             pair = await this.readPair(folder);
         } catch {
@@ -605,85 +745,69 @@ export class PresentationService {
         let themeStamp: unknown[] | null = null;
         let complete = true;
         if (pair) {
-            const themeFolder = getThemeFolder(this.app, folderPath, pair.presentation.theme);
+            const themeFolder = getThemeFolder(this.app, folderPath, pair.themeKey);
             themeStamp = getThemeStamp(themeFolder);
-            let theme: ThemeFacts | null = null;
+            let theme = getThemeFacts(pair.themeKey, null, null);
             try {
-                theme = await this.readTheme(pair.presentation.theme, themeFolder);
+                theme = await this.readTheme(pair.themeKey, themeFolder);
             } catch {
                 // A theme file that can't be read now, as one replaced, locked or not yet downloaded, leaves the
-                // presentation listed without its theme, as MarkdownPoint opens it; nothing is stored, so the file's
-                // next event or the next start reads it again
+                // presentation listed without its theme; nothing is stored, so the file's next event or the next
+                // start reads it again
                 complete = false;
             }
-            reading = { ...pair, theme };
+            reading = { ...pair, ...theme };
         }
         if (this.disposed) {
             return;
         }
         // Stored first, so a listener that throws while it is published leaves the reading stored
-        this.storeReading(
-            folderPath,
-            complete ? { stamp: getStamp(folderStamp, reading?.presentation.theme ?? null, themeStamp), reading } : null
-        );
+        this.storeReading(folderPath, complete ? { stamp: getStamp(folderStamp, reading?.themeKey ?? null, themeStamp), reading } : null);
         this.publish(folderPath, reading ? getPresentationSummary(folderPath, reading) : null);
     }
 
-    /** The folder's pair through MarkdownPoint's readers: its file names and what it holds when it opens, else null. */
-    private async readPair(folder: TFolder): Promise<Omit<PresentationReading, 'theme'> | null> {
-        const { findPresentationPair, readPresentationMarkdown } = this.readers();
-        const pair = findPresentationPair(folder.path, getFolderEntries(folder));
-        if (pair.kind !== 'pair') {
+    /**
+     * What the folder's pair says of its presentation, or null where the folder holds no pair, its presentation file
+     * isn't one of format major 1, or its `slides.md` states another presentation's id, as a copy of another
+     * presentation's file does. A file that can't be read now throws.
+     */
+    private async readPair(folder: TFolder): Promise<PairFacts | null> {
+        const pair = findPresentationPair(folder);
+        if (!pair) {
             return null;
         }
-        const files = folder.children.filter((entry): entry is TFile => entry instanceof TFile);
-        const companionFile = files.find(file => file.name === pair.json);
-        const slidesFile = files.find(file => file.name === pair.markdown);
-        if (!companionFile || !slidesFile) {
+        const facts = await this.readCompanion(pair.companion);
+        if (!facts || readSlidesId(await this.app.vault.cachedRead(pair.slides)) !== facts.id) {
             return null;
         }
-        const companion = await this.readCompanion(folder.path, companionFile);
-        const opened = readPresentationMarkdown(companion, {
-            name: slidesFile.name,
-            bytes: new Uint8Array(await this.app.vault.readBinary(slidesFile))
-        });
-        return opened.opens ? { markdown: slidesFile.name, json: companionFile.name, presentation: opened.presentation } : null;
+        return { markdown: pair.slides.name, json: pair.companion.name, themeKey: facts.themeKey, slideCount: facts.slideCount };
     }
 
-    private async readCompanion(folderPath: string, file: TFile): Promise<PresentationFileReading> {
+    private async readCompanion(file: TFile): Promise<CompanionFacts | null> {
         const kept = this.keptFile;
         if (kept && kept.path === file.path && kept.mtime === file.stat.mtime && kept.size === file.stat.size) {
-            return kept.reading;
+            return kept.facts;
         }
         // The time and size are taken before the read, so a file that changes during it is never taken as read
         const { mtime, size } = file.stat;
         const events = this.vaultEvents;
-        const reading = this.readers().readPresentationFile(folderPath, {
-            name: file.name,
-            bytes: new Uint8Array(await this.app.vault.readBinary(file))
-        });
+        const facts = readCompanionFacts(await this.app.vault.cachedRead(file));
         // An event during the read can name the file with its time and size unchanged, so only a quiet read is kept
         if (this.vaultEvents === events) {
-            this.keptFile = { path: file.path, mtime, size, reading };
+            this.keptFile = { path: file.path, mtime, size, facts };
         }
-        return reading;
+        return facts;
     }
 
-    /**
-     * The presentation's theme as MarkdownPoint reads it from the JSON files of its folder, or null where it doesn't;
-     * a file that can't be read now throws.
-     */
-    private async readTheme(themeKey: string, themeFolder: TFolder | null): Promise<ThemeFacts | null> {
+    /** What a row shows of the presentation's theme, from the two files its folder holds; a file that can't be read now throws. */
+    private async readTheme(themeKey: string, themeFolder: TFolder | null): Promise<ThemeFacts> {
         const files = getThemeFiles(themeFolder);
-        if (files.length === 0) {
-            return null;
-        }
-        const contents = await Promise.all(files.map(file => this.app.vault.readBinary(file)));
-        const reading = this.readers().readPresentationTheme(
-            themeKey,
-            files.map((file, at) => ({ name: file.name, bytes: new Uint8Array(contents[at]) }))
-        );
-        return reading.reads ? reading.theme : null;
+        const readRecord = async (name: string) => {
+            const file = files.find(candidate => candidate.name.toLowerCase() === name);
+            return file ? parseJsonRecord(await this.app.vault.cachedRead(file)) : null;
+        };
+        const [master, titleLayout] = await Promise.all([readRecord(MASTER_FILE_NAME), readRecord(TITLE_LAYOUT_FILE_NAME)]);
+        return getThemeFacts(themeKey, master, titleLayout);
     }
 
     private storeReading(folderPath: string, stored: StoredPresentationReading | null): void {
@@ -739,7 +863,7 @@ export function getPresentationService(): PresentationService | null {
     return activePresentationService;
 }
 
-/** Returns the file's role in a presentation that opens, or null for every other file. */
+/** Returns the file's role in a presentation, or null for every other file. */
 export function getPresentationFileRole(file: TFile): PresentationFileRole | null {
     return activePresentationService?.getRole(file.path) ?? null;
 }

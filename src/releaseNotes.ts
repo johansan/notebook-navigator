@@ -113,7 +113,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
             'New setting ==Open files when multi-selecting==. Turn it off to select several files without opening them.'
         ],
         fixed: [
-            'Notebook Navigator now loads its MarkdownPoint presentation reader only when it encounters a possible presentation file [#1623](https://github.com/johansan/notebook-navigator/issues/1623).',
+            'Notebook Navigator now reads MarkdownPoint presentations with a small reader of its own [#1623](https://github.com/johansan/notebook-navigator/issues/1623).',
             "The floating toolbar buttons on iPhone now look more like Obsidian's native buttons, with a thinner outline and less shadow [#1622](https://github.com/johansan/notebook-navigator/issues/1622)."
         ]
     },

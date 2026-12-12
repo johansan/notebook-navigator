@@ -392,6 +392,24 @@ function parseInlineArray(value: string): string[] | null {
 }
 
 /**
+ * Minimal `getFrontMatterInfo` implementation for Vitest: the YAML between a first line of `---` and the next one.
+ */
+export function getFrontMatterInfo(content: string): {
+    exists: boolean;
+    frontmatter: string;
+    from: number;
+    to: number;
+    contentStart: number;
+} {
+    const match = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/u.exec(content);
+    if (!match) {
+        return { exists: false, frontmatter: '', from: 0, to: 0, contentStart: 0 };
+    }
+    const from = match[0].indexOf('\n') + 1;
+    return { exists: true, frontmatter: match[1], from, to: from + match[1].length, contentStart: match[0].length };
+}
+
+/**
  * Minimal YAML parser for Vitest stubs.
  * Supports frontmatter patterns used by the plugin:
  * - `key: value`
