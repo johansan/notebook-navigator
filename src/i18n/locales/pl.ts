@@ -117,7 +117,7 @@ export const STRINGS_PL = {
             items: [
                 'Kliknij dowolny dzień, aby otworzyć lub utworzyć dziennik. Tygodnie, miesiące, kwartały i lata działają w ten sam sposób.',
                 'Wypełniona kropka pod dniem oznacza, że jest do niego dołączona notatka. Pusta kropka oznacza, że są do niego przypisane zadania do wykonania.',
-                'Jeśli notatka zawiera obrazek, pojawia się on jako tło dnia.'
+                'Jeśli notatka ma wyróżniony obraz, jest on wyświetlany jako tło dnia.'
             ],
             dateFilterCmdCtrl: 'Kliknij datę z `Cmd/Ctrl`, aby filtrować według tej daty na liście plików.',
             dateFilterOptionAlt: 'Kliknij datę z `Option/Alt`, aby filtrować według tej daty na liście plików.'
@@ -129,12 +129,12 @@ export const STRINGS_PL = {
     },
 
     templates: {
-        invalidTokens: 'Szablon "{name}" zawiera nieprawidłowe tokeny: {tokens}',
-        invalidFileNameTokens: 'Format nazwy pliku polecenia "{name}" zawiera nieprawidłowe tokeny: {tokens}',
-        readFailed: 'Nie udało się odczytać szablonu "{name}". Notatka została utworzona bez niego.',
+        invalidTokens: 'Szablon „{name}” zawiera nieprawidłowe tokeny: {tokens}',
+        invalidFileNameTokens: 'Format nazwy pliku polecenia „{name}” zawiera nieprawidłowe tokeny: {tokens}',
+        readFailed: 'Nie udało się odczytać szablonu „{name}”. Notatka została utworzona bez niego.',
         folderNotSet: 'Ustaw folder szablonów w Operacje na plikach i szablony > Szablony, zanim utworzysz notatki na podstawie szablonów.',
-        templateNotFound: 'Nie znaleziono szablonu "{name}".',
-        folderNotFound: 'Nie znaleziono folderu "{name}".',
+        templateNotFound: 'Nie znaleziono szablonu „{name}”.',
+        folderNotFound: 'Nie znaleziono folderu „{name}”.',
         templaterMissing: 'Wtyczka Templater nie jest zainstalowana. Zmień silnik szablonów w Operacje na plikach i szablony > Szablony.'
     },
 
@@ -143,9 +143,9 @@ export const STRINGS_PL = {
         noteExists: 'Notatka jest już w skrótach',
         tagExists: 'Tag jest już w skrótach',
         propertyExists: 'Atrybut jest już w skrótach',
-        invalidProperty: 'Nieprawidłowy atrybut',
+        invalidProperty: 'Nieprawidłowy skrót atrybutu',
         searchExists: 'Skrót wyszukiwania już istnieje',
-        emptySearchQuery: 'Wprowadź wyszukiwanie przed zapisaniem',
+        emptySearchQuery: 'Wpisz zapytanie przed zapisaniem',
         emptySearchName: 'Wprowadź nazwę przed zapisaniem wyszukiwania',
         add: 'Dodaj do skrótów',
         addNotesCount: 'Dodaj notatki do skrótów: {count}',
@@ -182,13 +182,13 @@ export const STRINGS_PL = {
         manualSort: 'Sortowanie ręczne',
         editSortOrder: 'Edytuj kolejność sortowania...',
         removeSortProperty: 'Usuń atrybut sortowania',
-        descendants: 'potomków',
+        descendants: 'elementów podrzędnych',
         subfolders: 'podfolderów',
         subtags: 'podtagów',
         childValues: 'wartości podrzędnych',
-        applySortAndGroupToDescendants: (target: string) => `Zastosuj sortowanie i grupowanie dla ${target}`,
-        applyAppearanceToDescendants: (target: string) => `Zastosuj wygląd dla ${target}`,
-        resetAppearanceInDescendants: (target: string) => `Zresetuj wygląd dla ${target}`,
+        applySortAndGroupToDescendants: (target: string) => `Zastosuj sortowanie i grupowanie do ${target}`,
+        applyAppearanceToDescendants: (target: string) => `Zastosuj wygląd do ${target}`,
+        resetAppearanceInDescendants: (target: string) => `Zresetuj wygląd ${target}`,
         showFolders: 'Pokaż nawigację', // Tooltip for button to show the navigation pane (English: Show navigation)
         reorderRootFolders: 'Zmień kolejność elementów',
         finishRootFolderReorder: 'Gotowe',
@@ -197,13 +197,13 @@ export const STRINGS_PL = {
         showDualPane: 'Pokaż oba panele', // Tooltip for button to show dual-pane layout (English: Show dual panes)
         showSinglePane: 'Pokaż jeden panel', // Tooltip for button to show single-pane layout (English: Show single pane)
         dualPaneAutoFallbackNotice:
-            'Podwójne panele są niedostępne, gdy pasek boczny jest zbyt wąski. Aby to zmienić, ustaw „Gdy pasek boczny jest zbyt wąski” na „Nic nie rób” w Ustawienia > Wygląd i zachowanie.',
+            'Podwójne panele są niedostępne, gdy panel boczny jest zbyt wąski. Aby to zmienić, ustaw „Gdy panel boczny jest zbyt wąski” na „Nic nie rób” w Ustawienia > Wygląd i zachowanie.',
         changeAppearance: 'Zmień wygląd', // Tooltip for button to change folder appearance settings (English: Change appearance)
         changeAppearanceCustomized: 'Zmień wygląd, dostosowany',
         showNotesFromSubfolders: 'Pokaż notatki z podfolderów',
         showFilesFromSubfolders: 'Pokaż pliki z podfolderów',
-        showNotesFromDescendants: 'Pokaż notatki z potomnych',
-        showFilesFromDescendants: 'Pokaż pliki z potomnych',
+        showNotesFromDescendants: 'Pokaż notatki z elementów podrzędnych',
+        showFilesFromDescendants: 'Pokaż pliki z elementów podrzędnych',
         search: 'Szukaj' // Tooltip for search button (English: Search)
     },
     // Search input
@@ -234,9 +234,9 @@ export const STRINGS_PL = {
                 fileNames: {
                     title: 'Nazwy plików i aliasy',
                     items: [
-                        '`word` Dopasuj notatki ze słowem "word" w nazwie wyświetlanej lub aliasie.',
+                        '`word` Dopasuj notatki ze słowem „word” w nazwie wyświetlanej lub aliasie.',
                         '`word1 word2` Każde słowo musi występować w nazwie wyświetlanej lub aliasach.',
-                        '`-word` Wyklucz notatki zawierające słowo "word" w nazwie wyświetlanej lub aliasie.',
+                        '`-word` Wyklucz notatki zawierające słowo „word” w nazwie wyświetlanej lub aliasie.',
                         '`"text"` Dopasuj tekst dosłownie; fraza rozpoczynająca się od cudzysłowu nigdy nie jest interpretowana jako tag, atrybut, data ani filtr (na przykład: `".F"`).',
                         '`-"text"` Wyklucz notatki zawierające dosłowny tekst w nazwie wyświetlanej lub aliasie.'
                     ]
@@ -274,10 +274,10 @@ export const STRINGS_PL = {
                     items: [
                         '`has:task` Uwzględnij notatki z nieukończonymi zadaniami.',
                         '`-has:task` Wyklucz notatki z nieukończonymi zadaniami.',
-                        '`folder:meetings` Uwzględnij notatki z folderu o nazwie `meetings`.',
+                        '`folder:meetings` Uwzględnij notatki z folderów, których nazwa zawiera `meetings`.',
                         '`folder:/work/meetings` Uwzględnij notatki tylko z `work/meetings` (bez podfolderów).',
                         '`folder:/` Uwzględnij notatki tylko z folderu głównego sejfu.',
-                        '`-folder:archive` Wyklucz notatki z folderu o nazwie `archive`.',
+                        '`-folder:archive` Wyklucz notatki z folderów, których nazwa zawiera `archive`.',
                         '`-folder:/archive` Wyklucz notatki tylko z `archive` (bez podfolderów).',
                         '`ext:md` Uwzględnij notatki z rozszerzeniem `md` (`ext:.md` jest również obsługiwane).',
                         '`-ext:pdf` Wyklucz notatki z rozszerzeniem `pdf`.',
@@ -304,7 +304,7 @@ export const STRINGS_PL = {
                         '`@2026-02` lub `@202602` Znajdź miesiąc kalendarzowy.',
                         '`@2026-W05` lub `@2026W05` Znajdź tydzień ISO.',
                         '`@2026-Q2` lub `@2026Q2` Znajdź kwartał kalendarzowy.',
-                        '`@13/02/2026` Formaty numeryczne z separatorami (`@07022026` jest zgodny z ustawieniami regionalnymi, w razie niejednoznaczności).',
+                        '`@13/02/2026` Formaty liczbowe z separatorami (w razie niejednoznaczności `@07022026` jest odczytywane według ustawień regionalnych).',
                         '`@2026-02-01..2026-02-07` Znajdź zakres dat włącznie z dniami granicznymi (obsługiwane są daty bez początku lub końca).',
                         '`@c:...` lub `@m:...` Wyszukaj według daty utworzenia lub modyfikacji.',
                         '`-@...` Wyklucz dopasowanie daty.'
@@ -352,14 +352,14 @@ export const STRINGS_PL = {
             openVersionHistory: 'Otwórz historię wersji',
             revealInFolder: 'Pokaż w folderze',
             revealInFinder: 'Pokaż w Finderze',
-            showInExplorer: 'Pokaż w eksploratorze systemowym',
-            openInDefaultApp: 'Otwórz w domyślnej aplikacji',
+            showInExplorer: 'Pokaż w menedżerze plików',
+            openInDefaultApp: 'Otwórz w aplikacji domyślnej',
             renameNote: 'Zmień nazwę notatki',
             renameFile: 'Zmień nazwę pliku',
             deleteNote: 'Usuń notatkę',
             deleteFile: 'Usuń plik',
-            setCalendarHighlight: 'Ustaw podświetlenie',
-            removeCalendarHighlight: 'Usuń podświetlenie',
+            setCalendarHighlight: 'Ustaw wyróżnienie',
+            removeCalendarHighlight: 'Usuń wyróżnienie',
             deleteMultipleNotes: 'Usuń notatki: {count}',
             deleteMultipleFiles: 'Usuń pliki: {count}',
             moveNoteToFolder: 'Przenieś notatkę do...',
@@ -380,7 +380,7 @@ export const STRINGS_PL = {
             addPropertyKey: 'Ustaw atrybut',
             removeTag: 'Usuń tag',
             removeAllTags: 'Usuń wszystkie tagi',
-            changeIcon: 'Zmień ikonkę',
+            changeIcon: 'Zmień ikonę',
             changeColor: 'Zmień kolor'
         },
         folder: {
@@ -400,7 +400,7 @@ export const STRINGS_PL = {
             removeFolderTemplate: 'Usuń szablon folderu',
             detachFolderNote: 'Odłącz notatkę folderu',
             deleteFolderNote: 'Usuń notatkę folderu',
-            changeIcon: 'Zmień ikonkę',
+            changeIcon: 'Zmień ikonę',
             changeColor: 'Zmień kolor',
             changeBackground: 'Zmień tło',
             excludeFolder: 'Ukryj folder',
@@ -415,7 +415,7 @@ export const STRINGS_PL = {
             deleteFolder: 'Usuń folder'
         },
         tag: {
-            changeIcon: 'Zmień ikonkę',
+            changeIcon: 'Zmień ikonę',
             changeColor: 'Zmień kolor',
             changeBackground: 'Zmień tło',
             showTag: 'Pokaż tag',
@@ -433,10 +433,10 @@ export const STRINGS_PL = {
         copy: {
             title: 'Kopiuj',
             name: 'nazwa',
-            noteLink: 'link do notatki',
-            fileLink: 'link do pliku',
-            noteLinkAsFootnote: 'link do notatki jako przypis',
-            fileLinkAsFootnote: 'link do pliku jako przypis',
+            noteLink: 'łącze do notatki',
+            fileLink: 'łącze do pliku',
+            noteLinkAsFootnote: 'łącze do notatki jako przypis',
+            fileLinkAsFootnote: 'łącze do pliku jako przypis',
             noteEmbed: 'osadzenie notatki',
             fileEmbed: 'osadzenie pliku',
             obsidianUrl: 'adres URL Obsidian',
@@ -447,7 +447,7 @@ export const STRINGS_PL = {
             title: 'Styl',
             copy: 'Kopiuj styl',
             paste: 'Wklej styl',
-            removeIcon: 'Usuń ikonkę',
+            removeIcon: 'Usuń ikonę',
             removeColor: 'Usuń kolor',
             removeBackground: 'Usuń tło',
             clear: 'Wyczyść styl'
@@ -496,9 +496,9 @@ export const STRINGS_PL = {
     modals: {
         bulkApply: {
             applyButton: 'Zastosuj',
-            applySortAndGroupTitle: (target: string) => `Zastosuj sortowanie i grupowanie dla ${target}?`,
-            applyAppearanceTitle: (target: string) => `Zastosuj wygląd dla ${target}?`,
-            resetAppearanceTitle: (target: string) => `Zresetować wygląd dla ${target}?`,
+            applySortAndGroupTitle: (target: string) => `Zastosować sortowanie i grupowanie do ${target}?`,
+            applyAppearanceTitle: (target: string) => `Zastosować wygląd do ${target}?`,
+            resetAppearanceTitle: (target: string) => `Zresetować wygląd ${target}?`,
             applyAppearanceMessage: (count: number, replacedCount: number) =>
                 `Wygląd zmieni się dla ${count} ${count === 1 ? 'elementu' : 'elementów'}. Zastąpione istniejące niestandardowe wyglądy: ${replacedCount}. Zapisane preferencje wyglądu zostaną skopiowane jednorazowo; sortowanie i grupowanie pozostaną bez zmian. Przyszłe zmiany i nowe elementy podrzędne nie będą połączone.`,
             resetAppearanceMessage: (count: number) =>
@@ -537,7 +537,7 @@ export const STRINGS_PL = {
             summary: 'Utwórz jedną notatkę z {count} notatek w {folder}.',
             frontmatterRule: 'Frontmatter z pierwszej notatki zostaje zachowany. Frontmatter z pozostałych notatek zostaje usunięty.',
             crossFolderWarning:
-                'Notatki źródłowe znajdują się w różnych folderach. Linki względne i osadzenia mogą przestać działać w scalonej notatce.',
+                'Notatki źródłowe znajdują się w różnych folderach. Łącza względne i osadzenia mogą przestać działać w scalonej notatce.',
             outputName: 'Nazwa wyjściowa',
             outputNameDesc: 'Scalona notatka zostanie utworzona w folderze pokazanym powyżej.',
             outputNamePlaceholder: 'Scalone notatki',
@@ -607,13 +607,13 @@ export const STRINGS_PL = {
             previewItem: (index: number) => `Folder ${index}`
         },
         iconPicker: {
-            searchPlaceholder: 'Wyszukaj ikonki...',
+            searchPlaceholder: 'Szukaj ikon...',
             recentlyUsedHeader: 'Ostatnio używane',
-            emptyStateSearch: 'Zacznij pisać, aby wyszukać ikonki',
-            emptyStateNoResults: 'Nie znaleziono ikonek',
+            emptyStateSearch: 'Zacznij pisać, aby wyszukać ikony',
+            emptyStateNoResults: 'Nie znaleziono ikon',
             showingResultsInfo: 'Wyświetlono 50 wyników z {count}. Wpisz więcej, aby zawęzić wyniki.',
-            emojiInstructions: 'Wpisz lub wklej dowolną emotkę, aby użyć jej jako ikonki',
-            removeIcon: 'Usuń ikonkę',
+            emojiInstructions: 'Wpisz lub wklej dowolną emotkę, aby użyć jej jako ikony',
+            removeIcon: 'Usuń ikonę',
             removeFromRecents: 'Usuń z ostatnich',
             allTabLabel: 'Wszystkie'
         },
@@ -621,7 +621,7 @@ export const STRINGS_PL = {
             addRuleAria: 'Dodaj regułę'
         },
         interfaceIcons: {
-            title: 'Ikonki interfejsu',
+            title: 'Ikony interfejsu',
             fileItemsSection: 'Elementy pliku',
             items: {
                 'nav-shortcuts': 'Skróty',
@@ -693,7 +693,7 @@ export const STRINGS_PL = {
             tabIcon: 'Ikona',
             tabColor: 'Kolor',
             tabBackground: 'Tło',
-            resetIcon: 'Usuń ikonkę',
+            resetIcon: 'Usuń ikonę',
             resetColor: 'Usuń kolor',
             resetBackground: 'Usuń tło',
             clear: 'Wyczyść styl',
@@ -756,8 +756,8 @@ export const STRINGS_PL = {
             newFolderTitle: 'Nowy folder',
             renameFolderTitle: 'Zmień nazwę folderu',
             renameFileTitle: 'Zmień nazwę pliku',
-            deleteFolderTitle: "Usunąć '{name}'?",
-            deleteFileTitle: "Usunąć '{name}'?",
+            deleteFolderTitle: 'Usunąć „{name}”?',
+            deleteFileTitle: 'Usunąć „{name}”?',
             deleteFileAttachmentsTitle: 'Usunąć załączniki pliku?',
             moveFileConflictTitle: 'Konflikt przenoszenia',
             folderNamePrompt: 'Wprowadź nazwę folderu:',
@@ -799,7 +799,7 @@ export const STRINGS_PL = {
             }
         },
         homepage: {
-            placeholder: 'Wyszukaj pliki...',
+            placeholder: 'Szukaj plików...',
             instructions: {
                 navigate: 'aby przejść',
                 select: 'aby ustawić stronę główną',
@@ -824,11 +824,11 @@ export const STRINGS_PL = {
             icon: 'Ikona',
             placement: 'Przycisk',
             placementNone: 'Brak',
-            placementRibbon: 'Wstążka',
+            placementRibbon: 'Pasek boczny',
             placementTabBar: 'Pasek kart'
         },
         templateFile: {
-            placeholder: 'Wyszukaj szablony...',
+            placeholder: 'Szukaj szablonów...',
             instructions: {
                 navigate: 'aby przejść',
                 select: 'aby wybrać szablon',
@@ -836,7 +836,7 @@ export const STRINGS_PL = {
             }
         },
         navigationBanner: {
-            placeholder: 'Wyszukaj obrazy...',
+            placeholder: 'Szukaj obrazów...',
             svgMissingDimensions: 'Wybrany plik SVG nie definiuje szerokości, wysokości ani viewBox.',
             instructions: {
                 navigate: 'aby przejść',
@@ -875,9 +875,9 @@ export const STRINGS_PL = {
             showInNavigation: 'Pokaż w nawigacji',
             showInList: 'Pokaż na liście',
             showInFileMenu: 'Pokaż w menu pliku',
-            toggleAllInNavigation: 'Przełącz wszystkie w nawigacji',
-            toggleAllInList: 'Przełącz wszystkie na liście',
-            toggleAllInFileMenu: 'Przełącz wszystkie w menu pliku',
+            toggleAllInNavigation: 'Wszystkie w nawigacji',
+            toggleAllInList: 'Wszystkie na liście',
+            toggleAllInFileMenu: 'Wszystkie w menu pliku',
             applyButton: 'Zastosuj',
             emptyState: 'Nie znaleziono kluczy atrybutów.'
         },
@@ -900,7 +900,7 @@ export const STRINGS_PL = {
             createFolder: 'Nie udało się utworzyć folderu: {error}',
             createFile: 'Nie udało się utworzyć pliku: {error}',
             renameFolder: 'Nie udało się zmienić nazwy folderu: {error}',
-            renameFolderNoteConflict: 'Nie można zmienić nazwy: "{name}" już istnieje w tym folderze',
+            renameFolderNoteConflict: 'Nie można zmienić nazwy: „{name}” już istnieje w tym folderze',
             renameFile: 'Nie udało się zmienić nazwy pliku: {error}',
             deleteFolder: 'Nie udało się usunąć folderu: {error}',
             deleteFile: 'Nie udało się usunąć pliku: {error}',
@@ -914,17 +914,17 @@ export const STRINGS_PL = {
             duplicateFolder: 'Nie udało się zduplikować folderu: {error}',
             openVersionHistory: 'Nie udało się otworzyć historii wersji: {error}',
             versionHistoryNotFound: 'Nie znaleziono polecenia historii wersji. Upewnij się, że Obsidian Sync jest włączony.',
-            revealInExplorer: 'Nie udało się pokazać pliku w eksploratorze systemowym: {error}',
-            openInDefaultApp: 'Nie udało się otworzyć w domyślnej aplikacji: {error}',
-            openInDefaultAppNotAvailable: 'Otwieranie w domyślnej aplikacji nie jest dostępne na tej platformie',
+            revealInExplorer: 'Nie udało się pokazać pliku w menedżerze plików: {error}',
+            openInDefaultApp: 'Nie udało się otworzyć w aplikacji domyślnej: {error}',
+            openInDefaultAppNotAvailable: 'Otwieranie w aplikacji domyślnej nie jest dostępne na tej platformie',
             folderNoteAlreadyExists: 'Notatka folderu już istnieje',
-            folderAlreadyExists: 'Folder "{name}" już istnieje',
+            folderAlreadyExists: 'Folder „{name}” już istnieje',
             folderNotesDisabled: 'Włącz notatki folderu w ustawieniach, aby przekształcić pliki',
             folderNoteAlreadyLinked: 'Ten plik pełni już funkcję notatki folderu',
             folderNoteNotFound: 'Brak notatki folderu w wybranym folderze',
             folderNoteUnsupportedExtension: 'Nieobsługiwane rozszerzenie pliku: {extension}',
             folderNoteMoveFailed: 'Nie udało się przenieść pliku podczas konwersji: {error}',
-            folderNoteRenameConflict: 'Plik o nazwie "{name}" już istnieje w folderze',
+            folderNoteRenameConflict: 'Plik o nazwie „{name}” już istnieje w folderze',
             folderNoteConversionFailed: 'Nie udało się przekształcić pliku na notatkę folderu',
             folderNoteConversionFailedWithReason: 'Nie udało się przekształcić pliku na notatkę folderu: {error}',
             folderNoteOpenFailed: 'Przekształcono plik, ale nie udało się otworzyć notatki folderu: {error}',
@@ -937,7 +937,7 @@ export const STRINGS_PL = {
             noFileSelected: 'Żaden plik nie jest wybrany'
         },
         warnings: {
-            linkBreakingNameCharacters: 'Ta nazwa zawiera znaki, które psują linki Obsidian: #, |, ^, %%, [[, ]].',
+            linkBreakingNameCharacters: 'Ta nazwa zawiera znaki, które psują łącza w Obsidian: #, |, ^, %%, [[, ]].',
             forbiddenNameCharactersAllPlatforms: 'Nazwy nie mogą zaczynać się od kropki ani zawierać : lub /.',
             forbiddenNameCharactersWindows: 'Znaki zarezerwowane przez system Windows są niedozwolone: <, >, ", \\, |, ?, *.'
         },
@@ -949,15 +949,15 @@ export const STRINGS_PL = {
         notifications: {
             deletedMultipleFiles: 'Usunięto pliki: {count}',
             movedMultipleFiles: 'Przeniesiono pliki ({count}) do {folder}',
-            folderNoteConversionSuccess: 'Przekształcono plik na notatkę folderu w "{name}"',
-            folderMoved: 'Przeniesiono folder "{name}"',
+            folderNoteConversionSuccess: 'Przekształcono plik w notatkę folderu w „{name}”',
+            folderMoved: 'Przeniesiono folder „{name}”',
             deepLinkCopied: 'Adres URL Obsidian skopiowany do schowka',
             nameCopied: 'Nazwa skopiowana do schowka',
             pathCopied: 'Ścieżka skopiowana do schowka',
             relativePathCopied: 'Ścieżka względna skopiowana do schowka',
-            linkCopied: 'Link skopiowany do schowka',
-            footnoteLinkCopied: 'Link przypisu skopiowany do schowka',
-            embedLinkCopied: 'Link osadzenia skopiowany do schowka',
+            linkCopied: 'Łącze skopiowane do schowka',
+            footnoteLinkCopied: 'Łącze przypisu skopiowane do schowka',
+            embedLinkCopied: 'Łącze osadzenia skopiowane do schowka',
             tagAddedToNote: 'Dodano tag do 1 notatki',
             tagAddedToNotes: 'Dodano tag do wielu ({count}) notatek',
             tagRemovedFromNote: 'Usunięto tag z 1 notatki',
@@ -979,7 +979,7 @@ export const STRINGS_PL = {
             iconPackUpdated: '{provider} zaktualizowano ({version})',
             iconPackRemoved: '{provider} usunięto',
             iconPackLoadFailed: 'Nie udało się wczytać {provider}',
-            hiddenFileReveal: 'Plik jest ukryty. Aby go wyświetlić, włącz opcję "Pokaż ukryte elementy".'
+            hiddenFileReveal: 'Plik jest ukryty. Aby go wyświetlić, włącz opcję „Pokaż ukryte elementy”.'
         },
         confirmations: {
             deleteMultipleFiles: 'Czy na pewno chcesz usunąć wiele ({count}) plików?',
@@ -994,13 +994,13 @@ export const STRINGS_PL = {
     dragDrop: {
         errors: {
             cannotMoveIntoSelf: 'Nie można przenieść do tego samego lub podrzędnego folderu.',
-            itemAlreadyExists: 'Element o nazwie "{name}" już istnieje w tej lokalizacji.',
+            itemAlreadyExists: 'Element o nazwie „{name}” już istnieje w tej lokalizacji.',
             failedToMove: 'Nie udało się przenieść: {error}',
-            failedToCopy: 'Nie udało się skopiować "{name}": {error}',
-            failedToAddTag: 'Nie udało się dodać tagu "{tag}"',
+            failedToCopy: 'Nie udało się skopiować „{name}”: {error}',
+            failedToAddTag: 'Nie udało się dodać tagu „{tag}”',
             failedToSetProperty: 'Nie udało się zaktualizować atrybutu: {error}',
             failedToClearTags: 'Nie udało się wyczyścić tagów',
-            failedToMoveFolder: 'Nie udało się przenieść folderu "{name}"',
+            failedToMoveFolder: 'Nie udało się przenieść folderu „{name}”',
             failedToImportFiles: 'Nie udało się zaimportować: {names}'
         },
         notifications: {
@@ -1027,7 +1027,7 @@ export const STRINGS_PL = {
     // Plugin commands
     commands: {
         open: 'Otwórz', // Command palette: Opens the Notebook Navigator view (English: Open)
-        toggleLeftSidebar: 'Przełącz lewy pasek boczny', // Command palette: Toggles left sidebar, opening Notebook Navigator when uncollapsing (English: Toggle left sidebar)
+        toggleLeftSidebar: 'Lewy panel boczny', // Command palette: Toggles left sidebar, opening Notebook Navigator when uncollapsing (English: Toggle left sidebar)
         openHomepage: 'Otwórz stronę główną', // Command palette: Opens the Notebook Navigator view and loads the homepage file (English: Open homepage)
         openDailyNote: 'Otwórz dziennik',
         openWeeklyNote: 'Otwórz notatkę tygodnia',
@@ -1040,9 +1040,9 @@ export const STRINGS_PL = {
         revealFile: 'Pokaż plik', // Command palette: Reveals and selects the currently active file in the navigator (English: Reveal file)
         search: 'Szukaj', // Command palette: Toggle search in the file list (English: Search)
         searchVaultRoot: 'Szukaj w całym sejfie', // Command palette: Selects the vault root folder and focuses search with subfolders included (English: Search whole vault)
-        toggleDualPane: 'Przełącz układ podwójnego panelu', // Command palette: Toggles between single-pane and dual-pane layout (English: Toggle dual pane layout)
-        toggleDualPaneOrientation: 'Przełącz orientację podwójnego panelu', // Command palette: Toggles dual-pane orientation between horizontal and vertical (English: Toggle dual pane orientation)
-        toggleCalendar: 'Przełącz kalendarz', // Command palette: Toggles showing the calendar overlay in the navigation pane (English: Toggle calendar)
+        toggleDualPane: 'Układ dwóch paneli', // Command palette: Toggles between single-pane and dual-pane layout (English: Toggle dual pane layout)
+        toggleDualPaneOrientation: 'Orientacja układu dwóch paneli', // Command palette: Toggles dual-pane orientation between horizontal and vertical (English: Toggle dual pane orientation)
+        toggleCalendar: 'Kalendarz', // Command palette: Toggles showing the calendar overlay in the navigation pane (English: Toggle calendar)
         selectVaultProfile: 'Wybierz profil sejfu', // Command palette: Opens a modal to choose a different vault profile (English: Switch vault profile)
         selectVaultProfile1: 'Wybierz profil sejfu 1', // Command palette: Activates the first vault profile without opening the modal (English: Select vault profile 1)
         selectVaultProfile2: 'Wybierz profil sejfu 2', // Command palette: Activates the second vault profile without opening the modal (English: Select vault profile 2)
@@ -1054,9 +1054,9 @@ export const STRINGS_PL = {
         mergeNotes: 'Scal notatki', // Command palette: Creates one note from selected Markdown notes (English: Merge notes)
         selectNextFile: 'Wybierz następny plik', // Command palette: Selects the next file in the current view (English: Select next file)
         selectPreviousFile: 'Wybierz poprzedni plik', // Command palette: Selects the previous file in the current view (English: Select previous file)
-        navigateBack: 'Nawiguj wstecz',
-        navigateForward: 'Nawiguj do przodu',
-        convertToFolderNote: 'Przekształć na notatkę folderu', // Command palette: Converts the active file into a folder note with a new folder (English: Convert to folder note)
+        navigateBack: 'Wstecz',
+        navigateForward: 'Naprzód',
+        convertToFolderNote: 'Przekształć w notatkę folderu', // Command palette: Converts the active file into a folder note with a new folder (English: Convert to folder note)
         setAsFolderNote: 'Ustaw jako notatkę folderu', // Command palette: Renames the active file to its folder note name (English: Set as folder note)
         detachFolderNote: 'Odłącz notatkę folderu', // Command palette: Renames the active folder note to a new name (English: Detach folder note)
         pinAllFolderNotes: 'Przypnij wszystkie notatki folderu', // Command palette: Pins all folder notes to shortcuts (English: Pin all folder notes)
@@ -1065,13 +1065,13 @@ export const STRINGS_PL = {
         navigateToProperty: 'Przejdź do atrybutu', // Command palette: Navigate to a property key or value using fuzzy search (English: Navigate to property)
         addShortcut: 'Dodaj do skrótów', // Command palette: Adds or removes the current file, folder, tag, or property from shortcuts (English: Add to shortcuts)
         openShortcut: 'Otwórz skrót {number}',
-        toggleDescendants: 'Przełącz potomków', // Command palette: Toggles showing notes from descendants (English: Toggle descendants)
-        toggleHidden: 'Przełącz ukryte foldery, tagi i notatki', // Command palette: Toggles showing hidden items (English: Toggle hidden items)
-        toggleTagSort: 'Przełącz sortowanie tagów', // Command palette: Toggles between alphabetical and frequency tag sorting (English: Toggle tag sort order)
-        toggleTagsBySelection: 'Przełącz tagi według wyboru',
-        togglePropertiesBySelection: 'Przełącz atrybuty według wyboru',
-        toggleCompactMode: 'Przełącz tryb kompaktowy', // Command palette: Toggles list mode between standard and compact (English: Toggle compact mode)
-        togglePinnedSection: 'Przełącz przypiętą sekcję',
+        toggleDescendants: 'Notatki z elementów podrzędnych', // Command palette: Toggles showing notes from descendants (English: Toggle descendants)
+        toggleHidden: 'Ukryte foldery, tagi i notatki', // Command palette: Toggles showing hidden items (English: Toggle hidden items)
+        toggleTagSort: 'Kolejność sortowania tagów', // Command palette: Toggles between alphabetical and frequency tag sorting (English: Toggle tag sort order)
+        toggleTagsBySelection: 'Filtrowanie tagów według wyboru',
+        togglePropertiesBySelection: 'Filtrowanie atrybutów według wyboru',
+        toggleCompactMode: 'Tryb kompaktowy', // Command palette: Toggles list mode between standard and compact (English: Toggle compact mode)
+        togglePinnedSection: 'Sekcja przypiętych notatek',
         collapseExpand: 'Zwiń / rozwiń wszystkie elementy nawigacji', // Command palette: Collapse or expand all folders and tags (English: Collapse / expand all navigation items)
         collapseExpandListGroups: 'Zwiń / rozwiń wszystkie grupy listy',
         collapseExpandSelectedItem: 'Zwiń / rozwiń wybrany element',
@@ -1164,7 +1164,7 @@ export const STRINGS_PL = {
                     desktopAppearance: 'Wygląd na komputerze',
                     mobileAppearance: 'Wygląd mobilny',
                     appearance: 'Wygląd',
-                    icons: 'Ikonki',
+                    icons: 'Ikony',
                     formatting: 'Formatowanie'
                 }
             },
@@ -1228,14 +1228,14 @@ export const STRINGS_PL = {
                 }
             },
             frontmatterFields: {
-                label: 'Pola metadanych',
-                description: 'Pola metadanych dla nazw wyświetlanych, znaczników czasu, ikon i kolorów.'
+                label: 'Pola frontmattera',
+                description: 'Pola frontmattera dla nazw wyświetlanych, znaczników czasu, ikon i kolorów.'
             },
             fileDisplay: {
                 label: 'Wyświetlanie plików',
                 description: 'Tytuły, tekst podglądu, wyróżnione obrazy, tagi, atrybuty, daty, liczba słów i liczba znaków.',
                 groups: {
-                    icon: 'Ikonka',
+                    icon: 'Ikona',
                     title: 'Tytuł',
                     previewText: 'Tekst podglądu',
                     featureImage: 'Wyróżniony obraz',
@@ -1249,12 +1249,13 @@ export const STRINGS_PL = {
             },
             calendar: {
                 label: 'Kalendarz',
-                description: 'Wyświetlanie kalendarza, notatki dat, szablony, ustawienia regionalne i położenie paska bocznego.',
+                description:
+                    'Wyświetlanie kalendarza, notatki przypisane do dat, szablony, ustawienia regionalne i położenie kalendarza w panelach bocznych.',
                 groups: {
                     appearance: 'Wygląd',
-                    leftSidebar: 'Lewy pasek boczny',
+                    leftSidebar: 'Lewy panel boczny',
                     calendarIntegration: 'Integracja z kalendarzem',
-                    rightSidebar: 'Prawy pasek boczny'
+                    rightSidebar: 'Prawy panel boczny'
                 }
             },
             iconPacks: {
@@ -1408,7 +1409,7 @@ export const STRINGS_PL = {
             },
             separateFileCounts: {
                 name: 'Pokaż bieżącą i podrzędną liczbę plików oddzielnie',
-                desc: 'Wyświetla liczbę plików jako "bieżące ▾ podrzędne" dla folderów, tagów i atrybutów.'
+                desc: 'Wyświetla liczbę plików jako „bieżące ▾ podrzędne” dla folderów, tagów i atrybutów.'
             },
             defaultGrouping: {
                 name: 'Domyślne grupowanie',
@@ -1446,19 +1447,19 @@ export const STRINGS_PL = {
             },
             defaultListMode: {
                 name: 'Domyślny tryb listy',
-                desc: 'Wybierz domyślny układ listy. Opcja "Standardowy" wyświetla tytuł, datę, opis i tekst podglądu. Opcja "Kompaktowy" wyświetla tylko tytuł. Można to zmienić dla konkretnych folderów.',
+                desc: 'Wybierz domyślny układ listy. Opcja „Standardowy” wyświetla tytuł, datę, opis i tekst podglądu. Opcja „Kompaktowy” wyświetla tylko tytuł. Można to zmienić dla konkretnych folderów.',
                 options: {
                     standard: 'Standardowy',
                     compact: 'Kompaktowy'
                 }
             },
             showFileIcons: {
-                name: 'Pokaż ikonki plików',
-                desc: 'Wyświetla ikonki plików z wyrównaniem do lewej strony. Wyłączenie tej opcji powoduje usunięcie zarówno ikonek, jak i wcięć. Priorytet: ikonka nieukończonych zadań > ikonka niestandardowa > ikonka folderu > ikonka nazwy pliku > ikonka typu pliku > ikonka domyślna.'
+                name: 'Pokaż ikony plików',
+                desc: 'Wyświetla ikony plików z wyrównaniem do lewej strony. Wyłączenie tej opcji powoduje usunięcie zarówno ikon, jak i wcięć. Priorytet: ikona nieukończonych zadań > ikona niestandardowa > ikona folderu > ikona nazwy pliku > ikona typu pliku > ikona domyślna.'
             },
             unfinishedTaskIcon: {
-                name: 'Ikonka nieukończonych zadań',
-                desc: 'Zastępuje ikonkę pliku, gdy notatka zawiera nieukończone zadania.',
+                name: 'Ikona nieukończonych zadań',
+                desc: 'Zastępuje ikonę pliku, gdy notatka zawiera nieukończone zadania.',
                 options: {
                     disabled: 'Wyłączone',
                     compact: 'Tryb kompaktowy',
@@ -1466,8 +1467,8 @@ export const STRINGS_PL = {
                 }
             },
             useFolderIcon: {
-                name: 'Użyj ikonki folderu',
-                desc: 'Wyświetla ikonkę folderu nadrzędnego, gdy nie ustawiono niestandardowej ikonki pliku. Kolor folderu jest używany, gdy nie ustawiono niestandardowego koloru pliku.'
+                name: 'Użyj ikony folderu',
+                desc: 'Wyświetla ikonę folderu nadrzędnego, gdy nie ustawiono niestandardowej ikony pliku. Kolor folderu jest używany, gdy nie ustawiono niestandardowego koloru pliku.'
             },
             showFileTaskProgress: {
                 name: 'Postęp zadań',
@@ -1475,7 +1476,7 @@ export const STRINGS_PL = {
             },
             showFileTaskProgressBar: {
                 name: 'Postęp zadań: pasek postępu',
-                desc: 'Wyświetla pasek postępu obok ikonki zadań.'
+                desc: 'Wyświetla pasek postępu obok ikony zadań.'
             },
             showFileTaskProgressCount: {
                 name: 'Postęp zadań: liczba zadań',
@@ -1494,31 +1495,31 @@ export const STRINGS_PL = {
                 desc: 'Ustaw kolor tła używany, gdy notatka zawiera nieukończone zadania.'
             },
             showFileNameIcons: {
-                name: 'Ikonki na podstawie nazwy pliku',
-                desc: 'Przypisuje ikonki do plików na podstawie tekstu w ich nazwach.'
+                name: 'Ikony na podstawie nazwy pliku',
+                desc: 'Przypisuje ikony do plików na podstawie tekstu w ich nazwach.'
             },
             fileNameIconMap: {
-                name: 'Przypisanie ikonek na podstawie nazwy pliku',
-                desc: 'Pliki zawierające dany tekst otrzymują określoną ikonkę. Jedno przypisanie na linię: tekst=ikonka',
+                name: 'Przypisanie ikon na podstawie nazwy pliku',
+                desc: 'Pliki zawierające dany tekst w nazwie otrzymują określoną ikonę. Jedno przypisanie na wiersz: tekst=ikona',
                 placeholder: '# tekst=ikona\nspotkanie=ph-calendar\nfaktura=ph-receipt',
                 editTooltip: 'Edytuj przypisania'
             },
             showFileTypeIcons: {
-                name: 'Ikonki według typu pliku',
-                desc: 'Przypisuje ikonki do plików na podstawie ich rozszerzeń.'
+                name: 'Ikony według typu pliku',
+                desc: 'Przypisuje ikony do plików na podstawie ich rozszerzeń.'
             },
             fileTypeIconPreset: {
-                name: 'Ustawienie wstępne ikonek plików',
-                desc: 'Wybierz wbudowane ikonki lub ustawienie wstępne pakietu ikonek. Niestandardowe reguły rozszerzeń zastępują to ustawienie wstępne.',
+                name: 'Ustawienie wstępne ikon plików',
+                desc: 'Wybierz wbudowane ikony lub ustawienie wstępne pakietu ikon. Niestandardowe reguły rozszerzeń zastępują to ustawienie wstępne.',
                 options: {
-                    builtIn: 'Wbudowane ikonki'
+                    builtIn: 'Wbudowane ikony'
                 },
-                notInstalledWarning: 'Ten pakiet ikonek nie jest zainstalowany. Zamiast niego są wyświetlane wbudowane ikonki.'
+                notInstalledWarning: 'Ten pakiet ikon nie jest zainstalowany. Zamiast niego są wyświetlane wbudowane ikony.'
             },
             fileTypeIconMap: {
-                name: 'Przypisanie ikonek na podstawie typu pliku',
-                desc: 'Pliki z danym rozszerzeniem otrzymują określoną ikonkę. Jedno przypisanie na linię: rozszerzenie=ikonka',
-                placeholder: '# rozszerzenie=ikonka\ncpp=ph-file-code\npdf=ph-file-pdf',
+                name: 'Przypisanie ikon na podstawie typu pliku',
+                desc: 'Pliki z danym rozszerzeniem otrzymują określoną ikonę. Jedno przypisanie na wiersz: rozszerzenie=ikona',
+                placeholder: '# rozszerzenie=ikona\ncpp=ph-file-code\npdf=ph-file-pdf',
                 editTooltip: 'Edytuj przypisania'
             },
             compactItemHeight: {
@@ -1547,12 +1548,12 @@ export const STRINGS_PL = {
                 desc: 'Używa kolorów folderów na etykietach folderów nadrzędnych.'
             },
             showParentFolderIcon: {
-                name: 'Pokaż ikonkę folderu nadrzędnego',
-                desc: 'Wyświetla ikonki folderów obok etykiet folderów nadrzędnych.'
+                name: 'Pokaż ikonę folderu nadrzędnego',
+                desc: 'Wyświetla ikony folderów obok etykiet folderów nadrzędnych.'
             },
             showQuickActions: {
                 name: 'Pokaż szybkie czynności',
-                desc: 'Wyświetla przyciski akcji po najechaniu kursorem na pliki. Wyróżnij ikonkę, aby wyświetlić czynność.'
+                desc: 'Wyświetla przyciski akcji po najechaniu kursorem na pliki. Za pomocą przycisków wybierz, które akcje mają być widoczne.'
             },
             dualPane: {
                 name: 'Układ podwójnego panelu',
@@ -1567,7 +1568,7 @@ export const STRINGS_PL = {
                 }
             },
             narrowSidebarBehavior: {
-                name: 'Gdy pasek boczny jest zbyt wąski',
+                name: 'Gdy panel boczny jest zbyt wąski',
                 desc: 'Wybierz, co się dzieje, gdy panel nawigacji i panel listy nie mieszczą się obok siebie.',
                 options: {
                     none: 'Nic nie rób',
@@ -1576,16 +1577,16 @@ export const STRINGS_PL = {
                 }
             },
             narrowSidebarThresholdMode: {
-                name: 'Próg wąskiego paska bocznego',
-                desc: 'Wybierz sposób obliczania progu szerokości paska bocznego.',
+                name: 'Próg wąskiego panelu bocznego',
+                desc: 'Wybierz sposób obliczania progu szerokości panelu bocznego.',
                 options: {
                     fitPanes: 'Dopasuj panele',
                     customWidth: 'Niestandardowa szerokość'
                 }
             },
             narrowSidebarThresholdWidth: {
-                name: 'Szerokość progu wąskiego paska bocznego',
-                desc: 'Przełączaj, gdy pasek boczny jest węższy niż ta szerokość.',
+                name: 'Szerokość progu wąskiego panelu bocznego',
+                desc: 'Przełączaj, gdy panel boczny jest węższy niż ta szerokość.',
                 resetTooltip: 'Przywróć domyślną szerokość'
             },
             paneBackgroundColor: {
@@ -1626,19 +1627,19 @@ export const STRINGS_PL = {
                 desc: 'Gdy wyłączone, zmiana nazwy plików, folderów, tagów lub kluczy atrybutów otwiera okno dialogowe.'
             },
             autoRevealActiveNote: {
-                name: 'Pokaż aktywną notatkę',
-                desc: 'Automatycznie wyświetla notatki po otwarciu za pomocą okna szybkiego wyboru, linków lub wyszukiwania.'
+                name: 'Automatycznie pokazuj aktywną notatkę',
+                desc: 'Automatycznie pokazuje notatki otwarte z okna szybkiego wyboru, łączy lub wyszukiwania.'
             },
             autoRevealShortestPath: {
-                name: 'Automatyczne ujawnianie: Użyj najkrótszej ścieżki',
-                desc: 'Włączone: Automatyczne ujawnianie wybiera najbliższy widoczny folder nadrzędny lub tag. Wyłączone: Automatyczne ujawnianie wybiera rzeczywisty folder pliku i dokładny tag.'
+                name: 'Automatyczne pokazywanie: używaj najkrótszej ścieżki',
+                desc: 'Włączone: automatyczne pokazywanie wybiera najbliższy widoczny folder nadrzędny lub tag. Wyłączone: automatyczne pokazywanie wybiera rzeczywisty folder pliku i dokładny tag.'
             },
             autoRevealIgnoreRightSidebar: {
-                name: 'Automatyczne ujawnianie: Ignoruj zdarzenia z prawego paska bocznego',
-                desc: 'Nie zmieniaj aktywnej notatki podczas klikania lub zmiany notatek w prawym pasku bocznym.'
+                name: 'Automatyczne pokazywanie: ignoruj zdarzenia z prawego panelu bocznego',
+                desc: 'Nie zmieniaj aktywnej notatki podczas klikania lub zmiany notatek w prawym panelu bocznym.'
             },
             autoRevealIgnoreOtherWindows: {
-                name: 'Automatyczne ujawnianie: Ignoruj zdarzenia z innych okien',
+                name: 'Automatyczne pokazywanie: ignoruj zdarzenia z innych okien',
                 desc: 'Nie zmieniaj aktywnej notatki podczas pracy z notatkami w innym oknie.'
             },
             singlePaneAnimation: {
@@ -1721,8 +1722,8 @@ export const STRINGS_PL = {
                 name: 'Położenie kalendarza',
                 desc: 'Umieść kalendarz w lewym lub prawym panelu bocznym.',
                 options: {
-                    leftSidebar: 'Lewy pasek boczny',
-                    rightSidebar: 'Prawy pasek boczny'
+                    leftSidebar: 'Lewy panel boczny',
+                    rightSidebar: 'Prawy panel boczny'
                 }
             },
             calendarSinglePanePlacement: {
@@ -1763,8 +1764,8 @@ export const STRINGS_PL = {
                 desc: 'Wyświetla przyciski informacyjne w pasku wyszukiwania i nagłówku kalendarza.'
             },
             calendarLeftSidebarWeeksToShow: {
-                name: 'Tygodnie widoczne w lewym pasku bocznym',
-                desc: 'Kalendarz w prawym pasku bocznym zawsze wyświetla cały miesiąc.',
+                name: 'Tygodnie widoczne w lewym panelu bocznym',
+                desc: 'Kalendarz w prawym panelu bocznym zawsze wyświetla cały miesiąc.',
                 options: {
                     fullMonth: 'Cały miesiąc',
                     oneWeek: '1 tydzień',
@@ -1797,18 +1798,18 @@ export const STRINGS_PL = {
             },
             calendarShowYearCalendar: {
                 name: 'Pokaż kalendarz roczny',
-                desc: 'Wyświetla nawigację roczną i siatkę miesięczną w prawym pasku bocznym.'
+                desc: 'Wyświetla nawigację roczną i siatkę miesięczną w prawym panelu bocznym.'
             },
             calendarConfirmBeforeCreate: {
                 name: 'Potwierdź przed utworzeniem',
-                desc: 'Wyświetla możliwość potwierdzenia podczas tworzenia nowej notatki dziennika.'
+                desc: 'Wyświetla okno potwierdzenia podczas tworzenia nowej notatki dziennika.'
             },
             calendarShowHiddenItems: {
                 name: 'Pokaż ukryte elementy',
                 desc: 'Po włączeniu kalendarz zawsze pokazuje wszystkie notatki kalendarza, w tym notatki ukryte przez filtry profilu sejfu.'
             },
             dailyNoteSource: {
-                name: 'Źródło notatek',
+                name: 'Źródło dziennika',
                 desc: 'Źródło notatek kalendarza.',
                 options: {
                     dailyNotes: 'Dziennik (wbudowana wtyczka)',
@@ -1839,8 +1840,8 @@ export const STRINGS_PL = {
                 usage: 'Szablony w folderze szablonów są używane przez notatki kalendarza, notatki folderów, szablony folderów i Nowa notatka na podstawie szablonu. Szablony kalendarza skonfiguruj w Kalendarz > Integracja z kalendarzem, a szablony notatek folderów w Foldery i notatki folderu > Pliki notatek folderów.'
             },
             calendarDailyNotePattern: {
-                name: 'Notatki dziennika',
-                desc: 'Sformatuj ścieżkę przy użyciu formatu daty Moment. Nazwy podfolderów umieść w nawiasach, np. [Work]/YYYY. Kliknij ikonkę szablonu, aby ustawić szablon. Ustaw lokalizację folderu szablonów w sekcji Operacje na plikach i szablony > Szablony.',
+                name: 'Dziennik',
+                desc: 'Sformatuj ścieżkę przy użyciu formatu daty Moment. Nazwy podfolderów umieść w nawiasach, np. [Work]/YYYY. Kliknij ikonę szablonu, aby ustawić szablon. Ustaw lokalizację folderu szablonów w sekcji Operacje na plikach i szablony > Szablony.',
                 placeholder: 'YYYY/YYYYMMDD',
                 parsingError: 'Wzór musi być tak sformatowany, aby można było odczytać kompletną datę (rok, miesiąc, dzień).'
             },
@@ -1848,10 +1849,10 @@ export const STRINGS_PL = {
                 momentDescPrefix: 'Sformatuj ścieżkę przy użyciu ',
                 momentLinkText: 'formatu daty Moment',
                 momentDescSuffix:
-                    '. Nazwy podfolderów umieść w nawiasach, np. [Work]/YYYY. Kliknij ikonkę szablonu, aby ustawić szablon. Ustaw lokalizację folderu szablonów w sekcji Operacje na plikach i szablony > Szablony.',
+                    '. Nazwy podfolderów umieść w nawiasach, np. [Work]/YYYY. Kliknij ikonę szablonu, aby ustawić szablon. Ustaw lokalizację folderu szablonów w sekcji Operacje na plikach i szablony > Szablony.',
                 example: 'Aktywna składnia: {path}',
                 weekYearWarning:
-                    '"gggg" i "GGGG" to lata tygodniowe, więc daty w okolicach Nowego Roku mogą otrzymać niewłaściwy rok. Użyj "YYYY".'
+                    '„gggg” i „GGGG” to lata tygodniowe, więc daty w okolicach Nowego Roku mogą otrzymać niewłaściwy rok. Użyj „YYYY”.'
             },
             templateEngine: {
                 name: 'Silnik szablonów',
@@ -1896,16 +1897,16 @@ export const STRINGS_PL = {
             calendarWeeklyNotePattern: {
                 name: 'Notatki tygodniowe',
                 parsingError:
-                    'Wzór musi być tak sformatowany, aby można było odczytać pełny tydzień (rok i numer tygodnia albo "YYYY", miesiąc i dzień).',
+                    'Wzór musi być tak sformatowany, aby można było odczytać pełny tydzień (rok i numer tygodnia albo „YYYY”, miesiąc i dzień).',
                 dailyNotePathError: 'Wzór tworzy te same ścieżki co wzór notatek dziennika. Użyj innego wzoru dla notatek tygodniowych.',
                 isoWeeksWarning:
-                    'Notatki tygodniowe używają tygodni ISO ("W" lub "G"), więc kalendarz zaczyna tygodnie w poniedziałek i pokazuje numery tygodni ISO. Użyj "gggg" z "ww" dla tygodni zgodnych z ustawieniami regionalnymi.',
+                    'Notatki tygodniowe używają tygodni ISO („W” lub „G”), więc kalendarz zaczyna tygodnie w poniedziałek i pokazuje numery tygodni ISO. Użyj „gggg” z „ww” dla tygodni zgodnych z ustawieniami regionalnymi.',
                 calendarYearWarning:
-                    'Notatki tygodniowe biorą rok z "YYYY", więc tydzień 1 zaczynający się w grudniu otrzymuje poprzedni rok. Użyj "GGGG" z "WW" lub "gggg" z "ww".',
+                    'Notatki tygodniowe biorą rok z „YYYY”, więc tydzień 1 zaczynający się w grudniu otrzymuje poprzedni rok. Użyj „GGGG” z „WW” lub „gggg” z „ww”.',
                 mixedWeekTokensWarning:
-                    'Notatki tygodniowe łączą tokeny tygodni ISO ("W" lub "G") z tokenami tygodni regionalnych ("w" lub "g"). Użyj "GGGG" z "WW" dla tygodni ISO lub "gggg" z "ww" dla tygodni zgodnych z ustawieniami regionalnymi.',
+                    'Notatki tygodniowe łączą tokeny tygodni ISO („W” lub „G”) z tokenami tygodni regionalnych („w” lub „g”). Użyj „GGGG” z „WW” dla tygodni ISO lub „gggg” z „ww” dla tygodni zgodnych z ustawieniami regionalnymi.',
                 weekPathMismatchWarning:
-                    'Ustawienia regionalne kalendarza i ustawienia regionalne notatek okresowych inaczej zaczynają lub numerują tygodnie, więc ścieżki notatek tygodniowych nie pasują do tygodni w kalendarzu. Ustaw te same ustawienia regionalne w obu miejscach lub użyj "GGGG" z "WW" dla tygodni ISO.'
+                    'Ustawienia regionalne kalendarza i ustawienia regionalne notatek okresowych inaczej zaczynają lub numerują tygodnie, więc ścieżki notatek tygodniowych nie pasują do tygodni w kalendarzu. Ustaw te same ustawienia regionalne w obu miejscach lub użyj „GGGG” z „WW” dla tygodni ISO.'
             },
             calendarMonthlyNotePattern: {
                 name: 'Notatki miesięczne',
@@ -2028,7 +2029,7 @@ export const STRINGS_PL = {
                 options: {
                     systemDefault: 'Użyj domyślnych systemu',
                     singlePaneSwitch: 'Przełącz panele (jeden panel)',
-                    history: 'Nawiguj historię'
+                    history: 'Przechodź po historii'
                 }
             },
             showFileTypes: {
@@ -2070,7 +2071,7 @@ export const STRINGS_PL = {
             },
             hideFiles: {
                 name: 'Ukryj pliki (profil sejfu)',
-                desc: 'Lista nazw plików oddzielonych przecinkami. Obsługuje symbole wieloznaczne * i ścieżki / (np. temp-*, *.png, /assets/*).',
+                desc: 'Lista wzorców nazw plików do ukrycia, rozdzielonych przecinkami. Obsługuje symbole wieloznaczne * i ścieżki / (np. temp-*, *.png, /assets/*).',
                 placeholder: 'temp-*, *.png, /assets/*'
             },
             vaultProfiles: {
@@ -2211,12 +2212,12 @@ export const STRINGS_PL = {
                 scopes: {
                     folder: 'Folder: {name}',
                     tag: 'Tag: #{name}',
-                    property: 'Właściwość: {name}'
+                    property: 'Atrybut: {name}'
                 }
             },
             propertyKeys: {
                 name: 'Klucze atrybutów (profil sejfu)',
-                desc: 'Klucze atrybutów frontmatter z kontrolą widoczności per klucz dla nawigacji i listy plików.',
+                desc: 'Klucze atrybutów z frontmattera z osobną widocznością każdego klucza w nawigacji i na liście plików.',
                 addButtonTooltip: 'Konfiguruj klucze atrybutów',
                 noneConfigured: 'Brak skonfigurowanych atrybutów',
                 singleConfigured: '1 atrybut skonfigurowany: {properties}',
@@ -2232,7 +2233,7 @@ export const STRINGS_PL = {
             },
             openLinkedNotesOnClick: {
                 name: 'Otwieraj powiązane notatki po kliknięciu',
-                desc: 'Kliknięcie etykiety atrybutu z linkiem do notatki otwiera powiązaną notatkę.'
+                desc: 'Kliknięcie etykiety atrybutu z łączem do notatki otwiera powiązaną notatkę.'
             },
             openUrlsOnClick: {
                 name: 'Otwieraj adresy URL po kliknięciu',
@@ -2247,7 +2248,7 @@ export const STRINGS_PL = {
                 momentLinkText: 'format Moment'
             },
             timeFormat: {
-                name: 'Format czasu',
+                name: 'Format godziny',
                 desc: 'Format widocznego czasu (format Moment).',
                 placeholder: 'HH:mm',
                 help: 'Popularne formaty:\nHH:mm = 14:30 (24-godzinny)\nh:mm a = 2:30 PM (12-godzinny)\nHH:mm:ss = 14:30:45\nh:mm:ss a = 2:30:45 PM\n\nTokeny:\nHH/H = 24-godzinny\nhh/h = 12-godzinny\nmm = minuty\nss = sekundy\na = AM/PM',
@@ -2267,8 +2268,8 @@ export const STRINGS_PL = {
                 desc: 'Pomija bloki kodu podczas generowania tekstu podglądu.'
             },
             skipCalloutsInPreview: {
-                name: 'Pomiń bloki callout w podglądzie',
-                desc: 'Pomija bloki callout podczas generowania tekstu podglądu.'
+                name: 'Pomiń bloki informacyjne w podglądzie',
+                desc: 'Pomija bloki informacyjne podczas generowania tekstu podglądu.'
             },
             stripHtmlInPreview: {
                 name: 'Usuń HTML w podglądach',
@@ -2309,7 +2310,7 @@ export const STRINGS_PL = {
             },
             useFolderColor: {
                 name: 'Użyj koloru folderu',
-                desc: 'Koloruje tytuły notatek i ikonki plików kolorem folderu nadrzędnego, gdy nie ustawiono niestandardowego koloru pliku. Priorytet: niestandardowy kolor pliku > kolor folderu > kolor domyślny.'
+                desc: 'Koloruje tytuły notatek i ikony plików kolorem folderu nadrzędnego, gdy nie ustawiono niestandardowego koloru pliku. Priorytet: niestandardowy kolor pliku > kolor folderu > kolor domyślny.'
             },
             showFeatureImage: {
                 name: 'Pokaż wyróżniony obraz',
@@ -2321,12 +2322,12 @@ export const STRINGS_PL = {
             },
             featureImageProperties: {
                 name: 'Atrybuty obrazu',
-                desc: 'Lista atrybutów rozdzielonych przecinkami do sprawdzenia w pierwszej kolejności. Używa pierwszego obrazu z treści markdown, jeśli nie określono.',
+                desc: 'Lista atrybutów z frontmattera rozdzielonych przecinkami, sprawdzanych w pierwszej kolejności. Jeśli żaden nie wskazuje obrazu, używany jest pierwszy obraz z treści notatki.',
                 placeholder: 'thumbnail, featureResized, feature'
             },
             featureImageExcludeProperties: {
                 name: 'Wyklucz notatki z atrybutami',
-                desc: 'Lista atrybutów rozdzielonych przecinkami. Notatki zawierające którykolwiek z tych atrybutów nie wyświetlają wyróżnionych obrazów.',
+                desc: 'Lista atrybutów z frontmattera rozdzielonych przecinkami. Dla notatek zawierających którykolwiek z tych atrybutów wyróżnione obrazy nie są zapisywane.',
                 placeholder: 'private, confidential'
             },
             featureImageDisplaySize: {
@@ -2370,8 +2371,8 @@ export const STRINGS_PL = {
                 desc: 'Wyświetla nazwę sejfu jako folder główny w strukturze folderów.'
             },
             showFolderIcons: {
-                name: 'Pokaż ikonki folderów',
-                desc: 'Wyświetla ikonki obok folderów w panelu nawigacji.'
+                name: 'Pokaż ikony folderów',
+                desc: 'Wyświetla ikony obok folderów w panelu nawigacji.'
             },
             inheritFolderColors: {
                 name: 'Dziedzicz kolory folderów',
@@ -2390,17 +2391,17 @@ export const STRINGS_PL = {
                 desc: 'Wyświetla liczbę plików obok folderów, tagów i atrybutów.'
             },
             showShortcutAndRecentItemIcons: {
-                name: 'Pokaż ikonki skrótów i ostatnich elementów',
-                desc: 'Wyświetla ikonki obok elementów w sekcjach Skróty i Ostatnie.'
+                name: 'Pokaż ikony skrótów i ostatnich elementów',
+                desc: 'Wyświetla ikony obok elementów w sekcjach Skróty i Ostatnie.'
             },
             interfaceIcons: {
-                name: 'Ikonki interfejsu',
-                desc: 'Edytuj ikonki paska narzędzi, folderów, tagów, atrybutów, przypiętych elementów, wyszukiwania i sortowania.',
-                buttonText: 'Edytuj ikonki'
+                name: 'Ikony interfejsu',
+                desc: 'Edytuj ikony paska narzędzi, folderów, tagów, atrybutów, przypiętych elementów, wyszukiwania i sortowania.',
+                buttonText: 'Edytuj ikony'
             },
             applyColorToIconsOnly: {
-                name: 'Zastosuj kolor tylko do ikonek',
-                desc: 'Po włączeniu niestandardowe kolory są stosowane tylko do ikonek. Po wyłączeniu kolory są stosowane zarówno do ikonek, jak i etykiet tekstowych.'
+                name: 'Zastosuj kolor tylko do ikon',
+                desc: 'Po włączeniu niestandardowe kolory są stosowane tylko do ikon. Po wyłączeniu kolory są stosowane zarówno do ikon, jak i etykiet tekstowych.'
             },
             navRainbowMode: {
                 name: 'Tryb kolorów tęczy (profil sejfu)',
@@ -2452,7 +2453,7 @@ export const STRINGS_PL = {
             navRainbowCopyLightToDark: 'Kopiuj kolor trybu jasnego do trybu ciemnego', // (English: Copy light mode color to dark mode)
             collapseItems: {
                 name: 'Zwiń elementy',
-                desc: 'Wybierz na co wpływa przycisk służący do zwijania i rozwijania elementów.',
+                desc: 'Wybierz, na co wpływa przycisk zwijania i rozwijania wszystkich elementów.',
                 options: {
                     all: 'Wszystko',
                     foldersOnly: 'Tylko foldery',
@@ -2462,10 +2463,10 @@ export const STRINGS_PL = {
             },
             keepSelectedItemExpanded: {
                 name: 'Zachowaj wybrany element rozwinięty',
-                desc: 'Podczas zwijania, zachowaj wybrany element oraz elementy nadrzędne rozwinięte.'
+                desc: 'Podczas zwijania pozostaw wybrany element i jego elementy nadrzędne rozwinięte.'
             },
             excludeVaultRootFromCollapse: {
-                name: 'Pomiń katalog główny sejfu podczas zwijania',
+                name: 'Pomiń folder główny sejfu podczas zwijania',
                 desc: 'Podczas zwijania wszystkich elementów pozostaw folder główny sejfu w bieżącym stanie.'
             },
             treeIndentation: {
@@ -2504,15 +2505,15 @@ export const STRINGS_PL = {
             },
             tagSource: {
                 name: 'Źródło tagów',
-                desc: 'Przy samym frontmatter tagi w treści notatki są ukryte i pozostają niezmienione przy zmianie nazwy lub usuwaniu tagów.',
+                desc: 'Przy użyciu wyłącznie frontmattera tagi w treści notatki są ukryte i pozostają niezmienione przy zmianie nazwy lub usuwaniu tagów.',
                 options: {
                     all: 'Frontmatter i treść notatki',
                     frontmatter: 'Tylko frontmatter'
                 }
             },
             showTagIcons: {
-                name: 'Pokaż ikonki tagów',
-                desc: 'Wyświetla ikonki obok tagów w panelu nawigacji.'
+                name: 'Pokaż ikony tagów',
+                desc: 'Wyświetla ikony obok tagów w panelu nawigacji.'
             },
             inheritTagColors: {
                 name: 'Dziedzicz kolory tagów',
@@ -2531,11 +2532,11 @@ export const STRINGS_PL = {
             },
             showTagsFolder: {
                 name: 'Pokaż folder tagów',
-                desc: 'Wyświetla "Tagi" jako folder, który można zwinąć.'
+                desc: 'Wyświetla „Tagi” jako folder, który można zwinąć.'
             },
             showUntaggedNotes: {
                 name: 'Pokaż nieotagowane notatki',
-                desc: 'Wyświetla element "Bez tagów" dla notatek bez żadnych tagów.'
+                desc: 'Wyświetla element „Bez tagów” dla notatek bez żadnych tagów.'
             },
             filterTagsBySelection: {
                 name: 'Filtruj tagi według wyboru',
@@ -2553,8 +2554,8 @@ export const STRINGS_PL = {
                 propertyKeysInfoSuffix: ''
             },
             showPropertyIcons: {
-                name: 'Pokaż ikonki atrybutów',
-                desc: 'Wyświetl ikonki obok atrybutów w panelu nawigacji.'
+                name: 'Pokaż ikony atrybutów',
+                desc: 'Wyświetl ikony obok atrybutów w panelu nawigacji.'
             },
             inheritPropertyColors: {
                 name: 'Dziedzicz kolory atrybutów',
@@ -2573,7 +2574,7 @@ export const STRINGS_PL = {
             },
             showPropertiesFolder: {
                 name: 'Pokaż folder atrybutów',
-                desc: 'Wyświetl "Atrybuty" jako zwijany folder.'
+                desc: 'Wyświetl „Atrybuty” jako zwijany folder.'
             },
             filterPropertiesBySelection: {
                 name: 'Filtruj atrybuty według wyboru',
@@ -2581,17 +2582,17 @@ export const STRINGS_PL = {
             },
             hideTags: {
                 name: 'Ukryj tagi (profil sejfu)',
-                desc: 'Lista tagów rozdzielonych przecinkami. Format nazw: tag* (zaczynające się od), *tag (kończące się na). Format ścieżek: archiwum (tag i elementy podrzędne), archiwum/* (tylko elementy podrzędne), projekty/*/szkice (dowolne w środku).',
+                desc: 'Lista wzorców tagów rozdzielonych przecinkami. Wzorce nazw: tag* (zaczynające się od), *tag (kończące się na). Wzorce ścieżek: archiwum (tag i elementy podrzędne), archiwum/* (tylko elementy podrzędne), projekty/*/szkice (symbol wieloznaczny w środku).',
                 placeholder: 'archiwum*, *szkic, projekty/*/stare'
             },
             hideNotesWithTags: {
                 name: 'Ukryj notatki z tagami (profil sejfu)',
-                desc: 'Lista tagów rozdzielonych przecinkami. Notatki zawierające pasujące tagi są ukryte. Format nazw: tag* (zaczynające się od), *tag (kończące się na). Format ścieżek: archiwum (tag i elementy podrzędne), archiwum/* (tylko elementy podrzędne), projekty/*/szkice (dowolne w środku).',
+                desc: 'Lista wzorców tagów rozdzielonych przecinkami. Notatki zawierające pasujące tagi są ukryte. Wzorce nazw: tag* (zaczynające się od), *tag (kończące się na). Wzorce ścieżek: archiwum (tag i elementy podrzędne), archiwum/* (tylko elementy podrzędne), projekty/*/szkice (symbol wieloznaczny w środku).',
                 placeholder: 'archiwum*, *szkic, projekty/*/stare'
             },
             enableFolderNotes: {
                 name: 'Włącz notatki folderów',
-                desc: 'Foldery z pasującym plikiem notatki są wyświetlane jako klikalne linki.'
+                desc: 'Foldery z pasującym plikiem notatki są wyświetlane jako klikalne łącza.'
             },
             folderNoteType: {
                 name: 'Domyślny rodzaj notatki folderu',
@@ -2609,7 +2610,7 @@ export const STRINGS_PL = {
             },
             folderNoteTemplate: {
                 name: 'Szablon notatki folderu',
-                desc: 'Plik szablonu używany podczas tworzenia notatek folderów. Szablony Markdown mogą używać Templatera. Szablony Canvas i Base są kopiowane jako zawartość pliku. Ustaw lokalizację folderu szablonów w Operacje na plikach i szablony > Szablony.',
+                desc: 'Plik szablonu używany podczas tworzenia notatek folderów. Szablony Markdown mogą używać Templatera. Szablony tablic i baz danych są kopiowane jako zawartość pliku. Ustaw lokalizację folderu szablonów w Operacje na plikach i szablony > Szablony.',
                 formatWarning: 'Format szablonu musi odpowiadać wybranemu typowi notatki folderu: .md, .canvas lub .base.'
             },
             folderNamesOpenFolderNotes: {
@@ -2626,20 +2627,20 @@ export const STRINGS_PL = {
             },
             folderNoteOpenLocation: {
                 name: 'Otwieraj notatki folderów w',
-                desc: 'Wybierz, gdzie otwierają się notatki folderów po kliknięciu linków notatek folderów.',
+                desc: 'Wybierz, gdzie otwierają się notatki folderów po kliknięciu łączy do nich.',
                 options: {
                     currentTab: 'Bieżąca karta',
                     newTab: 'Nowa karta',
-                    rightSidebar: 'Prawy pasek boczny'
+                    rightSidebar: 'Prawy panel boczny'
                 }
             },
             showClosestFolderNoteInRightSidebar: {
-                name: 'Prawy pasek boczny: Pokaż najbliższą notatkę folderu',
-                desc: 'Po wybraniu folderu prawy pasek boczny automatycznie pokazuje najbliższą nadrzędną notatkę folderu.'
+                name: 'Prawy panel boczny: Pokaż najbliższą notatkę folderu',
+                desc: 'Po wybraniu folderu prawy panel boczny automatycznie pokazuje najbliższą nadrzędną notatkę folderu.'
             },
             confirmBeforeDelete: {
                 name: 'Potwierdź przed usunięciem',
-                desc: 'Wyświetla możliwość potwierdzenia podczas usuwania notatek lub folderów'
+                desc: 'Wyświetla okno potwierdzenia podczas usuwania notatek lub folderów'
             },
             deleteAttachments: {
                 name: 'Usuń załączniki przy usuwaniu plików',
@@ -2686,60 +2687,60 @@ export const STRINGS_PL = {
                 downloadFailed: 'Nie udało się pobrać {name}. Sprawdź połączenie i spróbuj ponownie.',
                 removeFailed: 'Nie udało się usunąć {name}.',
                 infoNote:
-                    'Pobrane pakiety ikonek synchronizują się między urządzeniami. Pakiety ikonek są przechowywane lokalnie na każdym urządzeniu; synchronizacja śledzi jedynie, czy należy je pobrać, czy usunąć. Pakiety ikonek są pobierane z repozytorium Notebook Navigator (https://github.com/johansan/notebook-navigator/tree/main/icon-assets).'
+                    'Stan instalacji pobranych pakietów ikon jest synchronizowany między urządzeniami. Pakiety ikon pozostają w lokalnej bazie danych na każdym urządzeniu; synchronizacja śledzi jedynie, czy należy je pobrać, czy usunąć. Pakiety ikon są pobierane z repozytorium Notebook Navigator (https://github.com/johansan/notebook-navigator/tree/main/icon-assets).'
             },
             useFrontmatterMetadata: {
-                name: 'Używaj metadanych',
-                desc: 'Używaj metadanych dla nazwy notatki, znaczników czasu, ikonek i kolorów'
+                name: 'Używaj metadanych z frontmattera',
+                desc: 'Używaj frontmattera dla nazwy notatki, znaczników czasu, ikon i kolorów'
             },
             frontmatterIconField: {
-                name: 'Pole ikonki',
-                desc: 'Pole metadanych dla ikonek plików. Pozostaw puste, aby użyć ikonek zapisanych w ustawieniach.',
+                name: 'Pole ikony',
+                desc: 'Pole frontmattera z ikonami plików. Pozostaw puste, aby używać ikon zapisanych w ustawieniach.',
                 placeholder: 'icon'
             },
             frontmatterColorField: {
                 name: 'Pole koloru',
-                desc: 'Pole metadanych dla kolorów plików. Pozostaw puste, aby użyć kolorów zapisanych w ustawieniach.',
+                desc: 'Pole frontmattera z kolorami plików. Pozostaw puste, aby używać kolorów zapisanych w ustawieniach.',
                 placeholder: 'color'
             },
             frontmatterBackgroundField: {
                 name: 'Pole tła',
-                desc: 'Pole metadanych dla kolorów tła. Pozostaw puste, aby użyć kolorów tła zapisanych w ustawieniach.',
+                desc: 'Pole frontmattera z kolorami tła. Pozostaw puste, aby używać kolorów tła zapisanych w ustawieniach.',
                 placeholder: 'background'
             },
             migrateIconsAndColorsFromSettings: {
-                name: 'Przenieś ikonki i kolory z ustawień',
-                desc: 'Zapisane w ustawieniach: ikonki {icons}, kolory {colors}.',
+                name: 'Przenieś ikony i kolory z ustawień',
+                desc: 'Zapisane w ustawieniach: ikony {icons}, kolory {colors}.',
                 button: 'Przenieś',
                 buttonWorking: 'Przenoszenie...',
-                noticeNone: 'W ustawieniach nie ma zapisanych żadnych ikonek plików ani kolorów.',
-                noticeDone: 'Przeniesione: ikonki {migratedIcons}/{icons}, kolory {migratedColors}/{colors}.',
+                noticeNone: 'W ustawieniach nie ma zapisanych żadnych ikon plików ani kolorów.',
+                noticeDone: 'Przeniesione: ikony {migratedIcons}/{icons}, kolory {migratedColors}/{colors}.',
                 noticeFailures: 'Niepowodzenie: {failures}.',
                 noticeError: 'Przenoszenie nie powiodło się. Sprawdź konsolę, aby uzyskać więcej informacji.'
             },
             frontmatterNameFields: {
                 name: 'Pola nazwy',
-                desc: 'Lista pól metadanych rozdzielonych przecinkami. Używana jest pierwsza poprawna wartość. W przypadku braku wartości używana jest nazwa pliku.',
+                desc: 'Lista pól frontmattera rozdzielonych przecinkami. Używana jest pierwsza niepusta wartość. Jeśli żadnej nie ma, używana jest nazwa pliku.',
                 placeholder: 'title, name'
             },
             frontmatterNameFormat: {
                 name: 'Format nazwy notatki',
-                desc: 'Nazwa wyświetlana dla notatek, które mają nazwę w metadanych. {{name}} to nazwa z metadanych, {{filename}} nazwa pliku, a {{date}} lub {{date:FORMAT}} data notatki dziennika. Gdy format zawiera {{date}}, notatki, które nie są notatkami dziennika, pokazują tylko nazwę z metadanych.',
+                desc: 'Nazwa wyświetlana dla notatek, które mają nazwę we frontmatterze. {{name}} to nazwa z frontmattera, {{filename}} nazwa pliku, a {{date}} lub {{date:FORMAT}} data notatki dziennika. Gdy format zawiera {{date}}, notatki spoza dziennika pokazują tylko nazwę z frontmattera.',
                 placeholder: '{{name}}'
             },
             frontmatterCreatedField: {
                 name: 'Pole znacznika czasu utworzenia',
-                desc: 'Nazwa pola metadanych dla znacznika czasu utworzenia. Pozostaw puste, aby używać tylko daty systemu plików.',
+                desc: 'Nazwa pola frontmattera ze znacznikiem czasu utworzenia. Pozostaw puste, aby używać tylko daty z systemu plików.',
                 placeholder: 'created'
             },
             frontmatterModifiedField: {
                 name: 'Pole znacznika czasu modyfikacji',
-                desc: 'Nazwa pola metadanych dla znacznika czasu modyfikacji. Pozostaw puste, aby używać tylko daty systemu plików.',
+                desc: 'Nazwa pola frontmattera ze znacznikiem czasu modyfikacji. Pozostaw puste, aby używać tylko daty z systemu plików.',
                 placeholder: 'modified'
             },
             frontmatterTimestampFormat: {
                 name: 'Format znacznika czasu',
-                desc: 'Format używany do przetwarzania znaczników czasu w metadanych. Pozostaw puste, aby użyć formatu ISO 8601.',
+                desc: 'Format używany do odczytu znaczników czasu we frontmatterze. Pozostaw puste, aby używać formatu ISO 8601.',
                 helpTooltip: 'Format z Moment',
                 momentLinkText: 'format Moment',
                 help: 'Popularne formaty:\nYYYY-MM-DD[T]HH:mm:ss → 2025-01-04T14:30:45\nYYYY-MM-DD[T]HH:mm:ssZ → 2025-08-07T16:53:39+02:00\nDD/MM/YYYY HH:mm:ss → 04/01/2025 14:30:45\nMM/DD/YYYY h:mm:ss a → 01/04/2025 2:30:45 PM'
@@ -2760,7 +2761,7 @@ export const STRINGS_PL = {
                 slides: 'Potem stworzyłem {app} do slajdów. To darmowa aplikacja.'
             },
             checkForNewVersionOnStart: {
-                name: 'Sprawdź nową wersję podczas uruchamiania',
+                name: 'Sprawdzaj dostępność nowej wersji przy uruchamianiu',
                 desc: 'Sprawdza dostępność nowych wersji wtyczki podczas uruchamiania i wyświetla powiadomienie, gdy dostępna jest aktualizacja. Sprawdzanie odbywa się maksymalnie raz dziennie.',
                 status: 'Nowa wersja dostępna: {version}'
             },
@@ -2794,7 +2795,7 @@ export const STRINGS_PL = {
                 itemsWithName: 'z nazwą',
                 withCreatedDate: 'z datą utworzenia',
                 withModifiedDate: 'z datą modyfikacji',
-                withIcon: 'z ikonką',
+                withIcon: 'z ikoną',
                 withColor: 'z kolorem',
                 failedToParse: 'Nie udało się przetworzyć',
                 createdDates: 'dat utworzenia',
