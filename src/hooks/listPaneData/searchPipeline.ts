@@ -208,6 +208,20 @@ function collectMatchedProperties(propertiesByKey: Map<string, string[]>, tokens
     return tokens.propertyTokens.filter(clause => propertyTokenMatches(propertiesByKey, clause)).map(clause => ({ clause }));
 }
 
+/**
+ * Turns an Omnisearch excerpt into the plain text shown as a result's preview.
+ *
+ * Omnisearch escapes the note text of an excerpt and then marks each line break with a literal `<br>`, the only
+ * real markup in it. The tag becomes a space before the entities are decoded, so a `<br>` typed in a note, which
+ * arrives as `&lt;br&gt;`, still shows. General HTML stripping stays off, because every result's excerpt is
+ * normalized again on each search update.
+ *
+ * @returns the preview text, or undefined when nothing is left after the clean-up
+ */
+export function normalizeOmnisearchExcerpt(excerpt: string): string | undefined {
+    return PreviewTextUtils.normalizeExcerpt(excerpt.replace(/<br>/g, ' '), { stripHtml: false });
+}
+
 export function useOmnisearchListResult({
     basePathSet,
     omnisearchPathScope,
@@ -256,8 +270,7 @@ export function useOmnisearchListResult({
 
                     files.push(hit.file);
                     const { matches, terms } = sanitizeOmnisearchHighlightTokens(hit.matches, hit.foundWords, queryTokenContext);
-                    const excerpt =
-                        typeof hit.excerpt === 'string' ? PreviewTextUtils.normalizeExcerpt(hit.excerpt, { stripHtml: false }) : undefined;
+                    const excerpt = typeof hit.excerpt === 'string' ? normalizeOmnisearchExcerpt(hit.excerpt) : undefined;
 
                     meta.set(hit.path, {
                         score: hit.score,

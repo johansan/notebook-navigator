@@ -19,7 +19,7 @@
 import { describe, expect, it } from 'vitest';
 import { App } from 'obsidian';
 import type { FrontMatterCache } from 'obsidian';
-import { buildSearchableNameData, filterListPaneFiles } from '../../../src/hooks/listPaneData/searchPipeline';
+import { buildSearchableNameData, filterListPaneFiles, normalizeOmnisearchExcerpt } from '../../../src/hooks/listPaneData/searchPipeline';
 import type { IndexedDBStorage } from '../../../src/storage/IndexedDBStorage';
 import { parseFilterSearchTokens } from '../../../src/utils/filterSearch';
 import { createTestTFile } from '../../utils/createTestTFile';
@@ -47,6 +47,16 @@ describe('buildSearchableNameData', () => {
             aliases: ['Notebook Navigator', 'NN'],
             foldedAliases: ['notebook navigator', 'nn']
         });
+    });
+});
+
+describe('normalizeOmnisearchExcerpt', () => {
+    it('shows a line break mark from Omnisearch as a space and keeps a tag typed in the note', () => {
+        expect(normalizeOmnisearchExcerpt('Alpha<br>Beta &lt;br&gt; Gamma')).toBe('Alpha Beta <br> Gamma');
+    });
+
+    it('returns undefined when only line break marks are left', () => {
+        expect(normalizeOmnisearchExcerpt('<br><br>')).toBeUndefined();
     });
 });
 
