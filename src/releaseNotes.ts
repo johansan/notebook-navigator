@@ -110,7 +110,7 @@ const RELEASE_NOTES: ReleaseNote[] = [
         banner: '3.6.2.mp4',
         info: '**Thank you all for a fantastic 2026**!\n\nNotebook Navigator has been the #1 most popular plugin on [Obsidian Community Plugins](https://community.obsidian.md/plugins) since June, and this is very much thanks to your engagement and support.\n\nIf you have a few minutes to spare, please give [MarkdownPoint](https://markdownpoint.com/) a go and let me know what you think. I use it every day and it has really changed the way I do all my presentations.\n\nI wish you all a fantastic holiday season and look forward to seeing you in 2027!',
         new: [
-            'New option ==File type== in `Group by` groups files by extension, with notes first.',
+            'The new ==File type== option under `Group by` groups files by extension and lists notes first.',
             'New setting ==Open files when multi-selecting==. Turn it off to select several files without opening them.',
             'New setting ==Inline rename==. Turn it off to show a dialog when renaming files, folders, tags and property keys.',
             'Selecting a note in Omnisearch results now opens it at the first match in the note text and highlights the match.'
@@ -119,8 +119,9 @@ const RELEASE_NOTES: ReleaseNote[] = [
             'Notebook Navigator now reads MarkdownPoint presentations with a small reader of its own [#1623](https://github.com/johansan/notebook-navigator/issues/1623).',
             "The floating toolbar buttons on iPhone now look more like Obsidian's native buttons, with a thinner outline and less shadow [#1622](https://github.com/johansan/notebook-navigator/issues/1622).",
             'Line breaks in Omnisearch result previews now appear as spaces instead of HTML tags [#221](https://github.com/johansan/notebook-navigator/issues/221).',
-            'Auto-select first note now selects the first file shown in grouped lists, skipping collapsed groups.',
-            'Auto-select first note now selects the first match when you switch folders, tags or properties during a filter search.'
+            'Auto-select first note now selects the first file shown in grouped lists and skips collapsed groups.',
+            'Auto-select first note now selects the first match when you switch folders, tags or properties during a filter search.',
+            "The Polish translation now uses Obsidian's own Polish terms [#1620](https://github.com/johansan/notebook-navigator/issues/1620)."
         ]
     },
     {
