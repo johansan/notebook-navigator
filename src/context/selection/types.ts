@@ -60,6 +60,8 @@ export type SelectionAction =
           type: 'SET_SELECTED_FOLDER';
           folder: TFolder | null;
           autoSelectedFile?: TFile | null;
+          /** Leaves the file to the list pane, which selects and opens the first file it shows. */
+          autoSelectFirstFile?: boolean;
           source?: SelectionRevealSource;
           historyBehavior?: SelectionHistoryBehavior;
           historyIndex?: number;
@@ -68,6 +70,8 @@ export type SelectionAction =
           type: 'SET_SELECTED_TAG';
           tag: string | null;
           autoSelectedFile?: TFile | null;
+          /** Leaves the file to the list pane, which selects and opens the first file it shows. */
+          autoSelectFirstFile?: boolean;
           source?: SelectionRevealSource;
           historyBehavior?: SelectionHistoryBehavior;
           historyIndex?: number;
@@ -76,6 +80,8 @@ export type SelectionAction =
           type: 'SET_SELECTED_PROPERTY';
           nodeId: PropertySelectionNodeId;
           autoSelectedFile?: TFile | null;
+          /** Leaves the file to the list pane, which selects and opens the first file it shows. */
+          autoSelectFirstFile?: boolean;
           source?: SelectionRevealSource;
           historyBehavior?: SelectionHistoryBehavior;
           historyIndex?: number;

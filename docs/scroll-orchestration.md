@@ -235,7 +235,10 @@ spacers).
 ### Folder Navigation
 
 1. Selection context raises `isFolderNavigation` when the user picks a folder, tag, or property.
-2. `useListPaneScroll` queues a file or top scroll with reason `folder-navigation` and clears the flag.
+2. `useListPaneScroll` queues a file or top scroll with reason `folder-navigation` and clears the flag. With Auto-select
+   first note, the selection change leaves the file to the list pane: until `useListPaneSelectionCoordinator` selects the
+   first file the list shows, `ListPane` passes that file to `useListPaneScroll` as the selected file, so the scroll
+   targets it even when the same folder is selected again.
 3. `getListAlign` centers the selection on mobile and uses `auto` on desktop.
 4. The navigation pane independently scrolls to the selected folder/tag/property row when the pane becomes focused or visible.
 

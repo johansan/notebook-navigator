@@ -118,7 +118,8 @@ const RELEASE_NOTES: ReleaseNote[] = [
         fixed: [
             'Notebook Navigator now reads MarkdownPoint presentations with a small reader of its own [#1623](https://github.com/johansan/notebook-navigator/issues/1623).',
             "The floating toolbar buttons on iPhone now look more like Obsidian's native buttons, with a thinner outline and less shadow [#1622](https://github.com/johansan/notebook-navigator/issues/1622).",
-            'Line breaks in Omnisearch result previews now appear as spaces instead of HTML tags [#221](https://github.com/johansan/notebook-navigator/issues/221).'
+            'Line breaks in Omnisearch result previews now appear as spaces instead of HTML tags [#221](https://github.com/johansan/notebook-navigator/issues/221).',
+            '==Auto-select first note== now selects the first file shown in grouped lists, skipping collapsed groups.'
         ]
     },
     {

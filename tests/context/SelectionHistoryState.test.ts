@@ -18,7 +18,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { App, TFile, TFolder } from 'obsidian';
-import { selectionReducer } from '../../src/context/selection/state';
+import { isListAutoSelectPending, selectionReducer } from '../../src/context/selection/state';
 import type { SelectionState } from '../../src/context/selection/types';
 import { buildPropertyValueNodeId } from '../../src/utils/propertyTree';
 
@@ -481,5 +481,77 @@ describe('selectionReducer CLEANUP_MOVED_FILES', () => {
         );
 
         expect(cleanedState).toBe(selectedState);
+    });
+});
+
+describe('selectionReducer auto-select', () => {
+    it('leaves the file to the list pane while a first-file auto-select is pending', () => {
+        const root = createFolder('/');
+        const alpha = createFolder('Alpha', root);
+        const first = createFile('Alpha/first.md', alpha);
+
+        const pendingState = selectionReducer(createSelectionState(root), {
+            type: 'SET_SELECTED_FOLDER',
+            folder: alpha,
+            autoSelectedFile: null,
+            autoSelectFirstFile: true
+        });
+        expect(pendingState.selectedFile).toBeNull();
+        expect(pendingState.isFolderChangeWithAutoSelect).toBe(true);
+        expect(isListAutoSelectPending(pendingState)).toBe(true);
+
+        // The list pane selects its first file, which ends the pending auto-select.
+        const selectedState = selectionReducer(pendingState, { type: 'SET_SELECTED_FILE', file: first });
+        expect(selectedState.isFolderChangeWithAutoSelect).toBe(false);
+        expect(isListAutoSelectPending(selectedState)).toBe(false);
+
+        // An empty list clears the flag without selecting a file.
+        const emptyState = selectionReducer(pendingState, {
+            type: 'SET_FOLDER_CHANGE_WITH_AUTO_SELECT',
+            isFolderChangeWithAutoSelect: false
+        });
+        expect(isListAutoSelectPending(emptyState)).toBe(false);
+    });
+
+    it('raises the pending auto-select for tags and properties', () => {
+        const root = createFolder('/');
+        const tagState = selectionReducer(createSelectionState(root), {
+            type: 'SET_SELECTED_TAG',
+            tag: 'project',
+            autoSelectedFile: null,
+            autoSelectFirstFile: true
+        });
+        const propertyState = selectionReducer(createSelectionState(root), {
+            type: 'SET_SELECTED_PROPERTY',
+            nodeId: buildPropertyValueNodeId('status', 'done'),
+            autoSelectedFile: null,
+            autoSelectFirstFile: true
+        });
+
+        expect(isListAutoSelectPending(tagState)).toBe(true);
+        expect(isListAutoSelectPending(propertyState)).toBe(true);
+    });
+
+    it('selects a given file directly and suppresses auto-select with an explicit null', () => {
+        const root = createFolder('/');
+        const alpha = createFolder('Alpha', root);
+        const active = createFile('Alpha/active.md', alpha);
+
+        const activeState = selectionReducer(createSelectionState(root), {
+            type: 'SET_SELECTED_FOLDER',
+            folder: alpha,
+            autoSelectedFile: active
+        });
+        expect(activeState.selectedFile).toBe(active);
+        expect(activeState.isFolderChangeWithAutoSelect).toBe(true);
+        expect(isListAutoSelectPending(activeState)).toBe(false);
+
+        const suppressedState = selectionReducer(createSelectionState(root), {
+            type: 'SET_SELECTED_FOLDER',
+            folder: alpha,
+            autoSelectedFile: null
+        });
+        expect(suppressedState.isFolderChangeWithAutoSelect).toBe(false);
+        expect(isListAutoSelectPending(suppressedState)).toBe(false);
     });
 });

@@ -22,7 +22,6 @@ import { resolvePrimarySelectedFile, useSelectionDispatch, useSelectionState } f
 import { useServices } from '../context/ServicesContext';
 import { useSettingsState } from '../context/SettingsContext';
 import { useUIDispatch, useUIState } from '../context/UIStateContext';
-import { useUXPreferences } from '../context/UXPreferencesContext';
 import { useFileOpener } from './useFileOpener';
 import { useMultiSelection } from './useMultiSelection';
 import { TIMEOUTS } from '../types/obsidian-extended';
@@ -37,7 +36,6 @@ import type { SearchResultMeta } from '../types/search';
 
 export interface SelectFileOptions {
     markKeyboardNavigation?: boolean;
-    markUserSelection?: boolean;
     debounceOpen?: boolean;
     suppressOpen?: boolean;
 }
@@ -88,11 +86,8 @@ export function useListPaneSelectionCoordinator({
     const settings = useSettingsState();
     const uiState = useUIState();
     const uiDispatch = useUIDispatch();
-    const uxPreferences = useUXPreferences();
-    const isSearchActive = uxPreferences.searchActive;
     const { handleMultiSelectClick, handleRangeSelectClick, isFileSelected } = useMultiSelection(searchMeta);
 
-    const isUserSelectionRef = useRef(false);
     const keyboardOpenPendingRef = useRef(false);
     const keyboardOpenRequestIdRef = useRef(0);
     const keyboardOpenFileRef = useRef<TFile | null>(null);
@@ -132,7 +127,6 @@ export function useListPaneSelectionCoordinator({
 
     const selectFileFromList = useCallback(
         (file: TFile, options?: SelectFileOptions) => {
-            isUserSelectionRef.current = options?.markUserSelection ?? false;
             selectionDispatch({ type: 'SET_SELECTED_FILE', file });
 
             if (options?.markKeyboardNavigation) {
@@ -368,7 +362,6 @@ export function useListPaneSelectionCoordinator({
 
             selectFileFromList(targetFile, {
                 markKeyboardNavigation: true,
-                markUserSelection: true,
                 suppressOpen: settings.enterToOpenFiles
             });
 
@@ -388,8 +381,6 @@ export function useListPaneSelectionCoordinator({
                 return;
             }
 
-            isUserSelectionRef.current = true;
-
             const clickOrderedFiles = filesOverride ?? orderedFiles;
             const isShiftKey = event.shiftKey;
             const isCmdCtrlClick = isCmdCtrlModifierPressed(event);
@@ -404,7 +395,6 @@ export function useListPaneSelectionCoordinator({
                 handleRangeSelectClick(file, fileIndex, clickOrderedFiles);
             } else {
                 selectFileFromList(file, {
-                    markUserSelection: true,
                     suppressOpen: shouldOpenInNewTab
                 });
             }
@@ -449,7 +439,6 @@ export function useListPaneSelectionCoordinator({
     }, [selectionState.selectedFile]);
 
     useEffect(() => {
-        const { selectedFile } = selectionState;
         const isRevealOperation = selectionState.isRevealOperation;
         const isFolderChangeWithAutoSelect = selectionState.isFolderChangeWithAutoSelect;
         const isKeyboardNavigation = selectionState.isKeyboardNavigation;
@@ -462,54 +451,29 @@ export function useListPaneSelectionCoordinator({
         }
 
         const shouldDebounceFolderAutoOpen = isFolderChangeWithAutoSelect && navigationPhysicalKeyOpenRef.current;
-        let selectionStateChangedBySearchSync = false;
-        let handledSearchFolderAutoSelect = false;
+        let selectionStateChangedByAutoSelect = false;
 
-        if (isSearchActive && settings.autoSelectFirstFileOnFocusChange && supportsKeyboardInteractions() && isFolderChangeWithAutoSelect) {
+        // The selection provider leaves the file to the list (autoSelectFirstFile), so auto-select
+        // takes the first file the list shows: pinned files first when expanded, then groups in order,
+        // skipping collapsed groups and files the search filters out.
+        if (settings.autoSelectFirstFileOnFocusChange && supportsKeyboardInteractions() && isFolderChangeWithAutoSelect) {
             const ensureResult = ensureSelectionForCurrentFilter({
                 openInEditor: true,
                 clearIfEmpty: true,
                 debounceOpen: shouldDebounceFolderAutoOpen
             });
-            selectionStateChangedBySearchSync = ensureResult.selectionStateChanged;
-            handledSearchFolderAutoSelect = true;
-        }
-
-        if (
-            !handledSearchFolderAutoSelect &&
-            !selectionStateChangedBySearchSync &&
-            selectedFile &&
-            !isUserSelectionRef.current &&
-            settings.autoSelectFirstFileOnFocusChange &&
-            supportsKeyboardInteractions() &&
-            isFolderChangeWithAutoSelect &&
-            !settings.enterToOpenFiles
-        ) {
-            if (shouldDebounceFolderAutoOpen) {
-                scheduleKeyboardOpen(selectedFile);
-            } else {
-                openFileInWorkspace(selectedFile);
-            }
+            selectionStateChangedByAutoSelect = ensureResult.selectionStateChanged;
         }
 
         if (isFolderChangeWithAutoSelect) {
-            if (!selectionStateChangedBySearchSync) {
+            // Selecting a file already cleared the flag; otherwise clear it here, which also ends a
+            // pending auto-select on an empty list.
+            if (!selectionStateChangedByAutoSelect) {
                 selectionDispatch({ type: 'SET_FOLDER_CHANGE_WITH_AUTO_SELECT', isFolderChangeWithAutoSelect: false });
             }
             navigationPhysicalKeyOpenRef.current = false;
         }
-
-        isUserSelectionRef.current = false;
-    }, [
-        ensureSelectionForCurrentFilter,
-        isSearchActive,
-        openFileInWorkspace,
-        scheduleKeyboardOpen,
-        selectionDispatch,
-        selectionState,
-        settings.autoSelectFirstFileOnFocusChange,
-        settings.enterToOpenFiles
-    ]);
+    }, [ensureSelectionForCurrentFilter, selectionDispatch, selectionState, settings.autoSelectFirstFileOnFocusChange]);
 
     useEffect(() => {
         if (uiState.singlePane || !supportsKeyboardInteractions()) {

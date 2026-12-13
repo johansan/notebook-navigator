@@ -37,7 +37,7 @@ import { selectionReducer } from './selection/state';
 import type { SelectionAction, SelectionState } from './selection/types';
 
 export type { SelectionAction, SelectionDispatch, SelectionRevealSource, SelectionState } from './selection/types';
-export { resolvePrimarySelectedFile } from './selection/state';
+export { isListAutoSelectPending, resolvePrimarySelectedFile } from './selection/state';
 
 export type NavigationSelectionState = Pick<SelectionState, 'selectionType' | 'selectedFolder' | 'selectedTag' | 'selectedProperty'>;
 export type FileSelectionState = Pick<SelectionState, 'selectedFiles' | 'selectedFile' | 'anchorIndex' | 'lastMovementDirection'>;

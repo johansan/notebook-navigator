@@ -41,7 +41,7 @@ import {
 import { supportsKeyboardInteractions } from '../../utils/paneLayout';
 import { normalizeTagPath } from '../../utils/tagUtils';
 import { getActivePropertyKeySet } from '../../utils/vaultProfiles';
-import { getFirstSelectedFile } from './state';
+import { getFirstSelectedFile, isListAutoSelectPending } from './state';
 import { createSelectionHistoryEntry } from './state';
 import type { SelectionAction, SelectionDispatch, SelectionState } from './types';
 
@@ -243,18 +243,20 @@ export function useSelectionEnhancedDispatch({
     showHiddenItems,
     tagTreeService
 }: UseSelectionEnhancedDispatchArgs): SelectionDispatch {
-    const resolveAutoSelectedFile = useCallback(
-        (filesInScope: TFile[]): TFile | null => {
-            if (supportsKeyboardInteractions() && settings.autoSelectFirstFileOnFocusChange && filesInScope.length > 0) {
-                return filesInScope[0];
+    const resolveAutoSelection = useCallback(
+        (getFilesInScope: () => TFile[]): { autoSelectedFile: TFile | null; autoSelectFirstFile?: boolean } => {
+            // The list pane picks the first file, because it puts pinned files first, orders files into
+            // groups and hides collapsed groups; the first file in sort order can sit further down the list.
+            if (supportsKeyboardInteractions() && settings.autoSelectFirstFileOnFocusChange) {
+                return { autoSelectedFile: null, autoSelectFirstFile: true };
             }
 
             const activeFile = app.workspace.getActiveFile();
-            if (activeFile && filesInScope.some(file => file.path === activeFile.path)) {
-                return activeFile;
+            if (activeFile && getFilesInScope().some(file => file.path === activeFile.path)) {
+                return { autoSelectedFile: activeFile };
             }
 
-            return null;
+            return { autoSelectedFile: null };
         },
         [app.workspace, settings.autoSelectFirstFileOnFocusChange]
     );
@@ -264,9 +266,9 @@ export function useSelectionEnhancedDispatch({
             const visibility = { includeDescendantNotes, showHiddenItems };
 
             if (action.type === 'SET_SELECTED_FOLDER' && action.autoSelectedFile === undefined) {
-                if (action.folder) {
-                    const filesInFolder = getFilesForFolder(action.folder, settings, visibility, app);
-                    dispatch({ ...action, autoSelectedFile: resolveAutoSelectedFile(filesInFolder) });
+                const folder = action.folder;
+                if (folder) {
+                    dispatch({ ...action, ...resolveAutoSelection(() => getFilesForFolder(folder, settings, visibility, app)) });
                 } else {
                     dispatch({ ...action, autoSelectedFile: null });
                 }
@@ -274,9 +276,9 @@ export function useSelectionEnhancedDispatch({
             }
 
             if (action.type === 'SET_SELECTED_TAG' && action.autoSelectedFile === undefined) {
-                if (action.tag) {
-                    const filesForTag = getFilesForTag(action.tag, settings, visibility, app, tagTreeService);
-                    dispatch({ ...action, autoSelectedFile: resolveAutoSelectedFile(filesForTag) });
+                const tag = action.tag;
+                if (tag) {
+                    dispatch({ ...action, ...resolveAutoSelection(() => getFilesForTag(tag, settings, visibility, app, tagTreeService)) });
                 } else {
                     dispatch({ ...action, autoSelectedFile: null });
                 }
@@ -284,8 +286,11 @@ export function useSelectionEnhancedDispatch({
             }
 
             if (action.type === 'SET_SELECTED_PROPERTY' && action.autoSelectedFile === undefined) {
-                const filesForProperty = getFilesForProperty(action.nodeId, settings, visibility, app, propertyTreeService);
-                dispatch({ ...action, autoSelectedFile: resolveAutoSelectedFile(filesForProperty) });
+                const nodeId = action.nodeId;
+                dispatch({
+                    ...action,
+                    ...resolveAutoSelection(() => getFilesForProperty(nodeId, settings, visibility, app, propertyTreeService))
+                });
                 return;
             }
 
@@ -298,7 +303,7 @@ export function useSelectionEnhancedDispatch({
 
             dispatch(action);
         },
-        [app, dispatch, includeDescendantNotes, propertyTreeService, resolveAutoSelectedFile, settings, showHiddenItems, tagTreeService]
+        [app, dispatch, includeDescendantNotes, propertyTreeService, resolveAutoSelection, settings, showHiddenItems, tagTreeService]
     );
 }
 
@@ -589,6 +594,21 @@ export function useSelectionReconciliation({
 }
 
 export function useSelectionPersistence({ api, app, state }: UseSelectionPersistenceArgs): void {
+    // The file selection is neither stored nor published while the list pane resolves auto-select, and
+    // the navigation selection waits too, so the empty selection between a folder change and its
+    // auto-selected file never fires selection-changed and a nav-item-changed listener reads the new
+    // file; the flag dependency publishes an empty list's selection once the flag clears.
+    const isAutoSelectPending = isListAutoSelectPending(state);
+    // The navigation selection last published to the API. The flag dependency also reruns the
+    // navigation effect when auto-select resolves on a reselected folder, and an unchanged selection
+    // is not published again because every publish fires nav-item-changed.
+    const publishedNavigationRef = useRef<{
+        api: NotebookNavigatorAPI | null | undefined;
+        folder: TFolder | null;
+        tag: string | null;
+        property: SelectionState['selectedProperty'];
+    } | null>(null);
+
     useEffect(() => {
         persistStoredValue(
             STORAGE_KEYS.selectedFolderKey,
@@ -606,15 +626,23 @@ export function useSelectionPersistence({ api, app, state }: UseSelectionPersist
     }, [state.selectedProperty]);
 
     useEffect(() => {
+        if (isAutoSelectPending) {
+            return;
+        }
+
         const firstFile = state.selectedFile ?? getFirstSelectedFile(state.selectedFiles, app);
         persistStoredValue(
             STORAGE_KEYS.selectedFileKey,
             firstFile ? firstFile.path : null,
             'Failed to save selected file to localStorage:'
         );
-    }, [app, state.selectedFile, state.selectedFiles]);
+    }, [app, isAutoSelectPending, state.selectedFile, state.selectedFiles]);
 
     useEffect(() => {
+        if (isAutoSelectPending) {
+            return;
+        }
+
         persistStoredValue(
             STORAGE_KEYS.selectedFilesKey,
             state.selectedFiles.size > 0 ? Array.from(state.selectedFiles) : null,
@@ -622,13 +650,34 @@ export function useSelectionPersistence({ api, app, state }: UseSelectionPersist
         );
 
         api?.[INTERNAL_NOTEBOOK_NAVIGATOR_API].selection.updateFileState(state.selectedFiles, state.selectedFile);
-    }, [api, state.selectedFile, state.selectedFiles]);
+    }, [api, isAutoSelectPending, state.selectedFile, state.selectedFiles]);
 
     useEffect(() => {
+        if (isAutoSelectPending) {
+            return;
+        }
+
+        const published = publishedNavigationRef.current;
+        if (
+            published &&
+            published.api === api &&
+            published.folder === state.selectedFolder &&
+            published.tag === state.selectedTag &&
+            published.property === state.selectedProperty
+        ) {
+            return;
+        }
+
+        publishedNavigationRef.current = {
+            api,
+            folder: state.selectedFolder,
+            tag: state.selectedTag,
+            property: state.selectedProperty
+        };
         api?.[INTERNAL_NOTEBOOK_NAVIGATOR_API].selection.updateNavigationState(
             state.selectedFolder,
             state.selectedTag,
             state.selectedProperty
         );
-    }, [api, state.selectedFolder, state.selectedProperty, state.selectedTag]);
+    }, [api, isAutoSelectPending, state.selectedFolder, state.selectedProperty, state.selectedTag]);
 }

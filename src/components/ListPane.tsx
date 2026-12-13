@@ -47,7 +47,7 @@
 import React, { useRef, useEffect, useImperativeHandle, forwardRef, useState, useMemo, useLayoutEffect } from 'react';
 import { TFile, TFolder, Platform, type App } from 'obsidian';
 import { Virtualizer } from '@tanstack/react-virtual';
-import { useSelectionState, useSelectionDispatch } from '../context/SelectionContext';
+import { isListAutoSelectPending, useSelectionState, useSelectionDispatch } from '../context/SelectionContext';
 import { useServices } from '../context/ServicesContext';
 import { useSettingsState, useActiveProfile, useSettingsDerived } from '../context/SettingsContext';
 import { useUIState } from '../context/UIStateContext';
@@ -924,13 +924,18 @@ export const ListPane = React.memo(
             selectionState.revealSource
         ]);
 
+        // While auto-select waits for the selection coordinator, the folder-navigation scroll targets the
+        // first file the list shows, which the coordinator selects next; otherwise reselecting the same
+        // folder would not scroll, because selecting the file clears the folder-navigation flag.
+        const scrollSelectedFile = isListAutoSelectPending(selectionState) ? (orderedFiles[0] ?? null) : selectedFile;
+
         // Use the new scroll hook
         const { rowVirtualizer, scrollContainerRef, scrollContainerRefCallback, handleScrollToTop, scrollToIndexSafely } =
             useListPaneScroll({
                 enabled: !isManualSortEditActive,
                 listItems,
                 filePathToIndex,
-                selectedFile,
+                selectedFile: scrollSelectedFile,
                 selectedFolder,
                 selectedTag,
                 selectedProperty,
