@@ -161,7 +161,7 @@ function fakeVault(contents: Record<string, string>) {
     };
 }
 
-// The service reads a folder 100 ms after its last event
+// The service reads the queued folders 100 ms after the first event of a burst
 const settle = () => new Promise(resolve => window.setTimeout(resolve, 250));
 
 async function started(app: App): Promise<PresentationService> {

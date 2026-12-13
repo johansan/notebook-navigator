@@ -517,7 +517,7 @@ export class PresentationService {
         return this.summaries.get(folderPath) ?? null;
     }
 
-    /** Notifies when a folder's summary changes without changing which files are presentation files. */
+    /** Notifies when a folder's summary changes, including when the folder gains or loses its presentation. */
     subscribeToSummary(folderPath: string, listener: () => void): () => void {
         const existing = this.summaryListeners.get(folderPath);
         const listeners = existing ?? new Set<() => void>();
