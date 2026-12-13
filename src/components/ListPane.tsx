@@ -701,26 +701,27 @@ export const ListPane = React.memo(
         const isVisible = !uiState.singlePane || uiState.currentSinglePaneView === 'files';
 
         // Use the new data hook
-        const { listItems, orderedFiles, orderedFileIndexMap, filePathToIndex, files, hiddenFileState, localDayKey } = useListPaneData({
-            selectionType,
-            selectedFolder,
-            selectedTag,
-            selectedProperty,
-            settings,
-            activeProfile,
-            groupBy: effectiveAppearanceSettings.groupBy,
-            getFolderSortName,
-            showFileTags: effectiveAppearanceSettings.showTags,
-            showFileDate: effectiveAppearanceSettings.showDate,
-            pinnedGroupExpanded,
-            collapsedListGroups,
-            searchProvider,
-            // Use debounced value for filtering
-            searchQuery: !isManualSortEditActive && isSearchActive ? debouncedSearchQuery : undefined,
-            searchTokens: !isManualSortEditActive && isSearchActive ? debouncedSearchTokens : undefined,
-            visibility: { includeDescendantNotes: effectiveIncludeDescendantNotes, showHiddenItems },
-            propertySortOrderOverride
-        });
+        const { listItems, orderedFiles, orderedFileIndexMap, filePathToIndex, files, hiddenFileState, searchMeta, localDayKey } =
+            useListPaneData({
+                selectionType,
+                selectedFolder,
+                selectedTag,
+                selectedProperty,
+                settings,
+                activeProfile,
+                groupBy: effectiveAppearanceSettings.groupBy,
+                getFolderSortName,
+                showFileTags: effectiveAppearanceSettings.showTags,
+                showFileDate: effectiveAppearanceSettings.showDate,
+                pinnedGroupExpanded,
+                collapsedListGroups,
+                searchProvider,
+                // Use debounced value for filtering
+                searchQuery: !isManualSortEditActive && isSearchActive ? debouncedSearchQuery : undefined,
+                searchTokens: !isManualSortEditActive && isSearchActive ? debouncedSearchTokens : undefined,
+                visibility: { includeDescendantNotes: effectiveIncludeDescendantNotes, showHiddenItems },
+                propertySortOrderOverride
+            });
         const listGroupCollapseKeyPrefix = useMemo(
             () =>
                 buildListGroupCollapseKeyPrefix({
@@ -1108,7 +1109,8 @@ export const ListPane = React.memo(
             rootContainerRef: props.rootContainerRef,
             orderedFiles,
             filePathToIndex,
-            scrollToIndexSafely
+            scrollToIndexSafely,
+            searchMeta
         });
         ensureSelectionForCurrentFilterRef.current = ensureSelectionForCurrentFilter;
         const toggleNoteShortcut = React.useCallback(async (file: TFile, shortcutKey: string | undefined) => {
@@ -1734,7 +1736,8 @@ export const ListPane = React.memo(
             onScheduleKeyboardOpenForFile: scheduleKeyboardSelectionOpenForFile,
             onCommitKeyboardOpen: commitPendingKeyboardSelectionOpen,
             onReorderPropertySort: handlePropertyKeyboardReorder,
-            onStartRename: handleStartFileInlineRename
+            onStartRename: handleStartFileInlineRename,
+            searchMeta
         });
 
         // Determine if we're showing empty state

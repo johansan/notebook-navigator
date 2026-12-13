@@ -16,7 +16,9 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { SearchResultMatch } from '../types/search';
+import type { SearchResultMatch, SearchResultMeta } from '../types/search';
+import type { NumericRange } from './arrayUtils';
+import { escapeRegExpLiteral } from './previewText/codeAwareTransforms';
 
 const QUERY_TOKEN_SPLIT_REGEX = /\s+/;
 const HIGHLIGHTABLE_CHARACTER_REGEX = /[\p{L}\p{N}]/u;
@@ -225,4 +227,47 @@ export function sanitizeOmnisearchHighlightTokens(
         matches: filteredMatches,
         terms: filteredTerms
     };
+}
+
+/**
+ * Returns the range of the first literal, case-insensitive occurrence of any of `words` in `text` from
+ * `fromOffset` on. Where two words start at the same place, the longer one is returned.
+ */
+function findFirstWordOccurrence(text: string, words: readonly string[], fromOffset: number): NumericRange | null {
+    if (words.length === 0) {
+        return null;
+    }
+
+    // Longest first, because an alternation takes the first alternative that matches at a position.
+    const alternatives = [...words].sort((first, second) => second.length - first.length).map(escapeRegExpLiteral);
+    // The pattern runs on the original text instead of a lowercased copy, because lowercasing changes the length
+    // of some characters (İ becomes two code units) and would shift every offset after them.
+    const pattern = new RegExp(alternatives.join('|'), 'giu');
+    pattern.lastIndex = fromOffset;
+    const match = pattern.exec(text);
+    return match ? { start: match.index, end: match.index + match[0].length } : null;
+}
+
+/**
+ * Finds the place in a note's text that an Omnisearch result is opened at. The words looked for are the ones
+ * highlighted in the result's list row: the located match texts and the found terms. Matching is literal and
+ * case-insensitive.
+ *
+ * A phrase, which is a word containing whitespace, is looked for before the single words. Omnisearch returns a
+ * quoted phrase together with each of its words, and a single word can occur earlier in the note than the phrase
+ * the note was found for.
+ *
+ * @param fromOffset - UTF-16 offset where the scan starts, used to skip the frontmatter
+ * @returns the UTF-16 range of the first phrase occurrence, else of the first word occurrence, or null when
+ * none of the words occurs from `fromOffset` on
+ */
+export function findFirstOmnisearchMatchRange(
+    text: string,
+    meta: Pick<SearchResultMeta, 'matches' | 'terms'>,
+    fromOffset: number
+): NumericRange | null {
+    // An empty alternative would match at every position, so empty words are left out.
+    const words = [...meta.matches.map(match => match.text), ...meta.terms].filter(word => word.length > 0);
+    const phrases = words.filter(word => /\s/u.test(word));
+    return findFirstWordOccurrence(text, phrases, fromOffset) ?? findFirstWordOccurrence(text, words, fromOffset);
 }

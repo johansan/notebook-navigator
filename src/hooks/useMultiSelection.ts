@@ -22,6 +22,7 @@ import { useFileSelection, useSelectionDispatch } from '../context/SelectionCont
 import { useServices } from '../context/ServicesContext';
 import { useSettingsState } from '../context/SettingsContext';
 import { useFileOpener } from './useFileOpener';
+import type { SearchResultMeta } from '../types/search';
 import { findFileIndex, getFilesInRange, mergeFilesIntoSelection } from '../utils/selectionUtils';
 
 interface ShiftArrowSelectionOptions {
@@ -40,8 +41,10 @@ interface ShiftArrowSelectionOptions {
  * `settings.openFilesOnMultiSelect` is on. With it off the selection still changes and the active tab keeps
  * its file. `useListPaneKeyboard` and `useManualSortKeyboard` apply the same check to their own Shift+Home/End
  * and list-boundary opens, because those do not pass through this hook.
+ *
+ * @param searchMeta - Search results shown in the list, passed on to `useFileOpener`.
  */
-export function useMultiSelection() {
+export function useMultiSelection(searchMeta?: ReadonlyMap<string, SearchResultMeta>) {
     const fileSelection = useFileSelection();
     const fileSelectionRef = useRef(fileSelection);
     fileSelectionRef.current = fileSelection;
@@ -49,7 +52,7 @@ export function useMultiSelection() {
     const { app } = useServices();
     const settings = useSettingsState();
     const workspace = app.workspace;
-    const openFileInWorkspace = useFileOpener();
+    const openFileInWorkspace = useFileOpener(searchMeta);
 
     /**
      * Handle Cmd/Ctrl+Click for toggling individual file selection

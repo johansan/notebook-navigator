@@ -33,6 +33,7 @@ import { openFileInContext } from '../utils/openFileInContext';
 import { supportsKeyboardInteractions } from '../utils/paneLayout';
 import { getAdjacentFile } from '../utils/selectionUtils';
 import type { Align } from '../types/scroll';
+import type { SearchResultMeta } from '../types/search';
 
 export interface SelectFileOptions {
     markKeyboardNavigation?: boolean;
@@ -57,6 +58,8 @@ interface UseListPaneSelectionCoordinatorParams {
     orderedFiles: TFile[];
     filePathToIndex: Map<string, number>;
     scrollToIndexSafely: (index: number, align: Align) => void;
+    /** Search results shown in the list, keyed by file path. A file with an entry is opened at its first match. */
+    searchMeta: ReadonlyMap<string, SearchResultMeta>;
 }
 
 interface UseListPaneSelectionCoordinatorResult {
@@ -75,10 +78,11 @@ export function useListPaneSelectionCoordinator({
     rootContainerRef,
     orderedFiles,
     filePathToIndex,
-    scrollToIndexSafely
+    scrollToIndexSafely,
+    searchMeta
 }: UseListPaneSelectionCoordinatorParams): UseListPaneSelectionCoordinatorResult {
     const { app, commandQueue, isMobile } = useServices();
-    const openFileInWorkspace = useFileOpener();
+    const openFileInWorkspace = useFileOpener(searchMeta);
     const selectionState = useSelectionState();
     const selectionDispatch = useSelectionDispatch();
     const settings = useSettingsState();
@@ -86,7 +90,7 @@ export function useListPaneSelectionCoordinator({
     const uiDispatch = useUIDispatch();
     const uxPreferences = useUXPreferences();
     const isSearchActive = uxPreferences.searchActive;
-    const { handleMultiSelectClick, handleRangeSelectClick, isFileSelected } = useMultiSelection();
+    const { handleMultiSelectClick, handleRangeSelectClick, isFileSelected } = useMultiSelection(searchMeta);
 
     const isUserSelectionRef = useRef(false);
     const keyboardOpenPendingRef = useRef(false);

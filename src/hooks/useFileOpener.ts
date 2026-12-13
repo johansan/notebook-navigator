@@ -16,12 +16,14 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useCallback } from 'react';
-import { FileView, TFile, WorkspaceLeaf } from 'obsidian';
+import { useCallback, useRef } from 'react';
+import { FileView, MarkdownView, TFile, WorkspaceLeaf, getFrontMatterInfo } from 'obsidian';
 import type { App } from 'obsidian';
 import { useServices } from '../context/ServicesContext';
 import { getSupportedLeaves, isSupportedLeafType } from '../types';
+import type { SearchResultMeta } from '../types/search';
 import { runAsyncAction } from '../utils/async';
+import { findFirstOmnisearchMatchRange } from '../utils/omnisearchHighlight';
 import { getLeafSplitLocation } from '../utils/workspaceSplit';
 import { applyPendingTemplateCursor } from '../utils/templateCursor';
 
@@ -115,7 +117,42 @@ export function resolveFileOpenLeaf(app: App, file: TFile, explicitLeaf: Workspa
     return findOpenMainLeafForFile(app, file) ?? app.workspace.getLeaf(false);
 }
 
-export async function openFileInResolvedLeaf(app: App, leaf: WorkspaceLeaf | null, file: TFile, active: boolean): Promise<void> {
+/**
+ * Scrolls the note shown in `leaf` to the first place in its body where one of the search result's words occurs
+ * and highlights it there, the way Obsidian's own search opens a result. Does nothing unless the leaf shows
+ * `file` in a Markdown view.
+ */
+function showSearchMatchInLeaf(leaf: WorkspaceLeaf, file: TFile, searchMeta: SearchResultMeta): void {
+    const { view } = leaf;
+    // `leaf.openFile` hands a file without a registered view to its default app and leaves the leaf on the note
+    // it showed before, so the view is checked against the opened file before its cursor is moved.
+    if (!(view instanceof MarkdownView) || view.file?.path !== file.path) {
+        return;
+    }
+
+    // Obsidian resolves the offsets against the text passed with them, so they are computed from the text the
+    // view holds. The file on disk can be older than the editor, which would shift the positions.
+    const content = view.getViewData();
+    const range = findFirstOmnisearchMatchRange(content, searchMeta, getFrontMatterInfo(content).contentStart);
+    // Only the first occurrence is passed, because Obsidian unfolds every folded section that contains a
+    // highlighted range and saves that fold state. An empty list is applied too: it removes the highlight an
+    // earlier search left in a note that stays open, which otherwise remains until the editor is clicked.
+    leaf.setEphemeralState({ match: { content, matches: range ? [[range.start, range.end]] : [] } });
+}
+
+/**
+ * Opens `file` in `leaf`, or reveals the leaf when it already shows the file.
+ *
+ * @param searchMeta - The file's entry in the search results it was opened from. When given, the note is
+ * scrolled to the first match in both cases.
+ */
+export async function openFileInResolvedLeaf(
+    app: App,
+    leaf: WorkspaceLeaf | null,
+    file: TFile,
+    active: boolean,
+    searchMeta?: SearchResultMeta
+): Promise<void> {
     if (!leaf) {
         return;
     }
@@ -123,19 +160,34 @@ export async function openFileInResolvedLeaf(app: App, leaf: WorkspaceLeaf | nul
     if (isLeafDisplayingFile(leaf, file)) {
         await app.workspace.revealLeaf(leaf);
         app.workspace.setActiveLeaf(leaf, { focus: active });
+        if (searchMeta) {
+            showSearchMatchInLeaf(leaf, file, searchMeta);
+        }
         return;
     }
 
     await leaf.openFile(file, { active });
+    // The match is shown before a pending template cursor is applied, so the cursor position of a note just
+    // created from a template wins over the cursor the match places.
+    if (searchMeta) {
+        showSearchMatchInLeaf(leaf, file, searchMeta);
+    }
     applyPendingTemplateCursor(app, file);
 }
 
 /**
  * Provides a queue-aware helper for opening files in the workspace.
  * Uses the command queue when available to serialize operations.
+ *
+ * @param searchMeta - Search results shown in the list the files are opened from, keyed by file path. A file
+ * with an entry is opened at its first match.
  */
-export function useFileOpener() {
+export function useFileOpener(searchMeta?: ReadonlyMap<string, SearchResultMeta>) {
     const { app, commandQueue } = useServices();
+    // Read through a ref so the opener keeps its identity when the search results change. The list pane rebuilds
+    // its debounced keyboard open, cancelling a pending one, whenever the opener changes.
+    const searchMetaRef = useRef(searchMeta);
+    searchMetaRef.current = searchMeta;
 
     return useCallback(
         (file: TFile | null, options?: OpenFileOptions) => {
@@ -146,9 +198,12 @@ export function useFileOpener() {
             const active = options?.active ?? false;
             const explicitLeaf = options?.leaf ?? null;
             const getLeaf = () => resolveFileOpenLeaf(app, file, explicitLeaf);
+            // Taken when the open is requested, not when the queued open runs, so the note shows the match of
+            // the result row that was acted on even if a newer search has replaced the list in between.
+            const fileSearchMeta = searchMetaRef.current?.get(file.path);
 
             const openFile = async (targetLeaf: WorkspaceLeaf | null) => {
-                await openFileInResolvedLeaf(app, targetLeaf, file, active);
+                await openFileInResolvedLeaf(app, targetLeaf, file, active, fileSearchMeta);
             };
 
             if (commandQueue) {

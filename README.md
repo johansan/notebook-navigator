@@ -216,7 +216,7 @@ The default date field follows the current sort order. When sorting by name, the
 
 Full-text search across the vault, filtered to the current folder, subfolders, or selected tags. Requires the [Omnisearch](https://github.com/scambier/obsidian-omnisearch) plugin. If Omnisearch is not installed, search falls back to filter search.
 
-Note previews show Omnisearch result excerpts instead of the default preview text.
+Note previews show Omnisearch result excerpts instead of the default preview text. Selecting a note in the results opens it at the first match in the note text and highlights the match.
 
 **Known limitations**
 

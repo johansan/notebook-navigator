@@ -110,7 +110,8 @@ const RELEASE_NOTES: ReleaseNote[] = [
         banner: '3.6.2.mp4',
         new: [
             'New setting ==Inline rename==. Turn it off to show a dialog when renaming files, folders, tags and property keys.',
-            'New setting ==Open files when multi-selecting==. Turn it off to select several files without opening them.'
+            'New setting ==Open files when multi-selecting==. Turn it off to select several files without opening them.',
+            'Selecting a note in Omnisearch results now opens it at the first match in the note text and highlights the match.'
         ],
         fixed: [
             'Notebook Navigator now reads MarkdownPoint presentations with a small reader of its own [#1623](https://github.com/johansan/notebook-navigator/issues/1623).',

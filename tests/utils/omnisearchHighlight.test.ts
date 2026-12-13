@@ -20,6 +20,7 @@ import { describe, expect, it } from 'vitest';
 import {
     createOmnisearchHighlightQueryTokenContext,
     extractOmnisearchQueryTokens,
+    findFirstOmnisearchMatchRange,
     sanitizeOmnisearchHighlightTokens
 } from '../../src/utils/omnisearchHighlight';
 import type { SearchResultMatch } from '../../src/types/search';
@@ -142,5 +143,71 @@ describe('sanitizeOmnisearchHighlightTokens', () => {
 
         expect(result.matches).toEqual([buildMatch('san', 5)]);
         expect(result.terms).toEqual([]);
+    });
+});
+
+describe('findFirstOmnisearchMatchRange', () => {
+    const metaFor = (matchTexts: string[], terms: string[] = []) => ({
+        matches: matchTexts.map(text => ({ text, offset: 0, length: text.length })),
+        terms
+    });
+
+    it('returns the earliest occurrence among the located matches and the found terms', () => {
+        const text = 'Plans for the garden, then notes about the kitchen.';
+
+        expect(findFirstOmnisearchMatchRange(text, metaFor(['kitchen'], ['garden']), 0)).toEqual({ start: 14, end: 20 });
+    });
+
+    it('matches without regard to case and returns the range in the original text', () => {
+        expect(findFirstOmnisearchMatchRange('About the GARDEN', metaFor([], ['garden']), 0)).toEqual({ start: 10, end: 16 });
+    });
+
+    it('returns the longer word when two words start at the same place', () => {
+        expect(findFirstOmnisearchMatchRange('A notebook', metaFor(['note'], ['notebook']), 0)).toEqual({ start: 2, end: 10 });
+    });
+
+    it('returns a phrase before a single word that occurs earlier', () => {
+        const text = 'Garden plans first. Later, the garden shed.';
+        const phraseStart = text.indexOf('garden shed');
+
+        expect(findFirstOmnisearchMatchRange(text, metaFor([], ['garden', 'shed', 'garden shed']), 0)).toEqual({
+            start: phraseStart,
+            end: phraseStart + 'garden shed'.length
+        });
+    });
+
+    it('returns the earliest single word when the phrase does not occur', () => {
+        const text = 'A shed in the garden.';
+
+        expect(findFirstOmnisearchMatchRange(text, metaFor([], ['garden shed', 'garden', 'shed']), 0)).toEqual({ start: 2, end: 6 });
+    });
+
+    it('starts at the given offset, so an occurrence in the frontmatter is skipped', () => {
+        const text = '---\ntags: garden\n---\nThe garden';
+        const bodyStart = text.indexOf('The');
+        const bodyMatchStart = text.lastIndexOf('garden');
+
+        expect(findFirstOmnisearchMatchRange(text, metaFor(['garden']), bodyStart)).toEqual({
+            start: bodyMatchStart,
+            end: bodyMatchStart + 'garden'.length
+        });
+    });
+
+    it('reads the words literally', () => {
+        expect(findFirstOmnisearchMatchRange('cost: a.b and a+b (c)', metaFor(['a+b (c)']), 0)).toEqual({ start: 14, end: 21 });
+    });
+
+    it('keeps offsets exact after a character whose lowercase form is longer', () => {
+        expect(findFirstOmnisearchMatchRange('İİ garden', metaFor(['garden']), 0)).toEqual({ start: 3, end: 9 });
+    });
+
+    it('returns null when no word occurs from the offset on', () => {
+        expect(findFirstOmnisearchMatchRange('garden first', metaFor(['garden']), 6)).toBeNull();
+        expect(findFirstOmnisearchMatchRange('nothing here', metaFor(['garden']), 0)).toBeNull();
+    });
+
+    it('returns null when the result has no words', () => {
+        expect(findFirstOmnisearchMatchRange('garden', metaFor([], []), 0)).toBeNull();
+        expect(findFirstOmnisearchMatchRange('garden', metaFor([''], ['']), 0)).toBeNull();
     });
 });

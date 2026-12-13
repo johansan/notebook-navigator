@@ -16,10 +16,22 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { FileView, type App, type TFile, type WorkspaceLeaf } from 'obsidian';
-import { findOpenMainLeafForFile, openFileInResolvedLeaf, resolveFileOpenLeaf } from '../../src/hooks/useFileOpener';
+import { FileView, MarkdownView, type App, type TFile, type WorkspaceLeaf } from 'obsidian';
 import { createTestTFile } from '../utils/createTestTFile';
+
+const mocks = vi.hoisted(() => ({
+    services: null as { app: unknown; commandQueue: unknown } | null
+}));
+
+vi.mock('../../src/context/ServicesContext', () => ({
+    useServices: () => mocks.services
+}));
+
+import { findOpenMainLeafForFile, openFileInResolvedLeaf, resolveFileOpenLeaf, useFileOpener } from '../../src/hooks/useFileOpener';
+import type { SearchResultMeta } from '../../src/types/search';
 import { hasPendingTemplateCursor, schedulePendingTemplateCursor } from '../../src/utils/templateCursor';
 import { openFileInContext } from '../../src/utils/openFileInContext';
 
@@ -49,6 +61,38 @@ function createEmptyLeaf(split: object) {
     } as unknown as WorkspaceLeaf;
 
     return { leaf, openFile };
+}
+
+function createMarkdownView(file: TFile, text: string): MarkdownView {
+    return Object.setPrototypeOf({ file, getViewData: () => text }, MarkdownView.prototype) as MarkdownView;
+}
+
+/**
+ * Builds a leaf that shows `shownFile` and switches to a Markdown view holding `text` when a file is opened in it.
+ */
+function createMarkdownLeaf(shownFile: TFile, text: string, split: object) {
+    const setEphemeralState = vi.fn();
+    const leaf = {
+        parent: { parent: split },
+        view: createMarkdownView(shownFile, text),
+        setEphemeralState,
+        getViewState: () => ({ type: 'markdown', state: { file: shownFile.path } })
+    } as unknown as WorkspaceLeaf;
+    const openFile = vi.fn((file: TFile) => {
+        (leaf as { view: unknown }).view = createMarkdownView(file, text);
+        return Promise.resolve();
+    });
+    (leaf as { openFile: unknown }).openFile = openFile;
+
+    return { leaf, openFile, setEphemeralState };
+}
+
+function createSearchMeta(matchTexts: string[], terms: string[] = []): SearchResultMeta {
+    return {
+        score: 1,
+        terms,
+        matches: matchTexts.map(text => ({ text, offset: 0, length: text.length }))
+    };
 }
 
 interface TestWorkspaceSplits {
@@ -177,6 +221,134 @@ describe('useFileOpener helpers', () => {
         expect(getCursor()).toEqual({ line: 7, ch: 2 });
         expect(editor.focus).toHaveBeenCalledOnce();
         expect(hasPendingTemplateCursor(file.path)).toBe(false);
+    });
+});
+
+describe('opening a note from a search result', () => {
+    const noteText = '---\ntags: garden\n---\nIntro\n\nThe garden in spring';
+    const bodyMatch: [number, number] = [noteText.lastIndexOf('garden'), noteText.lastIndexOf('garden') + 'garden'.length];
+
+    it('shows the first match in the body after the note has opened', async () => {
+        const file = createTestTFile('notes/garden.md');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf, openFile, setEphemeralState } = createMarkdownLeaf(createTestTFile('notes/other.md'), noteText, splits.rootSplit);
+        const { app } = createApp([], leaf, splits);
+
+        await openFileInResolvedLeaf(app, leaf, file, false, createSearchMeta(['garden']));
+
+        expect(openFile).toHaveBeenCalledWith(file, { active: false });
+        expect(setEphemeralState).toHaveBeenCalledExactlyOnceWith({ match: { content: noteText, matches: [bodyMatch] } });
+        expect(openFile.mock.invocationCallOrder[0]).toBeLessThan(setEphemeralState.mock.invocationCallOrder[0]);
+    });
+
+    it('shows the match in a note that is already open instead of reopening it', async () => {
+        const file = createTestTFile('notes/garden.md');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf, openFile, setEphemeralState } = createMarkdownLeaf(file, noteText, splits.rootSplit);
+        const { app, revealLeaf } = createApp([], leaf, splits);
+
+        await openFileInResolvedLeaf(app, leaf, file, false, createSearchMeta([], ['garden']));
+
+        expect(revealLeaf).toHaveBeenCalledWith(leaf);
+        expect(openFile).not.toHaveBeenCalled();
+        expect(setEphemeralState).toHaveBeenCalledExactlyOnceWith({ match: { content: noteText, matches: [bodyMatch] } });
+    });
+
+    it('applies an empty match list when no word occurs in the body, which clears an earlier highlight', async () => {
+        const file = createTestTFile('notes/garden.md');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf, setEphemeralState } = createMarkdownLeaf(file, noteText, splits.rootSplit);
+        const { app } = createApp([], leaf, splits);
+
+        await openFileInResolvedLeaf(app, leaf, file, false, createSearchMeta(['kitchen']));
+
+        expect(setEphemeralState).toHaveBeenCalledExactlyOnceWith({ match: { content: noteText, matches: [] } });
+    });
+
+    it('leaves the view state alone when the note is not opened from a search result', async () => {
+        const file = createTestTFile('notes/garden.md');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf, setEphemeralState } = createMarkdownLeaf(createTestTFile('notes/other.md'), noteText, splits.rootSplit);
+        const { app } = createApp([], leaf, splits);
+
+        await openFileInResolvedLeaf(app, leaf, file, false);
+
+        expect(setEphemeralState).not.toHaveBeenCalled();
+    });
+
+    it('leaves a view that is not a Markdown view alone', async () => {
+        const file = createTestTFile('files/scan.pdf');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf } = createFileLeaf(file, splits.rootSplit);
+        const setEphemeralState = vi.fn();
+        (leaf as { setEphemeralState: unknown }).setEphemeralState = setEphemeralState;
+        const { app } = createApp([], leaf, splits);
+
+        await openFileInResolvedLeaf(app, leaf, file, false, createSearchMeta(['scan']));
+
+        expect(setEphemeralState).not.toHaveBeenCalled();
+    });
+
+    it('leaves the note in the leaf alone when the opened file goes to another app instead', async () => {
+        const file = createTestTFile('files/garden.docx');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf, openFile, setEphemeralState } = createMarkdownLeaf(createTestTFile('notes/other.md'), noteText, splits.rootSplit);
+        // Obsidian opens a file without a registered view in its default app and keeps the leaf's view.
+        openFile.mockImplementation(() => Promise.resolve());
+        const { app } = createApp([], leaf, splits);
+
+        await openFileInResolvedLeaf(app, leaf, file, false, createSearchMeta(['garden']));
+
+        expect(openFile).toHaveBeenCalledWith(file, { active: false });
+        expect(setEphemeralState).not.toHaveBeenCalled();
+    });
+
+    it('places the cursor of a note created from a template after showing the match', async () => {
+        const { app, leaf, file, editor, finishOpen, getCursor } = createPendingCursorOpen('search');
+        const setEphemeralState = vi.fn();
+        (leaf as { setEphemeralState: unknown }).setEphemeralState = setEphemeralState;
+
+        const opening = openFileInResolvedLeaf(app, leaf, file, true, createSearchMeta(['garden']));
+        (leaf as { view: unknown }).view = createMarkdownView(file, noteText);
+        finishOpen();
+        await opening;
+
+        expect(setEphemeralState.mock.invocationCallOrder[0]).toBeLessThan(editor.setCursor.mock.invocationCallOrder[0]);
+        expect(getCursor()).toEqual({ line: 7, ch: 2 });
+    });
+
+    it('uses the search result shown when the open was requested, not the one shown when the queued open runs', async () => {
+        const file = createTestTFile('notes/garden.md');
+        const splits = { rootSplit: {}, rightSplit: {} };
+        const { leaf, setEphemeralState } = createMarkdownLeaf(createTestTFile('notes/other.md'), noteText, splits.rootSplit);
+        const { app } = createApp([], leaf, splits);
+        const queuedOpens: (() => Promise<void>)[] = [];
+        mocks.services = {
+            app,
+            commandQueue: {
+                executeOpenActiveFile: (
+                    _file: TFile,
+                    openFile: (targetLeaf: WorkspaceLeaf | null) => Promise<void>,
+                    options: { getLeaf: () => WorkspaceLeaf | null }
+                ) => {
+                    queuedOpens.push(() => openFile(options.getLeaf()));
+                    return Promise.resolve({ success: true });
+                }
+            }
+        };
+        const searchMeta = new Map([[file.path, createSearchMeta(['garden'])]]);
+        let openFile: ReturnType<typeof useFileOpener> | null = null;
+        const Probe = () => {
+            openFile = useFileOpener(searchMeta);
+            return null;
+        };
+        renderToStaticMarkup(React.createElement(Probe));
+
+        openFile?.(file);
+        searchMeta.set(file.path, createSearchMeta(['intro']));
+        await Promise.all(queuedOpens.map(run => run()));
+
+        expect(setEphemeralState).toHaveBeenCalledExactlyOnceWith({ match: { content: noteText, matches: [bodyMatch] } });
     });
 });
 

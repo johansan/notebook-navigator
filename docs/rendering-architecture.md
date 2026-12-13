@@ -368,7 +368,8 @@ graph TD
   `useListPaneAppearance`, `useContextMenu`, and `useListPaneSelectionCoordinator`.
 - Renders pane chrome outside the scroller (`SearchInput`, `ListPaneTitleArea`, mobile toolbars), plus empty states and
   the virtual list with top spacer, group headers, header spacers, file rows, and bottom spacer.
-- Integrates Omnisearch results when configured, including excerpt matches and highlight metadata.
+- Integrates Omnisearch results when configured, including excerpt matches and highlight metadata, and passes them to
+  `useListPaneSelectionCoordinator` and `useListPaneKeyboard` so a selected result opens at its first match.
 - Replaces `ListPaneVirtualContent` with `ManualSortListContent` during manual-sort edit mode; the manual-sort surface
   uses dnd-kit sortable rows and reuses `FileItem` rendering for file rows.
 - Bundles pane-level row inputs once (appearance settings, hidden-tag visibility, file-icon needles, shortcut lookup,
