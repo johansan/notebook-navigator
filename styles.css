@@ -5003,12 +5003,13 @@ button.nn-navigation-calendar-day {
 /* The cover background, text and muted colors come from the presentation's theme as inline custom properties;
    Obsidian's colors apply until the theme files are readable. */
 .nn-presentation-cover {
-    container-type: inline-size;
     flex-shrink: 0;
     box-sizing: border-box;
-    height: 144px;
+    height: 120px;
     margin-top: 6px;
-    padding: 12px 16px;
+    /* Extend under the file icon. ListPane sets both the slot width and gap to zero when icons are hidden. */
+    margin-inline-start: calc(0px - var(--nn-file-icon-slot-width-mobile, var(--nn-file-icon-slot-width)) - var(--nn-file-icon-slot-gap));
+    padding: 10px clamp(8px, 6%, 16px);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -5039,27 +5040,16 @@ button.nn-navigation-calendar-day {
     text-transform: uppercase;
 }
 
-/* Three title lines fill the cover between the eyebrow and the date at the desktop font size. On narrow covers the
-   title shrinks, down to the file name size, so date prefixes and other long words break between their letters less
-   often. */
 .nn-presentation-cover-title {
     display: -webkit-box;
     overflow: hidden;
-    font-size: clamp(
-        var(--nn-file-name-size-mobile, var(--nn-file-name-size)),
-        17.5cqw,
-        calc(var(--nn-file-name-size-mobile, var(--nn-file-name-size)) * 1.5)
-    );
+    font-size: var(--nn-list-title-font-size);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.2;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
+    text-wrap: balance;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-}
-
-/* The larger mobile title fits two lines, otherwise the date is cut off at the bottom of the cover */
-.nn-mobile .nn-presentation-cover-title {
     -webkit-line-clamp: 2;
 }
 
@@ -5067,16 +5057,12 @@ button.nn-navigation-calendar-day {
 .nn-presentation-cover[data-align='center'] {
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 24px;
+    padding-bottom: 14px;
     text-align: center;
 }
 
 .nn-presentation-cover[data-align='center'] .nn-presentation-cover-eyebrow {
     margin-bottom: 0;
-}
-
-.nn-presentation-cover[data-align='center'] .nn-presentation-cover-title {
-    -webkit-line-clamp: 2;
 }
 
 /* Three single-line rows of label and value, matching the list's metadata lines */

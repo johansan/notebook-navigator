@@ -357,9 +357,9 @@ describe('isInSavedVersions', () => {
 
 describe('getPresentationRowHeight', () => {
     it('matches the fixed cover and detail row layouts on desktop and mobile', () => {
-        expect(getPresentationRowHeight('slides', getListPaneMeasurements(false))).toBe(186);
+        expect(getPresentationRowHeight('slides', getListPaneMeasurements(false))).toBe(162);
         expect(getPresentationRowHeight('companion', getListPaneMeasurements(false))).toBe(93);
-        expect(getPresentationRowHeight('slides', getListPaneMeasurements(true))).toBe(195);
+        expect(getPresentationRowHeight('slides', getListPaneMeasurements(true))).toBe(171);
         expect(getPresentationRowHeight('companion', getListPaneMeasurements(true))).toBe(105);
     });
 });

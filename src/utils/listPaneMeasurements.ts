@@ -106,8 +106,8 @@ export function getListPaneMeasurements(isMobile: boolean): ListPaneMeasurements
     return isMobile ? MOBILE_MEASUREMENTS : DESKTOP_MEASUREMENTS;
 }
 
-// Mirror --nn-presentation-cover-height and --nn-presentation-cover-gap in list-presentations.css
-const PRESENTATION_COVER_HEIGHT = 144;
+// Match the cover height and top margin in list-presentations.css so the next row starts below the cover.
+const PRESENTATION_COVER_HEIGHT = 120;
 const PRESENTATION_COVER_GAP = 6;
 // Theme, slides and size lines in the presentation.mdpoint row
 const PRESENTATION_DETAIL_LINE_COUNT = 3;
