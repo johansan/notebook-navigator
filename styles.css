@@ -5003,6 +5003,7 @@ button.nn-navigation-calendar-day {
 /* The cover background, text and muted colors come from the presentation's theme as inline custom properties;
    Obsidian's colors apply until the theme files are readable. */
 .nn-presentation-cover {
+    container-type: inline-size;
     flex-shrink: 0;
     box-sizing: border-box;
     height: 144px;
@@ -5038,11 +5039,17 @@ button.nn-navigation-calendar-day {
     text-transform: uppercase;
 }
 
-/* Three title lines fill the cover between the eyebrow and the date at the desktop font size */
+/* Three title lines fill the cover between the eyebrow and the date at the desktop font size. On narrow covers the
+   title shrinks, down to the file name size, so date prefixes and other long words break between their letters less
+   often. */
 .nn-presentation-cover-title {
     display: -webkit-box;
     overflow: hidden;
-    font-size: calc(var(--nn-file-name-size-mobile, var(--nn-file-name-size)) * 1.5);
+    font-size: clamp(
+        var(--nn-file-name-size-mobile, var(--nn-file-name-size)),
+        17.5cqw,
+        calc(var(--nn-file-name-size-mobile, var(--nn-file-name-size)) * 1.5)
+    );
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
