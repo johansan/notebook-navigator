@@ -2746,9 +2746,9 @@ export const STRINGS_TR = {
                     name: 'MarkdownPoint afişini ayarların en üstünde göster',
                     desc: 'Afişi ayarların altında göstermek için kapatın.'
                 },
-                greeting: 'Merhaba, ben Johan 👋',
-                notes: 'Notlarım için Notebook Navigator’ı yaptım.',
-                slides: 'Sonra slaytlarım için {app}’i yaptım. Ücretsiz.'
+                notes: 'Notların için {app}.',
+                slides: 'Slaytların için {app}.',
+                platforms: 'Linux, Mac ve Windows için ücretsiz.'
             },
             checkForNewVersionOnStart: {
                 name: 'Başlangıçta yeni sürüm kontrolü',

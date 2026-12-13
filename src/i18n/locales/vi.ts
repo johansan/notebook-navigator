@@ -2745,9 +2745,9 @@ export const STRINGS_VI = {
                     name: 'Hiện banner MarkdownPoint ở đầu phần cài đặt',
                     desc: 'Tắt để hiện banner bên dưới phần cài đặt.'
                 },
-                greeting: 'Chào bạn, mình là Johan 👋',
-                notes: 'Mình tạo Notebook Navigator để ghi chép.',
-                slides: 'Sau đó mình tạo {app} để làm slide. Ứng dụng này miễn phí.'
+                notes: '{app} cho ghi chú của bạn.',
+                slides: '{app} cho slide của bạn.',
+                platforms: 'Miễn phí trên Linux, Mac và Windows.'
             },
             checkForNewVersionOnStart: {
                 name: 'Kiểm tra phiên bản mới khi khởi động',

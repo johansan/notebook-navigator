@@ -2731,9 +2731,9 @@ export const STRINGS_ZH_TW = {
                     name: '在設定頂端顯示 MarkdownPoint 橫幅',
                     desc: '關閉後，橫幅會顯示在設定下方。'
                 },
-                greeting: '嗨，我是 Johan 👋',
-                notes: '我為自己的筆記做了 Notebook Navigator。',
-                slides: '後來又為了做投影片開發了 {app}。它是免費的。'
+                notes: '寫筆記，用 {app}。',
+                slides: '做投影片，用 {app}。',
+                platforms: 'Linux、Mac 和 Windows 皆可免費使用。'
             },
             checkForNewVersionOnStart: {
                 name: '啟動時檢查新版本',

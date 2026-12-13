@@ -145,8 +145,10 @@ describe('language data generation', () => {
             const code = getLanguageCode();
             expect(applyLanguage(code, data[locale])).toBe(true);
             compareLocale(strings, sourceLocales[locale].original);
-            // The banner inserts a single underlined product name between the translated parts.
-            expect(strings.settings.items.markdownPointBanner.slides.split('{app}')).toHaveLength(2);
+            // Each banner line inserts its product name between the translated parts.
+            const banner = strings.settings.items.markdownPointBanner;
+            expect(banner.notes.split('{app}')).toHaveLength(2);
+            expect(banner.slides.split('{app}')).toHaveLength(2);
             expect(getDefaultDateFormat()).toBe(strings.settings.items.dateFormat.placeholder);
             expect(getDefaultTimeFormat()).toBe(strings.settings.items.timeFormat.placeholder);
             expect(getLocalizedDefaultVaultProfileName()).toBe(strings.settings.items.vaultProfiles.defaultName);

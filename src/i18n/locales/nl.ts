@@ -2756,9 +2756,9 @@ export const STRINGS_NL = {
                     name: 'MarkdownPoint-banner bovenaan de instellingen tonen',
                     desc: 'Schakel uit om de banner onder de instellingen te tonen.'
                 },
-                greeting: 'Hoi, ik ben Johan 👋',
-                notes: 'Ik maakte Notebook Navigator voor mijn notities.',
-                slides: 'Daarna maakte ik {app} voor mijn dia’s. Het is gratis.'
+                notes: '{app} voor je notities.',
+                slides: '{app} voor je dia’s.',
+                platforms: 'Gratis voor Linux, Mac en Windows.'
             },
             checkForNewVersionOnStart: {
                 name: 'Controleren op nieuwe versie bij opstarten',

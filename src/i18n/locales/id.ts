@@ -2748,9 +2748,9 @@ export const STRINGS_ID = {
                     name: 'Tampilkan banner MarkdownPoint di atas pengaturan',
                     desc: 'Matikan untuk menampilkan banner di bawah pengaturan.'
                 },
-                greeting: 'Halo, saya Johan 👋',
-                notes: 'Saya membuat Notebook Navigator untuk catatan saya.',
-                slides: 'Lalu saya membuat {app} untuk slide saya. Aplikasinya gratis.'
+                notes: '{app} untuk catatan Anda.',
+                slides: '{app} untuk slide Anda.',
+                platforms: 'Gratis untuk Linux, Mac, dan Windows.'
             },
             checkForNewVersionOnStart: {
                 name: 'Periksa versi baru saat mulai',

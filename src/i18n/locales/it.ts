@@ -2751,9 +2751,9 @@ export const STRINGS_IT = {
                     name: 'Mostra il banner di MarkdownPoint in cima alle impostazioni',
                     desc: 'Disattiva per mostrare il banner sotto le impostazioni.'
                 },
-                greeting: 'Ciao, sono Johan 👋',
-                notes: 'Ho creato Notebook Navigator per i miei appunti.',
-                slides: 'Poi ho creato {app} per le mie slide. È gratis.'
+                notes: '{app} per i tuoi appunti.',
+                slides: '{app} per le tue slide.',
+                platforms: 'Gratis per Linux, Mac e Windows.'
             },
             checkForNewVersionOnStart: {
                 name: "Controlla nuova versione all'avvio",

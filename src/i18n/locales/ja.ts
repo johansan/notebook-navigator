@@ -2749,9 +2749,9 @@ export const STRINGS_JA = {
                     name: 'MarkdownPoint のバナーを設定の上部に表示',
                     desc: 'オフにすると、バナーは設定の下に表示されます。'
                 },
-                greeting: 'こんにちは、Johan です 👋',
-                notes: '自分のノート用に Notebook Navigator を作りました。',
-                slides: '次にスライド用に {app} を作りました。無料で使えます。'
+                notes: 'ノートには {app}。',
+                slides: 'スライドには {app}。',
+                platforms: 'Linux、Mac、Windows で無料。'
             },
             checkForNewVersionOnStart: {
                 name: '起動時に新しいバージョンを確認',

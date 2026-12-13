@@ -2748,9 +2748,9 @@ export const STRINGS_RU = {
                     name: 'Показывать баннер MarkdownPoint вверху настроек',
                     desc: 'Выключите, чтобы показывать баннер под настройками.'
                 },
-                greeting: 'Привет, я Johan 👋',
-                notes: 'Я создал Notebook Navigator для своих заметок.',
-                slides: 'Потом я создал {app} для слайдов. Это бесплатное приложение.'
+                notes: '{app} для ваших заметок.',
+                slides: '{app} для ваших слайдов.',
+                platforms: 'Бесплатно для Linux, Mac и Windows.'
             },
             checkForNewVersionOnStart: {
                 name: 'Проверять новую версию при запуске',

@@ -22,6 +22,21 @@ import { strings } from '../i18n';
 import { MARKDOWNPOINT_BANNER_ICON, NOTEBOOK_NAVIGATOR_BANNER_ICON } from './markdownPointBannerIcons';
 import { createGroupDefinition, createRenderDefinition } from './nativeSettingControls';
 
+function renderProductLine(copy: HTMLElement, sentence: string, app: 'Notebook Navigator' | 'MarkdownPoint'): void {
+    const line = copy.createSpan();
+    const [before, after] = sentence.split('{app}');
+    line.appendText(before);
+    // Keep the product name and any trailing icon together in right-to-left translations.
+    const product = line.createSpan({ cls: 'nn-markdownpoint-product', attr: { dir: 'ltr' } });
+    const name = product.createSpan({ cls: 'nn-markdownpoint-name', text: app });
+    if (app === 'Notebook Navigator') {
+        name.addClass('nn-markdownpoint-navigator-name');
+    } else {
+        setIcon(product.createSpan({ cls: 'nn-markdownpoint-link-icon', attr: { 'aria-hidden': 'true' } }), 'lucide-external-link');
+    }
+    line.appendText(after);
+}
+
 function renderBannerRow(settingEl: HTMLElement): () => void {
     settingEl.addClass('nn-markdownpoint-setting');
     const banner = settingEl.createDiv({ cls: 'nn-markdownpoint-banner' });
@@ -37,16 +52,9 @@ function renderBannerRow(settingEl: HTMLElement): () => void {
 
     const text = strings.settings.items.markdownPointBanner;
     const copy = link.createSpan({ cls: 'nn-markdownpoint-copy' });
-    copy.createSpan({ cls: 'nn-markdownpoint-greeting', text: text.greeting });
-    copy.createSpan({ cls: 'nn-markdownpoint-notes', text: text.notes });
-    copy.appendText(' ');
-
-    // Keep the whole sentence translatable. The underlined app name can move with the word order.
-    const [before, after] = text.slides.split('{app}');
-    copy.appendText(before);
-    copy.createSpan({ cls: 'nn-markdownpoint-name', text: 'MarkdownPoint', attr: { dir: 'ltr' } });
-    copy.appendText(after);
-    setIcon(link.createSpan({ cls: 'nn-markdownpoint-link-icon', attr: { 'aria-hidden': 'true' } }), 'lucide-external-link');
+    renderProductLine(copy, text.notes, 'Notebook Navigator');
+    renderProductLine(copy, text.slides, 'MarkdownPoint');
+    copy.createSpan({ cls: 'nn-markdownpoint-platforms', text: text.platforms });
 
     // Obsidian reuses this row and clears only its controls. Remove the custom content before the next render.
     return () => banner.remove();

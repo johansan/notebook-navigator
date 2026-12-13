@@ -2741,9 +2741,9 @@ export const STRINGS_KO = {
                     name: 'MarkdownPoint 배너를 설정 맨 위에 표시',
                     desc: '배너를 설정 아래에 표시하려면 끄세요.'
                 },
-                greeting: '안녕하세요, Johan입니다 👋',
-                notes: '제 노트를 정리하려고 Notebook Navigator를 만들었어요.',
-                slides: '그다음엔 슬라이드용으로 {app}를 만들었어요. 무료예요.'
+                notes: '노트에는 {app}.',
+                slides: '슬라이드에는 {app}.',
+                platforms: 'Linux, Mac, Windows에서 무료예요.'
             },
             checkForNewVersionOnStart: {
                 name: '시작 시 새 버전 확인',

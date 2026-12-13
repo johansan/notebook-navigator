@@ -2759,9 +2759,9 @@ export const STRINGS_FR = {
                     name: 'Afficher la bannière MarkdownPoint en haut des paramètres',
                     desc: 'Désactivez pour afficher la bannière sous les paramètres.'
                 },
-                greeting: 'Salut, moi c’est Johan 👋',
-                notes: 'J’ai créé Notebook Navigator pour mes notes.',
-                slides: 'Puis j’ai créé {app} pour mes diapos. C’est gratuit.'
+                notes: '{app} pour vos notes.',
+                slides: '{app} pour vos diapos.',
+                platforms: 'Gratuit sur Linux, Mac et Windows.'
             },
             checkForNewVersionOnStart: {
                 name: 'Vérifier les nouvelles versions au démarrage',

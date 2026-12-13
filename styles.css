@@ -8156,7 +8156,7 @@ button.nn-youtube-button svg {
 /* Source: src/styles/sections/settings-markdownpoint-banner.css */
 
 /* ========================================================================
-   MarkdownPoint banner at the top of the settings start page
+   MarkdownPoint banner on the settings start page
    ======================================================================== */
 
 /* The banner is the only row in its group and draws its own frame. */
@@ -8183,7 +8183,7 @@ button.nn-youtube-button svg {
 
 .nn-markdownpoint-banner {
     --nn-markdownpoint-paper: linear-gradient(112deg, #f1ebff, #fffbfb 43%, #fff5eb);
-    --nn-markdownpoint-heading: #221c2a;
+    --nn-markdownpoint-navigator: #6540a0;
     --nn-markdownpoint-text: #554b5d;
     --nn-markdownpoint-brand: #aa370b;
     --nn-markdownpoint-edge: rgba(0, 0, 0, 0.08);
@@ -8192,21 +8192,18 @@ button.nn-youtube-button svg {
 
 .theme-dark .nn-markdownpoint-banner {
     --nn-markdownpoint-paper: linear-gradient(113deg, #332947, #292631 46%, #332a27);
-    --nn-markdownpoint-heading: #faf6ff;
+    --nn-markdownpoint-navigator: #cdb4ff;
     --nn-markdownpoint-text: #e0d9e7;
     --nn-markdownpoint-brand: #ffa36f;
     --nn-markdownpoint-edge: rgba(255, 255, 255, 0.1);
 }
 
 a.nn-markdownpoint-strip {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 23px;
-    min-height: 96px;
-    padding: 13px 22px 14px;
-    padding-inline-end: 39px;
+    gap: 22px;
+    padding: 13px 22px;
     border-radius: var(--setting-items-radius);
     corner-shape: var(--corner-shape);
     background: var(--nn-markdownpoint-paper);
@@ -8221,7 +8218,12 @@ a.nn-markdownpoint-strip {
 a.nn-markdownpoint-strip:hover {
     color: var(--nn-markdownpoint-text);
     text-decoration: none;
-    box-shadow: inset 0 0 0 2px rgba(166, 138, 210, 0.6);
+}
+
+@media (hover: hover) {
+    a.nn-markdownpoint-strip:hover {
+        box-shadow: inset 0 0 0 2px rgba(166, 138, 210, 0.6);
+    }
 }
 
 .nn-markdownpoint-strip:focus-visible {
@@ -8230,10 +8232,10 @@ a.nn-markdownpoint-strip:hover {
 }
 
 .nn-markdownpoint-visual {
-    position: relative;
     flex: none;
+    position: relative;
     width: 109px;
-    height: 66px;
+    aspect-ratio: 109 / 66;
 }
 
 .nn-markdownpoint-visual img {
@@ -8243,54 +8245,79 @@ a.nn-markdownpoint-strip:hover {
 
 .nn-markdownpoint-notebook {
     top: 0;
-    left: 1px;
-    width: 60px;
+    left: 1%;
+    width: 55%;
     transform: rotate(-11deg);
 }
 
 .nn-markdownpoint-app {
-    right: 4px;
-    bottom: -1px;
-    width: 58px;
+    right: 4%;
+    bottom: -1.5%;
+    width: 53%;
     transform: rotate(9deg);
 }
 
 .nn-markdownpoint-visual::after {
     content: '';
     position: absolute;
-    top: -3px;
-    right: -3px;
-    width: 21px;
-    height: 21px;
+    top: -5%;
+    right: -3%;
+    width: 19%;
+    aspect-ratio: 1;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23eb752f' stroke-width='2.4' stroke-linecap='round' fill='none'%3E%3Cpath d='M3 9 5 2M8 13l7-7m-2 12 8-2'/%3E%3C/svg%3E")
         no-repeat;
 }
 
+/* The icons respond to the pointer or a press without moving the text or the settings below. */
+@media (prefers-reduced-motion: no-preference) {
+    .nn-markdownpoint-visual img {
+        transition: transform 160ms ease-out;
+    }
+
+    .nn-markdownpoint-strip:active .nn-markdownpoint-visual img {
+        transform: scale(0.92);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .nn-markdownpoint-strip:hover .nn-markdownpoint-notebook {
+        transform: translateX(-2px) rotate(-16deg);
+    }
+
+    .nn-markdownpoint-strip:hover .nn-markdownpoint-app {
+        transform: translateX(2px) rotate(14deg);
+    }
+}
+
 .nn-markdownpoint-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     min-width: 0;
     font-size: 14px;
     letter-spacing: -0.01em;
     overflow-wrap: anywhere;
 }
 
-.nn-markdownpoint-greeting {
-    display: block;
-    margin-bottom: 2px;
-    font-size: 16px;
-    font-weight: var(--font-bold);
-    letter-spacing: -0.025em;
-    line-height: 1.35;
-    color: var(--nn-markdownpoint-heading);
+.nn-markdownpoint-platforms {
+    font-size: max(12px, 0.94em);
 }
 
-.nn-markdownpoint-notes {
-    display: block;
+.nn-markdownpoint-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--nn-markdownpoint-brand);
+}
+
+.nn-markdownpoint-link-icon {
+    --icon-size: 1em;
+    --icon-stroke: 2px;
+    display: flex;
 }
 
 .nn-markdownpoint-name {
     position: relative;
-    display: inline-block;
-    color: var(--nn-markdownpoint-brand);
     font-weight: var(--font-bold);
 }
 
@@ -8305,51 +8332,39 @@ a.nn-markdownpoint-strip:hover {
         center / 100% 100% no-repeat;
 }
 
-.nn-markdownpoint-link-icon {
-    --icon-size: 16px;
-    --icon-stroke: 1.75px;
-    position: absolute;
-    top: 15px;
-    inset-inline-end: 15px;
-    display: flex;
-    opacity: 0.75;
+.nn-markdownpoint-navigator-name {
+    color: var(--nn-markdownpoint-navigator);
 }
 
-/* Beside shorter lines the icons share the greeting row, leaving the full width for the two sentences. */
+.nn-markdownpoint-navigator-name::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 7' preserveAspectRatio='none' fill='%23946bde'%3E%3Cpath d='M1 4.7C22 2.4 47 1.6 74 1.6S126 2.1 142.6 4Q144 4.5 142 5C117 3 98 3.8 74 3.7C44 3.6 22 5 2 6Q0 6 1 4.7Z'/%3E%3C/svg%3E");
+}
+
+/* Keep the artwork on the left without changing the direction of translated text. */
+.mod-rtl a.nn-markdownpoint-strip {
+    flex-direction: row-reverse;
+}
+
 @container (max-width: 530px) {
     a.nn-markdownpoint-strip {
-        display: block;
-        padding: 14px 15px 16px;
+        gap: 12px;
+        padding: 10px;
     }
 
+    /* Allow 226px for the copy and 32px for padding and gap. The icons overlap diagonally as the available width shrinks. */
     .nn-markdownpoint-visual {
-        position: absolute;
-        top: 11px;
-        inset-inline-end: 13px;
-        transform: scale(0.48);
-        transform-origin: top right;
+        width: clamp(42px, 100cqw - 258px, 86px);
+        height: 54px;
     }
 
-    .mod-rtl .nn-markdownpoint-visual {
-        transform-origin: top left;
-    }
-
-    .nn-markdownpoint-greeting {
-        padding-inline-end: 55px;
-        min-height: 22px;
-        margin-bottom: 12px;
+    .nn-markdownpoint-visual img {
+        min-width: 32px;
     }
 
     .nn-markdownpoint-copy {
+        gap: 3px;
+        font-size: clamp(12px, 4.2cqw, 13px);
         text-wrap: balance;
-    }
-
-    .nn-markdownpoint-notes {
-        display: inline;
-    }
-
-    .nn-markdownpoint-link-icon {
-        display: none;
     }
 }
 /* Source: src/styles/sections/settings-sponsor-button.css */

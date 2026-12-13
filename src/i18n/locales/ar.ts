@@ -2742,9 +2742,9 @@ export const STRINGS_AR = {
                     name: 'إظهار لافتة MarkdownPoint في أعلى الإعدادات',
                     desc: 'عطّل هذا الخيار لإظهار اللافتة أسفل الإعدادات.'
                 },
-                greeting: 'مرحبًا، أنا Johan 👋',
-                notes: 'صمّمت Notebook Navigator لملاحظاتي.',
-                slides: 'ثم صمّمت {app} لشرائح العرض. وهو مجاني.'
+                notes: '{app} لملاحظاتك.',
+                slides: '{app} لشرائح عرضك.',
+                platforms: 'مجاني على Linux وMac وWindows.'
             },
             checkForNewVersionOnStart: {
                 name: 'التحقق من إصدار جديد عند البدء',

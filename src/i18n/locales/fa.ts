@@ -2747,9 +2747,9 @@ export const STRINGS_FA = {
                     name: 'نمایش بنر MarkdownPoint در بالای تنظیمات',
                     desc: 'برای نمایش بنر در پایین تنظیمات، این گزینه را خاموش کنید.'
                 },
-                greeting: 'سلام، من Johan هستم 👋',
-                notes: 'Notebook Navigator را برای یادداشت‌هایم ساختم.',
-                slides: 'بعد هم {app} را برای اسلایدهایم ساختم. رایگان است.'
+                notes: '{app} برای یادداشت‌های شما.',
+                slides: '{app} برای اسلایدهای شما.',
+                platforms: 'رایگان برای لینوکس، مک و ویندوز.'
             },
             checkForNewVersionOnStart: {
                 name: 'بررسی نسخه جدید هنگام شروع',

@@ -2730,9 +2730,9 @@ export const STRINGS_TH = {
                     name: 'แสดงแบนเนอร์ MarkdownPoint ที่ด้านบนของการตั้งค่า',
                     desc: 'ปิดเพื่อแสดงแบนเนอร์ไว้ด้านล่างการตั้งค่า'
                 },
-                greeting: 'สวัสดีครับ ผม Johan 👋',
-                notes: 'ผมสร้าง Notebook Navigator ไว้ใช้จดโน้ต',
-                slides: 'แล้วก็สร้าง {app} ไว้ทำสไลด์ ใช้ได้ฟรีครับ'
+                notes: '{app} สำหรับโน้ตของคุณ',
+                slides: '{app} สำหรับสไลด์ของคุณ',
+                platforms: 'ใช้ฟรีบน Linux, Mac และ Windows'
             },
             checkForNewVersionOnStart: {
                 name: 'ตรวจสอบเวอร์ชันใหม่เมื่อเริ่ม',
