@@ -315,7 +315,10 @@ export function useListPaneData({
         trimmedQuery,
         useOmnisearch
     });
-    const searchableNames = useSearchableNames({ app, baseFiles, getFileDisplayName });
+    const hasNameSearchTokens =
+        activeFilterSearchTokens !== null &&
+        (activeFilterSearchTokens.nameTokens.length > 0 || activeFilterSearchTokens.excludeNameTokens.length > 0);
+    const searchableNames = useSearchableNames({ app, baseFiles, enabled: hasNameSearchTokens, getFileDisplayName });
     const filterSettings = useMemo(() => ({ alphabeticalDateMode: settings.alphabeticalDateMode }), [settings.alphabeticalDateMode]);
 
     const filterResult = useMemo(() => {

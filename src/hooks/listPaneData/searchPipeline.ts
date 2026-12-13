@@ -16,7 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { parseFrontMatterAliases, TFile, TFolder } from 'obsidian';
 import type { App, FrontMatterCache } from 'obsidian';
 import type { NotebookNavigatorSettings, SortOption } from '../../settings/types';
@@ -54,6 +54,7 @@ const TAG_PRESENCE_SENTINEL = ['__nn_tag_present__'];
 const EMPTY_HIDDEN_STATE = new Map<string, boolean>();
 const EMPTY_MATCHED_ALIASES = new Map<string, readonly AliasSearchMatch[]>();
 const EMPTY_MATCHED_PROPERTIES = new Map<string, readonly PropertySearchMatch[]>();
+const EMPTY_SEARCHABLE_NAMES: ReadonlyMap<string, SearchableNameData> = new Map();
 
 export interface OmnisearchListResult {
     files: TFile[];
@@ -71,6 +72,8 @@ interface UseOmnisearchListResultArgs {
 interface UseSearchableNamesArgs {
     app: App;
     baseFiles: TFile[];
+    /** True when the filter search has name tokens, the only tokens that read names and aliases. */
+    enabled: boolean;
     getFileDisplayName: (file: TFile) => string;
 }
 
@@ -325,48 +328,68 @@ function searchableNameDataEqual(left: SearchableNameData | undefined, right: Se
     return left.aliases.every((alias, index) => alias === right.aliases[index] && left.foldedAliases[index] === right.foldedAliases[index]);
 }
 
+/**
+ * Returns the display names and aliases that filter search name tokens match against, for the files of
+ * the current selection. Returns an empty map while `enabled` is false.
+ */
 export function useSearchableNames({
     app,
     baseFiles,
+    enabled,
     getFileDisplayName
 }: UseSearchableNamesArgs): ReadonlyMap<string, SearchableNameData> {
-    const [searchableNames, setSearchableNames] = useState<Map<string, SearchableNameData>>(new Map());
+    // Built during render, so the render after a selection change filters the new files by their own
+    // names. Built in an effect, that render filtered with the previous selection's names, showed no
+    // matches, and Auto-select first note found an empty list.
+    const baseNames = useMemo(() => {
+        if (!enabled) {
+            return EMPTY_SEARCHABLE_NAMES;
+        }
 
-    useEffect(() => {
-        const next = new Map<string, SearchableNameData>();
+        const names = new Map<string, SearchableNameData>();
         baseFiles.forEach(file => {
             const frontmatter = file.extension === 'md' ? (app.metadataCache.getFileCache(file)?.frontmatter ?? null) : null;
-            next.set(file.path, buildSearchableNameData(getFileDisplayName(file), frontmatter));
+            names.set(file.path, buildSearchableNameData(getFileDisplayName(file), frontmatter));
         });
-        setSearchableNames(next);
-    }, [app.metadataCache, baseFiles, getFileDisplayName]);
+        return names;
+    }, [app.metadataCache, baseFiles, enabled, getFileDisplayName]);
+    // Frontmatter edits replace single entries. Each update records the map it was applied to, so a new
+    // selection's map drops the updates made for the previous one.
+    const [updatedNames, setUpdatedNames] = useState<{
+        source: ReadonlyMap<string, SearchableNameData>;
+        names: ReadonlyMap<string, SearchableNameData>;
+    } | null>(null);
 
     useEffect(() => {
-        const basePaths = new Set(baseFiles.map(file => file.path));
+        if (!enabled) {
+            return;
+        }
+
         const offref = app.metadataCache.on('changed', (changedFile, _data, cache) => {
-            if (!changedFile || !basePaths.has(changedFile.path)) {
+            if (!changedFile || !baseNames.has(changedFile.path)) {
                 return;
             }
 
             const frontmatter = changedFile.extension === 'md' ? (cache.frontmatter ?? null) : null;
             const nextName = buildSearchableNameData(getFileDisplayName(changedFile), frontmatter);
-            setSearchableNames(previous => {
-                if (searchableNameDataEqual(previous.get(changedFile.path), nextName)) {
+            setUpdatedNames(previous => {
+                const current = previous?.source === baseNames ? previous.names : baseNames;
+                if (searchableNameDataEqual(current.get(changedFile.path), nextName)) {
                     return previous;
                 }
 
-                const next = new Map(previous);
+                const next = new Map(current);
                 next.set(changedFile.path, nextName);
-                return next;
+                return { source: baseNames, names: next };
             });
         });
 
         return () => {
             app.metadataCache.offref(offref);
         };
-    }, [app.metadataCache, baseFiles, getFileDisplayName]);
+    }, [app.metadataCache, baseNames, enabled, getFileDisplayName]);
 
-    return searchableNames;
+    return updatedNames?.source === baseNames ? updatedNames.names : baseNames;
 }
 
 export function filterListPaneFiles({

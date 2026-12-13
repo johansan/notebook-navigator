@@ -16,10 +16,18 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { App } from 'obsidian';
-import type { FrontMatterCache } from 'obsidian';
-import { buildSearchableNameData, filterListPaneFiles, normalizeOmnisearchExcerpt } from '../../../src/hooks/listPaneData/searchPipeline';
+import type { FrontMatterCache, TFile } from 'obsidian';
+import {
+    buildSearchableNameData,
+    filterListPaneFiles,
+    normalizeOmnisearchExcerpt,
+    useSearchableNames,
+    type SearchableNameData
+} from '../../../src/hooks/listPaneData/searchPipeline';
 import type { IndexedDBStorage } from '../../../src/storage/IndexedDBStorage';
 import { parseFilterSearchTokens } from '../../../src/utils/filterSearch';
 import { createTestTFile } from '../../utils/createTestTFile';
@@ -418,5 +426,34 @@ describe('filterListPaneFiles property metadata', () => {
 
         expect(runSearch('-.internal').files).toEqual([]);
         expect(runSearch('-."Internal Flag"=secret').files).toEqual([]);
+    });
+});
+
+describe('useSearchableNames', () => {
+    function renderSearchableNames(files: TFile[], enabled: boolean): ReadonlyMap<string, SearchableNameData> | null {
+        const app = new App();
+        app.metadataCache.getFileCache = file => (file.path === 'Notes/Project.md' ? { frontmatter: { aliases: ['NN'] } } : null);
+        let names: ReadonlyMap<string, SearchableNameData> | null = null;
+        const Probe = () => {
+            names = useSearchableNames({ app, baseFiles: files, enabled, getFileDisplayName: file => file.basename });
+            return null;
+        };
+        // A static render runs no effects, so this sees what the first render after a selection change filters with.
+        renderToStaticMarkup(React.createElement(Probe));
+        return names;
+    }
+
+    it('builds the names and aliases of the selection in the first render', () => {
+        const project = createTestTFile('Notes/Project.md');
+        const other = createTestTFile('Notes/Other.md');
+
+        const names = renderSearchableNames([project, other], true);
+
+        expect(names?.get(project.path)).toEqual(buildSearchableNameData('Project', { aliases: ['NN'] }));
+        expect(names?.get(other.path)).toEqual(buildSearchableNameData('Other', null));
+    });
+
+    it('builds nothing while the search has no name tokens', () => {
+        expect(renderSearchableNames([createTestTFile('Notes/Project.md')], false)?.size).toBe(0);
     });
 });
