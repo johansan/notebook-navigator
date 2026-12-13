@@ -32,6 +32,7 @@ import { FILE_VISIBILITY } from '../../../src/utils/fileTypeUtils';
 import { createTestTFile } from '../../utils/createTestTFile';
 import { ItemType, ListPaneItemType, PINNED_SECTION_HEADER_KEY } from '../../../src/types';
 import { buildListGroupCollapseKey, buildListGroupCollapseKeyPrefix } from '../../../src/utils/listGroupCollapse';
+import { resolveFileTypeGroupingForFiles } from '../../../src/utils/listGrouping';
 import { formatTextCount } from '../../../src/utils/wordCountUtils';
 import type { ListPaneItem } from '../../../src/types/virtualization';
 
@@ -2569,5 +2570,114 @@ describe('buildListItems property grouping', () => {
 
         const soloHeader = items.find(item => item.type === ListPaneItemType.HEADER && item.data === 'Solo');
         expect(soloHeader?.groupFilePaths).toEqual([singleList.path, scalar.path]);
+    });
+});
+
+describe('buildListItems file type grouping', () => {
+    function createFileTypeArgs(files: TFile[], overrides: Partial<ListPaneConfig> = {}) {
+        const db = createDb(Object.fromEntries(files.map(file => [file.path, { tags: null, properties: null }])));
+        return {
+            app: createApp(),
+            dayKey: '2026-03-07',
+            fileVisibility: FILE_VISIBILITY.ALL,
+            getDB: () => db,
+            getFileTimestamps: () => ({ created: 0, modified: 0 }),
+            hiddenFileState: new Map<string, boolean>(),
+            hiddenTags: [],
+            listConfig: { ...createListConfig({}), groupBy: 'file-type' as const, ...overrides },
+            searchMetaMap: new Map(),
+            selectedFolder: null,
+            selectionType: ItemType.FOLDER,
+            showHiddenItems: false,
+            sortOption: 'title-asc' as const
+        };
+    }
+
+    it('puts notes, canvases and bases first, then other extensions alphabetically, in any sort direction', () => {
+        const zeta = createTestTFile('notes/Zeta.png');
+        const alpha = createTestTFile('notes/Alpha.md');
+        const board = createTestTFile('notes/Board.canvas');
+        const data = createTestTFile('notes/Data.csv');
+        const photo = createTestTFile('notes/Photo.PNG');
+        const tasks = createTestTFile('notes/Tasks.base');
+        const beta = createTestTFile('notes/Beta.md');
+        const scan = createTestTFile('notes/Scan.pdf');
+        const files = [zeta, alpha, board, data, photo, tasks, beta, scan];
+
+        (['title-asc', 'title-desc'] as const).forEach(sortOption => {
+            const items = buildListItems({ ...createFileTypeArgs(files), files, sortOption });
+
+            expect(getHeaderItems(items)).toEqual(
+                ['.md', '.canvas', '.base', '.csv', '.pdf', '.png'].map(data => ({ data, kind: 'file-type' }))
+            );
+            // Files inside each group keep the incoming sort order.
+            expect(getFileItems(items).map(item => item.path)).toEqual([
+                alpha.path,
+                beta.path,
+                board.path,
+                tasks.path,
+                data.path,
+                scan.path,
+                zeta.path,
+                photo.path
+            ]);
+        });
+
+        const items = buildListItems({ ...createFileTypeArgs(files), files });
+        const pngHeader = items.find(item => item.type === ListPaneItemType.HEADER && item.data === '.png');
+        expect(pngHeader?.groupFilePaths).toEqual([zeta.path, photo.path]);
+        expect(pngHeader?.collapseKey).toBe(createCollapseKey('file-type', 'file-type:png'));
+    });
+
+    it('keeps pinned files in the pinned group and hides the files of a collapsed group', () => {
+        const pinned = createTestTFile('notes/Pinned.pdf');
+        const note = createTestTFile('notes/Note.md');
+        const scan = createTestTFile('notes/Scan.pdf');
+        const files = [pinned, note, scan];
+        const collapseKey = createCollapseKey('file-type', 'file-type:pdf');
+
+        const items = buildListItems({
+            ...createFileTypeArgs(files, {
+                pinnedNotes: { [pinned.path]: { folder: true, tag: false, property: false } }
+            }),
+            files,
+            collapsedListGroups: new Set([collapseKey])
+        });
+
+        expect(getHeaderItems(items)).toEqual([
+            { data: 'Pinned', kind: 'pinned' },
+            { data: '.md', kind: 'file-type' },
+            { data: '.pdf', kind: 'file-type' }
+        ]);
+        expect(getFileItems(items)).toEqual([
+            { path: pinned.path, isPinned: true },
+            { path: note.path, isPinned: false }
+        ]);
+        expect(findCollapsedListGroupRevealTarget(items, scan.path, true)).toEqual({ type: 'list-group', collapseKey });
+    });
+
+    it('keeps a collapsed group when search narrows a mixed list to its file type, with and without search totals', () => {
+        const note = createTestTFile('notes/Note.md');
+        const photo = createTestTFile('notes/Photo.png');
+        const diagram = createTestTFile('notes/Diagram.png');
+        const unfilteredFiles = [note, photo, diagram];
+        const searchedFiles = [photo];
+        const collapseKey = createCollapseKey('file-type', 'file-type:png');
+        const args = { ...createFileTypeArgs(unfilteredFiles), collapsedListGroups: new Set([collapseKey]) };
+
+        // The list pane resolves the grouping from the files before search filtering.
+        expect(resolveFileTypeGroupingForFiles('file-type', unfilteredFiles)).toBe('file-type');
+        expect(resolveFileTypeGroupingForFiles('file-type', searchedFiles)).toBe('none');
+
+        const groupItemCountData = buildListGroupItemCountData({ ...args, files: unfilteredFiles });
+        [undefined, groupItemCountData].forEach(countData => {
+            const items = buildListItems({ ...args, files: searchedFiles, groupItemCountData: countData });
+            const headers = items.filter(item => item.type === ListPaneItemType.HEADER);
+
+            expect(headers.map(item => ({ data: item.data, isCollapsed: item.isCollapsed, total: item.groupTotalItemCount }))).toEqual([
+                { data: '.png', isCollapsed: true, total: countData ? 2 : undefined }
+            ]);
+            expect(getFileItems(items)).toEqual([]);
+        });
     });
 });

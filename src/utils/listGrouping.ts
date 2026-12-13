@@ -16,6 +16,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+import type { TFile } from 'obsidian';
 import { ItemType } from '../types';
 import { createPropertyGroupingOption, getPropertyGroupingKey, getPropertyGroupingOrder } from '../settings/types';
 import type { ListNoteGroupingOption, ListSortOverrideValue, NotebookNavigatorSettings, SortOption } from '../settings/types';
@@ -92,11 +93,11 @@ export function resolveEffectiveListGroupingForSort({
         return groupBy;
     }
 
-    // Folder groups are ordered by folder path independent of the file order, so they survive a
+    // Folder and file type groups are ordered independent of the file order, so they survive a
     // property sort. Sort-incompatible grouping modes fall back to None because falling back to
     // Custom would activate frontmatter headers that the user did not select.
     if (getSortField(sortOption) === 'property') {
-        return groupBy === 'folder' || groupBy === 'custom' ? groupBy : 'none';
+        return groupBy === 'folder' || groupBy === 'file-type' || groupBy === 'custom' ? groupBy : 'none';
     }
 
     if (groupBy === 'date' && !isDateSortOption(sortOption)) {
@@ -104,6 +105,20 @@ export function resolveEffectiveListGroupingForSort({
     }
 
     return groupBy;
+}
+
+/**
+ * Returns None for File type grouping when every file has the same extension, because a single
+ * group would only add one header above the whole list; tag and property views list only notes,
+ * so they always render ungrouped. Other grouping options and mixed file types return groupBy.
+ */
+export function resolveFileTypeGroupingForFiles(groupBy: ListNoteGroupingOption, files: readonly TFile[]): ListNoteGroupingOption {
+    if (groupBy !== 'file-type') {
+        return groupBy;
+    }
+
+    const firstExtension = files[0]?.extension.toLowerCase();
+    return files.some(file => file.extension.toLowerCase() !== firstExtension) ? groupBy : 'none';
 }
 
 /** Compares grouping options with case-insensitive property keys, matching how sort override keys are matched. */

@@ -1408,7 +1408,7 @@ export const STRINGS_ID = {
             },
             defaultGrouping: {
                 name: 'Pengelompokan default',
-                desc: 'Tanpa pengelompokan mempertahankan daftar yang diurutkan tetap datar. **Header** memberi anotasi pada daftar tersebut tanpa mengubah urutannya: Kustom menampilkan header yang didefinisikan dalam frontmatter dan Tanggal menyisipkan header tanggal. **Grup** mengurutkan ulang daftar: grup folder dan properti diurutkan sendiri, dan catatan di dalam setiap grup mengikuti urutan yang dipilih.',
+                desc: 'Tanpa pengelompokan mempertahankan daftar yang diurutkan tetap datar. **Header** memberi anotasi pada daftar tersebut tanpa mengubah urutannya: Kustom menampilkan header yang didefinisikan dalam frontmatter dan Tanggal menyisipkan header tanggal. **Grup** mengurutkan ulang daftar: grup folder, jenis file, dan properti diurutkan sendiri, dan catatan di dalam setiap grup mengikuti urutan yang dipilih.',
                 families: {
                     headers: 'Header',
                     groups: 'Grup'
@@ -1417,7 +1417,8 @@ export const STRINGS_ID = {
                     none: 'Tanpa pengelompokan',
                     custom: 'Kustom',
                     date: 'Tanggal',
-                    folder: 'Folder'
+                    folder: 'Folder',
+                    'file-type': 'Jenis file'
                 }
             },
             alwaysShowAllTagAndPropertyPills: {

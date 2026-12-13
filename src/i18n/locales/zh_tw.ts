@@ -1396,7 +1396,7 @@ export const STRINGS_ZH_TW = {
             },
             defaultGrouping: {
                 name: '預設分組',
-                desc: '不分組會將排序結果維持為單一列表。**標題**在不改變順序的情況下為其加上標註：自訂顯示在 frontmatter 中定義的標題，日期插入日期標題。**分組**會重新排列列表：資料夾和屬性分組按自身順序排列，每個分組內的筆記遵循排序方式。',
+                desc: '不分組會將排序結果維持為單一列表。**標題**在不改變順序的情況下為其加上標註：自訂顯示在 frontmatter 中定義的標題，日期插入日期標題。**分組**會重新排列列表：資料夾、檔案類型和屬性分組按自身順序排列，每個分組內的筆記遵循排序方式。',
                 families: {
                     headers: '標題',
                     groups: '分組'
@@ -1405,7 +1405,8 @@ export const STRINGS_ZH_TW = {
                     none: '不分組',
                     custom: '自訂',
                     date: '日期',
-                    folder: '資料夾'
+                    folder: '資料夾',
+                    'file-type': '檔案類型'
                 }
             },
             alwaysShowAllTagAndPropertyPills: {

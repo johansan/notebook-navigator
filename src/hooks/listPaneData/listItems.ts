@@ -129,6 +129,9 @@ function splitFolderPath(path: string): string[] {
 /** Folder group key of notes stored directly in the vault root when the vault root is not the selected folder. */
 const VAULT_ROOT_FOLDER_GROUP_KEY = 'folder:/';
 
+/** Extensions whose file type groups lead the list, in the order the Show file types setting names them. */
+const FILE_TYPE_GROUP_LEADING_EXTENSIONS = ['md', 'canvas', 'base'];
+
 function getLastFolderPathSegment(path: string, fallback: string): string {
     const segments = splitFolderPath(path);
     return segments.length > 0 ? segments[segments.length - 1] : fallback;
@@ -497,10 +500,11 @@ function buildListItemsInternal(
 
     const shouldGroupByDate = groupingMode === 'date' && isDateSortOption(sortOption);
     const shouldGroupByFolder = groupingMode === 'folder';
+    const shouldGroupByFileType = groupingMode === 'file-type';
     const propertyGroupingKey = getPropertyGroupingKey(groupingMode);
     const shouldShowUnsortedSection = isPropertySortOption(sortOption) && isManualSortActive && propertySortKey.trim().length > 0;
 
-    if (!shouldGroupByDate && !shouldGroupByFolder && propertyGroupingKey === null) {
+    if (!shouldGroupByDate && !shouldGroupByFolder && !shouldGroupByFileType && propertyGroupingKey === null) {
         const sortedFiles: TFile[] = [];
         const unsortedFiles: TFile[] = [];
         if (shouldShowUnsortedSection) {
@@ -659,6 +663,41 @@ function buildListItemsInternal(
         if (ungroupedFiles.length > 0) {
             renderPropertyGroup(strings.listPane.propertyGroupNoValue, ungroupedFiles, 'property-none');
         }
+    } else if (shouldGroupByFileType) {
+        // Files group by lowercase extension, so photo.PNG and photo.png share a group. Note types
+        // lead and the other extensions follow alphabetically, independent of the sort direction,
+        // so notes stay above attachments. Files inside each group keep the active sort order.
+        const fileTypeGroups = new Map<string, TFile[]>();
+        unpinnedFiles.forEach(file => {
+            const extension = file.extension.toLowerCase();
+            const groupFiles = fileTypeGroups.get(extension);
+            if (groupFiles) {
+                groupFiles.push(file);
+                return;
+            }
+            fileTypeGroups.set(extension, [file]);
+        });
+
+        const getLeadingRank = (extension: string): number => {
+            const rank = FILE_TYPE_GROUP_LEADING_EXTENSIONS.indexOf(extension);
+            return rank === -1 ? FILE_TYPE_GROUP_LEADING_EXTENSIONS.length : rank;
+        };
+        Array.from(fileTypeGroups.entries())
+            // Extensions are unique map keys, so two entries never compare equal.
+            .sort(([left], [right]) => getLeadingRank(left) - getLeadingRank(right) || (left < right ? -1 : 1))
+            .forEach(([extension, groupFiles]) => {
+                const groupId = `file-type:${extension}`;
+                pushHeaderItem({
+                    data: `.${extension}`,
+                    collapseKey: createCollapseKey(groupId),
+                    key: `header-${groupId}`,
+                    headerKind: 'file-type',
+                    groupFiles
+                });
+                groupFiles.forEach(file => {
+                    pushFileItem(file);
+                });
+            });
     } else {
         const baseFolderPath = selectedFolder?.path ?? null;
         const baseFolderName = selectedFolder?.name ?? null;

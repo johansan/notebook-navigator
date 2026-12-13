@@ -505,8 +505,8 @@ function renderNoteGroupingSetting(setting: Setting, context: SettingsTabContext
             const rebuildOptions = (): void => {
                 dropdown.selectEl.empty();
                 // None disables headers, while Custom and Date annotate the sorted list without
-                // changing its order. Folder and property groups partition the list and order the
-                // groups on their own.
+                // changing its order. Folder, file type and property groups partition the list and
+                // order the groups on their own.
                 const headersGroupEl = dropdown.selectEl.createEl('optgroup', {
                     attr: { label: strings.settings.items.defaultGrouping.families.headers }
                 });
@@ -516,7 +516,9 @@ function renderNoteGroupingSetting(setting: Setting, context: SettingsTabContext
                 const groupsGroupEl = dropdown.selectEl.createEl('optgroup', {
                     attr: { label: strings.settings.items.defaultGrouping.families.groups }
                 });
-                groupsGroupEl.createEl('option', { value: 'folder', text: strings.settings.items.defaultGrouping.options.folder });
+                (['folder', 'file-type'] as const).forEach(option => {
+                    groupsGroupEl.createEl('option', { value: option, text: strings.settings.items.defaultGrouping.options[option] });
+                });
                 getAvailablePropertyGroupKeys(plugin.settings).forEach(propertyKey => {
                     groupsGroupEl.createEl('option', {
                         value: createPropertyGroupingOption(propertyKey, 'follow'),
@@ -553,8 +555,8 @@ function renderNoteGroupingSetting(setting: Setting, context: SettingsTabContext
             // Group order dropdown sharing the row with the mode dropdown. Groups are arranged by
             // their property value in this order; follow-sort borrows the direction from the sort
             // order. Base modes have no group order at all — None, Custom, and Date never reorder and
-            // Folder has its own fixed ordering — so the control hides rather than showing a
-            // disabled value that would state something false.
+            // Folder and File type have their own fixed ordering — so the control hides rather than
+            // showing a disabled value that would state something false.
             dropdown.selectEl.setAttribute('aria-label', strings.settings.items.defaultGroupingDirection.name);
             (['follow', 'asc', 'desc'] as const).forEach(order => {
                 dropdown.addOption(

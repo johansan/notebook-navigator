@@ -497,8 +497,9 @@ const { rowVirtualizer, scrollContainerRefCallback, requestScroll } = useNavigat
 ### List Pane Virtualization
 
 - `useListPaneData` emits `ListPaneItem[]` composed of top/bottom spacers, header spacers, group headers (`pinned`,
-  `date`, `folder`, `section`, and `manual-sort-custom`), and file items with pinned and hidden flags plus lookup maps
-  (`filePathToIndex`, `fileIndexMap`).
+  `date`, `folder`, `file-type`, `property`, `section`, and `manual-sort-custom`), and file items with pinned and
+  hidden flags plus lookup maps (`filePathToIndex`, `fileIndexMap`). File type grouping renders ungrouped when the
+  selection's files before search filtering share one extension.
 - `useListPaneScroll` feeds `listItems` into `useVirtualizer`, calculating heights with `getListPaneMeasurements`,
   preview availability (`hasPreview`), search metadata, and appearance settings. The current implementation uses
   `scrollMargin: 0`; the calendar overlay is handled by a follow-up `scrollToIndex` when its height changes.

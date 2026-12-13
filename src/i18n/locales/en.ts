@@ -1401,7 +1401,7 @@ export const STRINGS_EN = {
             },
             defaultGrouping: {
                 name: 'Default grouping',
-                desc: 'None keeps the sorted list flat. **Headers** annotate it without changing its order: Custom shows headers defined in frontmatter, and Date inserts date headers. **Groups** reorder the list: folder and property groups are ordered on their own, and notes inside each group follow the sort order.',
+                desc: 'None keeps the sorted list flat. **Headers** annotate it without changing its order: Custom shows headers defined in frontmatter, and Date inserts date headers. **Groups** reorder the list: folder, file type and property groups are ordered on their own, and notes inside each group follow the sort order.',
                 families: {
                     headers: 'Headers',
                     groups: 'Groups'
@@ -1410,7 +1410,8 @@ export const STRINGS_EN = {
                     none: 'None',
                     custom: 'Custom',
                     date: 'Date',
-                    folder: 'Folder'
+                    folder: 'Folder',
+                    'file-type': 'File type'
                 }
             },
             alwaysShowAllTagAndPropertyPills: {

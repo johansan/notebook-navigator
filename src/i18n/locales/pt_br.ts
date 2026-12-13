@@ -1412,7 +1412,7 @@ export const STRINGS_PT_BR = {
             },
             defaultGrouping: {
                 name: 'Agrupamento padrão',
-                desc: 'Sem agrupamento, a lista ordenada permanece plana. Os **cabeçalhos** anotam a lista ordenada sem alterar sua ordem: Personalizado mostra cabeçalhos definidos no frontmatter e Data insere cabeçalhos de data. Os **grupos** reordenam a lista: grupos de pastas e propriedades são ordenados por conta própria e as notas dentro de cada grupo seguem a ordem de classificação.',
+                desc: 'Sem agrupamento, a lista ordenada permanece plana. Os **cabeçalhos** anotam a lista ordenada sem alterar sua ordem: Personalizado mostra cabeçalhos definidos no frontmatter e Data insere cabeçalhos de data. Os **grupos** reordenam a lista: grupos de pastas, tipos de arquivo e propriedades são ordenados por conta própria e as notas dentro de cada grupo seguem a ordem de classificação.',
                 families: {
                     headers: 'Cabeçalhos',
                     groups: 'Grupos'
@@ -1421,7 +1421,8 @@ export const STRINGS_PT_BR = {
                     none: 'Não agrupar',
                     custom: 'Personalizado',
                     date: 'Data',
-                    folder: 'Pasta'
+                    folder: 'Pasta',
+                    'file-type': 'Tipo de arquivo'
                 }
             },
             alwaysShowAllTagAndPropertyPills: {

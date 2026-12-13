@@ -1412,7 +1412,7 @@ export const STRINGS_DE = {
             },
             defaultGrouping: {
                 name: 'Standardgruppierung',
-                desc: 'Ohne Gruppierung bleibt die sortierte Liste flach. **Überschriften** kommentieren die sortierte Liste, ohne ihre Reihenfolge zu ändern: Benutzerdefiniert zeigt im Frontmatter definierte Überschriften, Datum fügt Datumsüberschriften ein. **Gruppen** ordnen die Liste neu: Ordner- und Eigenschaftsgruppen werden eigenständig geordnet, und die Notizen in jeder Gruppe folgen der Sortierreihenfolge.',
+                desc: 'Ohne Gruppierung bleibt die sortierte Liste flach. **Überschriften** kommentieren die sortierte Liste, ohne ihre Reihenfolge zu ändern: Benutzerdefiniert zeigt im Frontmatter definierte Überschriften, Datum fügt Datumsüberschriften ein. **Gruppen** ordnen die Liste neu: Ordner-, Dateityp- und Eigenschaftsgruppen werden eigenständig geordnet, und die Notizen in jeder Gruppe folgen der Sortierreihenfolge.',
                 families: {
                     headers: 'Überschriften',
                     groups: 'Gruppen'
@@ -1421,7 +1421,8 @@ export const STRINGS_DE = {
                     none: 'Nicht gruppieren',
                     custom: 'Benutzerdefiniert',
                     date: 'Datum',
-                    folder: 'Ordner'
+                    folder: 'Ordner',
+                    'file-type': 'Dateityp'
                 }
             },
             alwaysShowAllTagAndPropertyPills: {

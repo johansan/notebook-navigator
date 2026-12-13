@@ -470,6 +470,7 @@ Set custom hotkeys for these commands in Obsidian's Hotkeys settings:
 - **Thumbnails** - Featured images plus auto-generated thumbnails for PDF, SVG, and drawing files stored in the metadata cache
 - **External images** - Optional downloads for external images and YouTube thumbnails
 - **Folder grouping** - Group notes by parent folder when viewing a folder, tag, or property
+- **File type grouping** - Group files by extension, with notes first, then canvases, bases and other file types in alphabetical order
 - **Date grouping** - Group notes by Today, Yesterday, Previous 7 days, Previous 30 days, months, and years when sorted by date
 - **Property grouping** - Group notes by a frontmatter property value, matching group by in Obsidian Bases: notes sharing the same value collect under one header, notes without the property go into a trailing None group, and groups sort by value with natural ordering
 - **Frontmatter support** - Read note names and timestamps from frontmatter fields

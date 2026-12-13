@@ -366,6 +366,8 @@ function getGroupingIcon(option: ListNoteGroupingOption): string {
             return 'lucide-calendar';
         case 'folder':
             return 'lucide-folder';
+        case 'file-type':
+            return 'lucide-file-type';
         default:
             return 'lucide-heading';
     }
@@ -1714,9 +1716,9 @@ export function useListActions({
                 });
             };
 
-            // None keeps the sorted list flat, Custom and Date annotate it with headers, and Folder
-            // collects notes under their parent folders.
-            (['none', 'custom', 'date', 'folder'] as const).forEach(option => {
+            // None keeps the sorted list flat, Custom and Date annotate it with headers, Folder
+            // collects notes under their parent folders and File type under their extensions.
+            (['none', 'custom', 'date', 'folder', 'file-type'] as const).forEach(option => {
                 addGroupOptionItem(
                     option,
                     strings.settings.items.defaultGrouping.options[option],
@@ -1749,7 +1751,7 @@ export function useListActions({
                 });
             }
 
-            // Group order applies only to property grouping; date and folder groups keep their fixed order.
+            // Group order applies only to property grouping; date, folder and file type groups keep their fixed order.
             if (effectiveGroupPropertyKey !== null) {
                 menu.addSeparator();
                 // The default marker follows the default grouping's order independent of its

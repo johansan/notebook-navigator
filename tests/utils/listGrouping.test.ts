@@ -27,6 +27,7 @@ import {
 } from '../../src/settings/types';
 import { ItemType } from '../../src/types';
 import { buildPropertyKeyNodeId } from '../../src/utils/propertyTree';
+import { createTestTFile } from './createTestTFile';
 import {
     areListGroupingOptionsEqual,
     areListGroupingOptionsSameKind,
@@ -34,6 +35,7 @@ import {
     pruneUnavailablePropertyGroupingOverrides,
     reconcileDefaultNoteGrouping,
     resolveEffectiveListGroupingForSort,
+    resolveFileTypeGroupingForFiles,
     resolveListGrouping,
     resolveListGroupingOverrideForDefault,
     resolvePropertyGroupingDirection,
@@ -183,6 +185,27 @@ describe('resolveEffectiveListGroupingForSort', () => {
         });
     });
 
+    it('keeps file type grouping under every sort', () => {
+        (['modified-desc', 'title-asc', 'property-asc'] as const).forEach(sortOption => {
+            expect(
+                resolveEffectiveListGroupingForSort({
+                    groupBy: 'file-type',
+                    sortOption
+                })
+            ).toBe('file-type');
+        });
+    });
+
+    it('locks manual sort to custom groups even with file type grouping', () => {
+        expect(
+            resolveEffectiveListGroupingForSort({
+                groupBy: 'file-type',
+                sortOption: 'property-asc',
+                isManualSortActive: true
+            })
+        ).toBe('custom');
+    });
+
     it('locks manual sort to custom groups even with property grouping', () => {
         expect(
             resolveEffectiveListGroupingForSort({
@@ -191,6 +214,29 @@ describe('resolveEffectiveListGroupingForSort', () => {
                 isManualSortActive: true
             })
         ).toBe('custom');
+    });
+});
+
+describe('resolveFileTypeGroupingForFiles', () => {
+    it('keeps file type grouping when the files mix extensions', () => {
+        const files = [createTestTFile('notes/Alpha.md'), createTestTFile('notes/Scan.pdf')];
+        expect(resolveFileTypeGroupingForFiles('file-type', files)).toBe('file-type');
+    });
+
+    it('uses no grouping when every file has the same extension in any letter case', () => {
+        const files = [createTestTFile('images/One.PNG'), createTestTFile('images/Two.png')];
+        expect(resolveFileTypeGroupingForFiles('file-type', files)).toBe('none');
+        expect(resolveFileTypeGroupingForFiles('file-type', [])).toBe('none');
+    });
+
+    it('returns other grouping options unchanged', () => {
+        const files = [createTestTFile('notes/Alpha.md')];
+        expect(resolveFileTypeGroupingForFiles('folder', files)).toBe('folder');
+        expect(resolveFileTypeGroupingForFiles('date', [])).toBe('date');
+    });
+
+    it('accepts the stored option value', () => {
+        expect(normalizeListNoteGroupingOption('file-type')).toBe('file-type');
     });
 });
 

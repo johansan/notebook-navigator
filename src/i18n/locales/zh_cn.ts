@@ -1395,7 +1395,7 @@ export const STRINGS_ZH_CN = {
             },
             defaultGrouping: {
                 name: '默认分组',
-                desc: '不分组会将排序结果保持为单一列表。**标题**在不改变顺序的情况下为其添加标注：自定义显示在 frontmatter 中定义的标题，日期插入日期标题。**分组**会重新排列列表：文件夹和属性分组按自身顺序排列，每个分组内的笔记遵循排序方式。',
+                desc: '不分组会将排序结果保持为单一列表。**标题**在不改变顺序的情况下为其添加标注：自定义显示在 frontmatter 中定义的标题，日期插入日期标题。**分组**会重新排列列表：文件夹、文件类型和属性分组按自身顺序排列，每个分组内的笔记遵循排序方式。',
                 families: {
                     headers: '标题',
                     groups: '分组'
@@ -1404,7 +1404,8 @@ export const STRINGS_ZH_CN = {
                     none: '不分组',
                     custom: '自定义',
                     date: '日期',
-                    folder: '文件夹'
+                    folder: '文件夹',
+                    'file-type': '文件类型'
                 }
             },
             alwaysShowAllTagAndPropertyPills: {

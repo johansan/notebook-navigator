@@ -44,6 +44,7 @@ import type { SearchResultMeta } from '../types/search';
 import type { ActiveProfileState } from '../context/SettingsContext';
 import type { SearchProvider } from '../types/search';
 import type { PropertySelectionNodeId } from '../utils/propertyTree';
+import { resolveFileTypeGroupingForFiles } from '../utils/listGrouping';
 import { getFilesForNavigationSelection } from '../utils/selectionUtils';
 import { getListSortOverrideForSelection, isManualSortPropertyKey, resolveListSort } from '../utils/sortUtils';
 import { applyManualSortMarkdownOrder, getManualSortGroupHeaderPropertyKey } from '../utils/manualSort';
@@ -204,37 +205,6 @@ export function useListPaneData({
         [hiddenFileProperties]
     );
     const selectedSortOverride = getListSortOverrideForSelection(settings, selectionType, selectedFolder, selectedTag, selectedProperty);
-    const listConfig = useMemo<ListPaneConfig>(
-        () => ({
-            pinnedNotes: settings.pinnedNotes,
-            filterPinnedByFolder: settings.filterPinnedByFolder,
-            pinnedGroupExpanded,
-            showFileTags,
-            showFolderGroupPaths: settings.showFolderGroupPaths,
-            showCurrentFolderFilesAtBottom: settings.showCurrentFolderFilesAtBottom,
-            groupBy,
-            folderSiblingOrder: {
-                childOrder: settings.folderChildOrder,
-                defaultSortOrder: settings.folderSortOrder,
-                childSortOrderOverrides: settings.folderTreeSortOverrides,
-                getFolderSortName
-            }
-        }),
-        [
-            settings.filterPinnedByFolder,
-            settings.folderChildOrder,
-            settings.folderSortOrder,
-            settings.folderTreeSortOverrides,
-            getFolderSortName,
-            groupBy,
-            pinnedGroupExpanded,
-            settings.pinnedNotes,
-            settings.showCurrentFolderFilesAtBottom,
-            settings.showFolderGroupPaths,
-            showFileTags
-        ]
-    );
-
     const sortSpec = useMemo(() => resolveListSort(settings, selectedSortOverride), [settings, selectedSortOverride]);
     const sortOption = sortSpec.option;
     const activePropertyFields = useMemo(() => getPropertyFieldsFromPropertyKeys(activeProfile.propertyKeys), [activeProfile.propertyKeys]);
@@ -302,6 +272,40 @@ export function useListPaneData({
         tagTreeService,
         updateKey
     ]);
+
+    // Resolved from the files before search filtering, so a search that narrows a mixed list to one
+    // file type keeps its file type groups and their collapsed state.
+    const listGroupBy = useMemo(() => resolveFileTypeGroupingForFiles(groupBy, baseFiles), [baseFiles, groupBy]);
+    const listConfig = useMemo<ListPaneConfig>(
+        () => ({
+            pinnedNotes: settings.pinnedNotes,
+            filterPinnedByFolder: settings.filterPinnedByFolder,
+            pinnedGroupExpanded,
+            showFileTags,
+            showFolderGroupPaths: settings.showFolderGroupPaths,
+            showCurrentFolderFilesAtBottom: settings.showCurrentFolderFilesAtBottom,
+            groupBy: listGroupBy,
+            folderSiblingOrder: {
+                childOrder: settings.folderChildOrder,
+                defaultSortOrder: settings.folderSortOrder,
+                childSortOrderOverrides: settings.folderTreeSortOverrides,
+                getFolderSortName
+            }
+        }),
+        [
+            settings.filterPinnedByFolder,
+            settings.folderChildOrder,
+            settings.folderSortOrder,
+            settings.folderTreeSortOverrides,
+            getFolderSortName,
+            listGroupBy,
+            pinnedGroupExpanded,
+            settings.pinnedNotes,
+            settings.showCurrentFolderFilesAtBottom,
+            settings.showFolderGroupPaths,
+            showFileTags
+        ]
+    );
 
     const basePathSet = useMemo(() => new Set(baseFiles.map(file => file.path)), [baseFiles]);
     const omnisearchResult = useOmnisearchListResult({

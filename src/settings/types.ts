@@ -532,7 +532,7 @@ export function isUnfinishedTaskIconMode(value: unknown): value is UnfinishedTas
 }
 
 /** Built-in grouping modes for list pane notes */
-export type ListNoteGroupingBaseOption = 'none' | 'custom' | 'date' | 'folder';
+export type ListNoteGroupingBaseOption = 'none' | 'custom' | 'date' | 'folder' | 'file-type';
 
 /** Resolved direction applied when arranging property groups */
 export type PropertyGroupingDirection = 'asc' | 'desc';
@@ -574,7 +574,7 @@ const PROPERTY_GROUPING_DESC_PREFIX = 'property-desc:';
 const PROPERTY_GROUPING_FOLLOW_PREFIX = 'property-follow:';
 
 function isListNoteGroupingBaseOption(value: unknown): value is ListNoteGroupingBaseOption {
-    return value === 'none' || value === 'custom' || value === 'date' || value === 'folder';
+    return value === 'none' || value === 'custom' || value === 'date' || value === 'folder' || value === 'file-type';
 }
 
 function parsePropertyGroupingOption(value: unknown): { propertyKey: string; order: PropertyGroupingOrder } | null {
