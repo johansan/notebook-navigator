@@ -10680,7 +10680,7 @@ settings:
     -
         id: nn-theme-list-search-active-bg
         title: Search field background (active)
-        description: Background color for the search field when a search query is active.
+        description: Background color for the search field when a search query is active, and for highlighted search matches.
         type: variable-themed-color
         format: hex
         default-light: '#'

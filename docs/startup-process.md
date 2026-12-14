@@ -162,7 +162,8 @@ show progress.
    - `MetadataService`, `TagOperations`, `PropertyOperations`, `TagTreeService`, `PropertyTreeService`, and `CommandQueueService`.
    - `FileSystemOperations` wired with tag tree, property tree, and visibility preferences.
    - `OmnisearchService`, `NotebookNavigatorAPI`, and `ReleaseCheckService`.
-   - `ExternalIconProviderController` initializes icon providers and syncs settings.
+   - When an external icon pack is enabled, `ExternalIconProviderController` initializes icon providers and syncs
+     settings.
 11. Register view, commands, settings tab, and workspace integrations.
    - Register `NOTEBOOK_NAVIGATOR_VIEW` (`NotebookNavigatorView`),
      `NOTEBOOK_NAVIGATOR_CALENDAR_VIEW` (`NotebookNavigatorCalendarView`), and
@@ -226,6 +227,7 @@ companion leaf.
 3. Obsidian calls `NotebookNavigatorCalendarView.onOpen()` when the calendar leaf is created/restored.
 4. React app mounts with:
    - `SettingsProvider`
+   - `UXPreferencesProvider`
    - `ServicesProvider`
    - `CalendarRightSidebar`
 5. `CalendarRightSidebar` renders `Calendar` with `weeksToShowOverride={6}` and forwards date-filter actions to the navigator view.

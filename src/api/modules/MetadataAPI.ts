@@ -553,7 +553,7 @@ export class MetadataAPI {
     }
 
     /**
-     * Set folder metadata (color and/or icon)
+     * Set folder metadata (color, background color and/or icon)
      * @param folder - Folder to set metadata for
      * @param meta - Partial metadata object with properties to update
      */
@@ -644,7 +644,7 @@ export class MetadataAPI {
     }
 
     /**
-     * Set tag metadata (color and/or icon). Pass null to clear a property.
+     * Set tag metadata (color, background color and/or icon). Pass null to clear a property.
      * @param tag - Tag string (with or without '#' prefix)
      * @param meta - Partial metadata object with properties to update
      */
@@ -692,7 +692,7 @@ export class MetadataAPI {
     }
 
     /**
-     * Set property metadata (color and/or icon). Pass null to clear a property.
+     * Set property metadata (color, background color and/or icon). Pass null to clear a property.
      * @param nodeId - Property node id (key or key=value)
      * @param meta - Partial metadata object with properties to update
      */

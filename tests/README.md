@@ -49,7 +49,7 @@ Obsidian.
 
 ### Usage
 
-1. Open the Obsidian developer console (Ctrl/Cmd + Shift + I).
+1. Open the Obsidian developer console (Ctrl + Shift + I, or Cmd + Option + I on macOS).
 2. Copy the entire contents of `tests/api-test-suite.js`.
 3. Paste it into the console and press Enter.
 

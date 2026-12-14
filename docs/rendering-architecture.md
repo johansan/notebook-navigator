@@ -339,7 +339,7 @@ graph TD
 - Right-clicking a folder, tag, or property key row opens its child sort menu: the default order, A to Z, Z to A, and
   `Manual sort`, which only shows whether a manual order is active; dragging is what sets one. Each category has one
   reset button that clears every level.
-- Provides drop indicators, drag handle labels, and reset buttons that reset root ordering to alphabetical defaults.
+- Provides drop indicators and drag handle labels.
 - Updates scroll container data attributes to reflect drop targets for visual feedback.
 
 ### ListPaneHeader
@@ -447,7 +447,7 @@ graph TD
 
 **Location**: `src/components/RootFolderReorderItem.tsx`
 
-- Specialized `NavigationListRow` wrapper for root reorder mode with drag handles and reset actions.
+- Specialized `NavigationListRow` wrapper for root reorder mode with drag handles.
 - Supports folders, tags, properties, and section headers, including missing-item styling, inside dnd-kit sortable lists.
 
 ## Virtualization Strategy

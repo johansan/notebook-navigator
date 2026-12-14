@@ -13,6 +13,7 @@ Updated: November 19, 2026
 - [Full cache rebuild](#full-cache-rebuild)
 - [Markdown pipeline stages](#markdown-pipeline-stages)
 - [Preview math delimiter rules](#preview-math-delimiter-rules)
+- [Preview callout and blockquote fence rules](#preview-callout-and-blockquote-fence-rules)
 - [Completion signals](#completion-signals)
 
 ## Overview

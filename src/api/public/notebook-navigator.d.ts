@@ -314,19 +314,19 @@ export interface NotebookNavigatorAPI {
         // Folder metadata
         /** Get all metadata for a folder */
         getFolderMeta(folder: TFolder): FolderMetadata | null;
-        /** Set folder metadata (color and/or icon). Pass null to clear a property */
+        /** Set folder metadata (color, background color and/or icon). Pass null to clear a property */
         setFolderMeta(folder: TFolder, meta: FolderMetadataUpdate): Promise<void>;
 
         // Tag metadata
         /** Get all metadata for a tag */
         getTagMeta(tag: string): TagMetadata | null;
-        /** Set tag metadata (color and/or icon). Pass null to clear a property */
+        /** Set tag metadata (color, background color and/or icon). Pass null to clear a property */
         setTagMeta(tag: string, meta: TagMetadataUpdate): Promise<void>;
 
         // Property metadata
         /** Get all metadata for a property node */
         getPropertyMeta(nodeId: string): PropertyMetadata | null;
-        /** Set property metadata (color and/or icon). Pass null to clear a property */
+        /** Set property metadata (color, background color and/or icon). Pass null to clear a property */
         setPropertyMeta(nodeId: string, meta: PropertyMetadataUpdate): Promise<void>;
 
         // Pinned files
